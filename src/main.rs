@@ -2,25 +2,53 @@
 //!
 //! Reads a phext through libphext and validates its registry: the section
 //! of the phext that enters every claim-bearing scroll exactly once, each
-//! entry carrying one status on a named basis. Two founding checks:
+//! entry carrying one status on a named basis. Two modes:
+//!
+//!   mere <phext>                     validate one book
+//!   mere preserve <before> <after>   decide a pair of books (laws 5–7)
+//!
+//! Validate mode runs three checks:
 //!
 //!   1. one-status      — every scroll outside the registry section is
 //!                        entered exactly once across the four lists
 //!                        (True / False / Unknown / Fiction); no entry is
 //!                        duplicated, none names a scroll that does not
-//!                        exist, and no registry-section page is listed in
-//!                        its own lists (section pages stand by self-entry,
-//!                        True on a stipulation basis).
+//!                        exist, no coordinate materializes twice in the
+//!                        byte stream, and no registry-section page is
+//!                        listed in its own lists (section pages stand
+//!                        by self-entry, True on a stipulation basis).
 //!   2. basis legality  — every entry names a basis; the basis is one of
 //!                        the eight codes; and the status of the list it
 //!                        stands in is the status its basis row allows.
+//!   3. receipt binding — an entry may carry a receipt pointer as a
+//!                        second bracketed token, [receipt <coordinate>
+//!                        <algorithm>:<hash>]; when present, the kernel
+//!                        verifies the receipt scroll exists and its
+//!                        text hashes to the named value. Entries that
+//!                        claim verified/refuted without a pointer are
+//!                        counted (receipts: bound X, unbound Y), not
+//!                        failed: the parent corpus carries no pointers
+//!                        yet, and it must still validate.
 //!
-//! The headline of every run is TIME TO VALIDATE: the wall-clock from the
-//! input bytes arriving to the verdict standing. Mere has one form — the
-//! readable form — and this file is most of it. The trust surface is the
-//! input bytes and this code.
+//! Preserve mode decides laws 5–7 on a pair of individually valid
+//! books: no deletions (a claim scroll or entry present before and
+//! absent after is a violation), legal transitions only (a status
+//! change must follow the MVO transition table and the after entry
+//! must carry a bound receipt), and no silent rewrites (a scroll whose
+//! bytes changed while its entry's claim and basis stand unchanged, or
+//! an entry whose claim text changed on the same basis).
+//!
+//! Validate mode also prints a legibility line: the largest claim
+//! scroll's byte size and how many claim scrolls exceed the house page
+//! budget of 4,096 bytes. A report, not a verdict — the budget is how
+//! the buried-leap attack becomes visible.
+//!
+//! The headline of every run is TIME TO VALIDATE: the wall-clock from
+//! the input bytes arriving to the verdict standing. Mere has one
+//! form — the readable form — and this file is most of it. The trust
+//! surface is the input bytes and this code.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::time::Instant;
 
 use libphext::phext;
@@ -72,6 +100,25 @@ const BASES: [&str; 8] = [
     "construction",
 ];
 
+/// The MVO transition table: the edges a standing may move along, each
+/// licensed by the receipt its target basis names. No edge enters True
+/// without a verification receipt; Fiction never goes directly to True.
+fn legal_transition(from: Status, to: Status) -> bool {
+    matches!(
+        (from, to),
+        (Status::Unknown, Status::True)
+            | (Status::Unknown, Status::False)
+            | (Status::True, Status::False)
+            | (Status::False, Status::Unknown)
+            | (Status::Fiction, Status::Unknown)
+            | (Status::Unknown, Status::Fiction)
+    )
+}
+
+/// The house page budget: a claim scroll larger than this is flagged in
+/// the legibility report (SciNet work, proposed 4,096 B / 64 lines).
+const PAGE_BUDGET: usize = 4096;
+
 // ---------------------------------------------------------------------------
 // The report.
 // ---------------------------------------------------------------------------
@@ -79,7 +126,7 @@ const BASES: [&str; 8] = [
 #[derive(Debug)]
 struct Violation {
     coord: String,
-    check: &'static str, // "one-status" or "basis-legality"
+    check: &'static str,
     kind: &'static str,
     detail: String,
 }
@@ -90,6 +137,10 @@ struct Report {
     section_pages: usize,
     entered: usize,
     counts: [(Status, usize); 4],
+    receipts_bound: usize,
+    receipts_unbound: usize,
+    legibility_largest: usize,
+    legibility_oversized: usize,
     violations: Vec<Violation>,
 }
 
@@ -103,7 +154,9 @@ impl Report {
 }
 
 // ---------------------------------------------------------------------------
-// Entry lines: `- <coordinate> — <claim> [<basis>]` (the MOAT grammar).
+// Entry lines: `- <coordinate> — <claim> [<basis>]` (the MOAT grammar),
+// with an optional receipt pointer as a second bracketed token:
+// `[<basis>] [receipt <coordinate> <algorithm>:<hash>]`.
 // ---------------------------------------------------------------------------
 
 fn is_coordinate_token(tok: &str) -> bool {
@@ -120,10 +173,69 @@ fn is_coordinate_token(tok: &str) -> bool {
     })
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Receipt {
+    coord: String,
+    algo: String,
+    hash: String,
+}
+
+#[derive(Debug)]
 struct Entry {
     coord: String,
+    claim: String,
     status: Status,
     basis: Option<String>,
+    receipt: Option<Receipt>,
+    receipt_malformed: Option<String>,
+}
+
+/// Split a trailing bracketed token off the end of `s`:
+/// "claim text [token]" -> ("claim text ", "token").
+fn split_bracket_suffix(s: &str) -> Option<(&str, &str)> {
+    if !s.ends_with(']') {
+        return None;
+    }
+    let open = s.rfind('[')?;
+    Some((&s[..open], &s[open + 1..s.len() - 1]))
+}
+
+fn is_basis_token(tok: &str) -> bool {
+    !tok.is_empty() && tok.chars().all(|c| c.is_ascii_lowercase())
+}
+
+/// Parse the inside of a receipt token: "receipt <coord> <algo>:<hash>".
+fn parse_receipt_token(tok: &str) -> Option<Receipt> {
+    let inner = tok.strip_prefix("receipt ")?;
+    let mut parts = inner.split_whitespace();
+    let coord = parts.next()?;
+    let algo_hash = parts.next()?;
+    if parts.next().is_some() {
+        return None;
+    }
+    if !is_coordinate_token(coord) {
+        return None;
+    }
+    let (algo, hash) = algo_hash.split_once(':')?;
+    if algo.is_empty()
+        || !algo
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
+    {
+        return None;
+    }
+    if hash.is_empty()
+        || !hash
+            .chars()
+            .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
+    {
+        return None;
+    }
+    Some(Receipt {
+        coord: coord.to_string(),
+        algo: algo.to_string(),
+        hash: hash.to_string(),
+    })
 }
 
 /// Parse one entry line. Returns None when the line is not an entry line.
@@ -133,45 +245,96 @@ fn parse_entry_line(line: &str, status: Status) -> Option<Entry> {
     if !is_coordinate_token(coord) {
         return None;
     }
-    // The basis is the final bracketed token; the claim may itself
-    // contain brackets and em-dashes.
-    let basis = if rest.ends_with(']') {
-        rest.rfind('[').and_then(|open| {
-            let token = &rest[open + 1..rest.len() - 1];
-            if !token.is_empty() && token.chars().all(|c| c.is_ascii_lowercase()) {
-                Some(token.to_string())
-            } else {
-                None
+    // Trailing bracketed tokens are reserved grammar: the last is the
+    // basis, or the receipt pointer; when a receipt pointer is present
+    // the basis is the token before it. The claim may itself contain
+    // brackets and em-dashes — only the reserved tail is consumed.
+    let mut basis: Option<String> = None;
+    let mut receipt: Option<Receipt> = None;
+    let mut receipt_malformed: Option<String> = None;
+    let mut claim_part = rest;
+    if let Some((head, tok)) = split_bracket_suffix(rest) {
+        if let Some(r) = parse_receipt_token(tok) {
+            receipt = Some(r);
+            claim_part = head;
+        } else if tok.starts_with("receipt ") {
+            receipt_malformed = Some(tok.to_string());
+            claim_part = head;
+        } else if is_basis_token(tok) {
+            basis = Some(tok.to_string());
+            claim_part = head;
+        }
+    }
+    if receipt.is_some() || receipt_malformed.is_some() {
+        // The head before the receipt token ends "... [basis] " — the
+        // separating space must go before the basis suffix can split.
+        let trimmed = claim_part.trim_end();
+        if let Some((head, tok)) = split_bracket_suffix(trimmed) {
+            if is_basis_token(tok) {
+                basis = Some(tok.to_string());
+                claim_part = head;
             }
-        })
-    } else {
-        None
-    };
+        }
+    }
     Some(Entry {
         coord: coord.to_string(),
+        claim: claim_part.trim_end().to_string(),
         status,
         basis,
+        receipt,
+        receipt_malformed,
     })
 }
 
 // ---------------------------------------------------------------------------
-// The validation.
+// The book: a parsed phext — scrolls, registry section, entries.
 // ---------------------------------------------------------------------------
 
-fn validate(doc: &str, section_prefix: &str) -> Report {
+struct Book {
+    order: Vec<String>,
+    texts: HashMap<String, String>,
+    section_pages: Vec<String>,
+    entries: HashMap<String, Entry>,
+    entry_order: Vec<String>,
+}
+
+/// Parse the phext and run the structural (one-status) work: registry
+/// section discovery, entry extraction, totality, uniqueness. Returns
+/// the book and the structural violations.
+fn parse_book(doc: &str, section_prefix: &str) -> (Book, Vec<Violation>) {
     let positioned = phext::phokenize(doc);
     let mut scroll_order: Vec<String> = Vec::new();
-    let mut scroll_set: HashSet<String> = HashSet::new();
     let mut texts: HashMap<String, String> = HashMap::new();
+    let mut violations: Vec<Violation> = Vec::new();
     for ps in &positioned {
         let c = ps.coord.to_string();
-        if scroll_set.insert(c.clone()) {
-            scroll_order.push(c.clone());
+        match texts.get(&c) {
+            None => {
+                texts.insert(c.clone(), ps.scroll.clone());
+                scroll_order.push(c);
+            }
+            Some(prev) => {
+                // One address, one scroll. A byte stream that
+                // materializes a coordinate twice puts a second text
+                // in the first's shadow — the segmentation attack.
+                violations.push(Violation {
+                    coord: c.clone(),
+                    check: "one-status",
+                    kind: "uniqueness-duplicate-scroll",
+                    detail: if *prev == ps.scroll {
+                        "the byte stream materializes this coordinate twice with \
+                         identical text; one address, one scroll"
+                            .to_string()
+                    } else {
+                        "the byte stream materializes this coordinate twice with \
+                         different texts; the second text stands in the first's shadow"
+                            .to_string()
+                    },
+                });
+            }
         }
-        texts.entry(c).or_insert_with(|| ps.scroll.clone());
     }
 
-    let mut violations: Vec<Violation> = Vec::new();
     let section_pages: Vec<String> = scroll_order
         .iter()
         .filter(|c| c.starts_with(section_prefix))
@@ -258,7 +421,7 @@ fn validate(doc: &str, section_prefix: &str) -> Report {
                 });
                 continue;
             }
-            if !scroll_set.contains(&coord) {
+            if !texts.contains_key(&coord) {
                 violations.push(Violation {
                     coord: coord.clone(),
                     check: "one-status",
@@ -271,7 +434,7 @@ fn validate(doc: &str, section_prefix: &str) -> Report {
         }
     }
 
-    // Check 1 (totality): every scroll outside the section is listed.
+    // Totality: every scroll outside the section is listed.
     for coord in &scroll_order {
         if coord.starts_with(section_prefix) {
             continue;
@@ -286,9 +449,79 @@ fn validate(doc: &str, section_prefix: &str) -> Report {
         }
     }
 
-    // Check 2 (basis legality + receipt-backed), per listed entry.
-    for coord in &entry_order {
-        let entry = &entries[coord];
+    (
+        Book {
+            order: scroll_order,
+            texts,
+            section_pages,
+            entries,
+            entry_order,
+        },
+        violations,
+    )
+}
+
+// ---------------------------------------------------------------------------
+// Receipt verification, shared by validate mode and preserve mode.
+// ---------------------------------------------------------------------------
+
+/// Why an entry's receipt pointer fails to bind, or None when it binds.
+fn receipt_defect(entry: &Entry, book: &Book) -> Option<String> {
+    if let Some(raw) = &entry.receipt_malformed {
+        return Some(format!("the receipt pointer '[{raw}]' is malformed"));
+    }
+    let Some(r) = &entry.receipt else {
+        return Some("the entry names no receipt pointer".to_string());
+    };
+    if r.algo != "xxh64" {
+        return Some(format!(
+            "the receipt names algorithm '{}', which this kernel cannot compute",
+            r.algo
+        ));
+    }
+    let Some(text) = book.texts.get(&r.coord) else {
+        return Some(format!(
+            "the receipt scroll {} is absent from the book",
+            r.coord
+        ));
+    };
+    let actual = format!("{:016x}", xxh64(text.as_bytes(), 0));
+    if actual != r.hash {
+        return Some(format!(
+            "the receipt scroll {} hashes to xxh64:{actual}, not the named xxh64:{}",
+            r.coord, r.hash
+        ));
+    }
+    None
+}
+
+/// The violation kind for a receipt defect, by its shape.
+fn receipt_defect_kind(entry: &Entry, book: &Book) -> &'static str {
+    if entry.receipt_malformed.is_some() {
+        return "receipt-malformed-pointer";
+    }
+    let Some(r) = &entry.receipt else {
+        return "receipt-missing-pointer";
+    };
+    if r.algo != "xxh64" {
+        return "receipt-unsupported-algorithm";
+    }
+    if !book.texts.contains_key(&r.coord) {
+        return "receipt-missing-target";
+    }
+    "receipt-hash-mismatch"
+}
+
+// ---------------------------------------------------------------------------
+// Validate mode: the full single-book discipline.
+// ---------------------------------------------------------------------------
+
+fn validate(doc: &str, section_prefix: &str) -> Report {
+    let (book, mut violations) = parse_book(doc, section_prefix);
+
+    // Check 2 (basis legality), per listed entry.
+    for coord in &book.entry_order {
+        let entry = &book.entries[coord];
         match &entry.basis {
             None => violations.push(Violation {
                 coord: coord.clone(),
@@ -322,19 +555,206 @@ fn validate(doc: &str, section_prefix: &str) -> Report {
         }
     }
 
+    // Check 3 (receipt binding), per listed entry. A verified/refuted
+    // entry without a pointer is counted unbound — a warning the
+    // reframing loop can see — never a violation: the parent corpus
+    // carries no pointers yet and must still validate.
+    let mut receipts_bound = 0usize;
+    let mut receipts_unbound = 0usize;
+    for coord in &book.entry_order {
+        let entry = &book.entries[coord];
+        if entry.receipt.is_some() || entry.receipt_malformed.is_some() {
+            match receipt_defect(entry, &book) {
+                None => receipts_bound += 1,
+                Some(detail) => violations.push(Violation {
+                    coord: coord.clone(),
+                    check: "receipt-binding",
+                    kind: receipt_defect_kind(entry, &book),
+                    detail,
+                }),
+            }
+        } else if matches!(entry.basis.as_deref(), Some("verified") | Some("refuted")) {
+            receipts_unbound += 1;
+        }
+    }
+
+    // The legibility report: claim scrolls only, bytes as they stand.
+    let mut legibility_largest = 0usize;
+    let mut legibility_oversized = 0usize;
+    for coord in &book.order {
+        if coord.starts_with(section_prefix) {
+            continue;
+        }
+        let size = book.texts[coord].len();
+        legibility_largest = legibility_largest.max(size);
+        if size > PAGE_BUDGET {
+            legibility_oversized += 1;
+        }
+    }
+
     let counts = Status::ALL.map(|st| {
         (
             st,
-            entry_order.iter().filter(|c| entries[*c].status == st).count(),
+            book.entry_order
+                .iter()
+                .filter(|c| book.entries[*c].status == st)
+                .count(),
         )
     });
 
     Report {
-        scrolls: scroll_order.len(),
-        section_pages: section_pages.len(),
-        entered: entry_order.len(),
+        scrolls: book.order.len(),
+        section_pages: book.section_pages.len(),
+        entered: book.entry_order.len(),
         counts,
+        receipts_bound,
+        receipts_unbound,
+        legibility_largest,
+        legibility_oversized,
         violations,
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Preserve mode: laws 5–7 on a pair of books.
+// ---------------------------------------------------------------------------
+
+#[derive(Debug)]
+struct PreserveReport {
+    violations: Vec<Violation>,
+    transitions: Vec<(String, Status, Status)>,
+}
+
+impl PreserveReport {
+    fn check_failed(&self, check: &str) -> bool {
+        self.violations.iter().any(|v| v.check == check)
+    }
+}
+
+fn preserve(before: &Book, after: &Book, section_prefix: &str) -> PreserveReport {
+    let mut violations: Vec<Violation> = Vec::new();
+    let mut transitions: Vec<(String, Status, Status)> = Vec::new();
+
+    // Law 5 — no deletions. A claim scroll or an entry present before
+    // and absent after is a deletion. (The grammar carries no
+    // retirement-record construct yet, so no absence is a legal
+    // retirement; see DESIGN.md's Hardening section.)
+    for coord in &before.order {
+        if coord.starts_with(section_prefix) {
+            continue;
+        }
+        if !after.texts.contains_key(coord) {
+            violations.push(Violation {
+                coord: coord.clone(),
+                check: "no-deletions",
+                kind: "preservation-deleted-scroll",
+                detail: "a claim scroll present in the before book is absent from \
+                         the after book, with no retirement recorded"
+                    .to_string(),
+            });
+        }
+    }
+    for coord in &before.entry_order {
+        if !after.entries.contains_key(coord) {
+            violations.push(Violation {
+                coord: coord.clone(),
+                check: "no-deletions",
+                kind: "preservation-deleted-entry",
+                detail: "a registry entry present in the before book is absent from \
+                         the after book, with no retirement recorded"
+                    .to_string(),
+            });
+        }
+    }
+
+    // Law 6 — legal transitions only. A status change must follow the
+    // MVO table, and the after entry must carry a bound receipt: the
+    // receipt is what licenses the edge. (A sequence of legal edges
+    // whose net effect no single step would permit is the named open
+    // problem — see DESIGN.md.)
+    for coord in &before.entry_order {
+        let Some(ae) = after.entries.get(coord) else {
+            continue;
+        };
+        let be = &before.entries[coord];
+        if be.status == ae.status {
+            continue;
+        }
+        transitions.push((coord.clone(), be.status, ae.status));
+        if !legal_transition(be.status, ae.status) {
+            violations.push(Violation {
+                coord: coord.clone(),
+                check: "legal-transitions",
+                kind: "preservation-illegal-transition",
+                detail: format!(
+                    "the standing moved {} -> {}, an edge the transition table does not carry",
+                    be.status.name(),
+                    ae.status.name()
+                ),
+            });
+        } else if let Some(defect) = receipt_defect(ae, after) {
+            violations.push(Violation {
+                coord: coord.clone(),
+                check: "legal-transitions",
+                kind: "preservation-unreceipted-transition",
+                detail: format!(
+                    "the standing moved {} -> {} along a legal edge, but its \
+                     transition receipt does not bind: {defect}",
+                    be.status.name(),
+                    ae.status.name()
+                ),
+            });
+        }
+    }
+
+    // Law 7 — no silent rewrites. A scroll whose bytes changed while
+    // its entry's claim and basis stand unchanged was rewritten in
+    // place; an entry whose claim text changed on the same basis was
+    // reworded in place. A changed claim is a new claim.
+    for coord in &before.order {
+        if coord.starts_with(section_prefix) {
+            continue;
+        }
+        let (Some(bt), Some(at)) = (before.texts.get(coord), after.texts.get(coord)) else {
+            continue;
+        };
+        if bt == at {
+            continue;
+        }
+        let (Some(be), Some(ae)) = (before.entries.get(coord), after.entries.get(coord)) else {
+            continue;
+        };
+        if be.claim == ae.claim && be.basis == ae.basis {
+            violations.push(Violation {
+                coord: coord.clone(),
+                check: "no-silent-rewrites",
+                kind: "preservation-silent-rewrite",
+                detail: "the scroll's bytes changed while its entry's claim and \
+                         basis stand unchanged; the rewrite wears the old claim's address"
+                    .to_string(),
+            });
+        }
+    }
+    for coord in &before.entry_order {
+        let Some(ae) = after.entries.get(coord) else {
+            continue;
+        };
+        let be = &before.entries[coord];
+        if be.claim != ae.claim && be.basis == ae.basis {
+            violations.push(Violation {
+                coord: coord.clone(),
+                check: "no-silent-rewrites",
+                kind: "preservation-silent-rewrite",
+                detail: "the entry's claim text changed on the same basis; \
+                         a changed claim is a new claim, not an edit"
+                    .to_string(),
+            });
+        }
+    }
+
+    PreserveReport {
+        violations,
+        transitions,
     }
 }
 
@@ -342,45 +762,36 @@ fn validate(doc: &str, section_prefix: &str) -> Report {
 // The program.
 // ---------------------------------------------------------------------------
 
-fn main() -> std::process::ExitCode {
-    let args: Vec<String> = std::env::args().collect();
-    let mut section_prefix = "1.1.1/1.1.1/1.4.".to_string();
-    let mut path: Option<String> = None;
-    let mut i = 1;
-    while i < args.len() {
-        match args[i].as_str() {
-            "--section" => {
-                i += 1;
-                match args.get(i) {
-                    Some(p) => section_prefix = p.clone(),
-                    None => {
-                        eprintln!("usage: mere <phext> [--section <prefix>]");
-                        return std::process::ExitCode::from(2);
-                    }
-                }
-            }
-            other => path = Some(other.to_string()),
+fn read_input(path: &str) -> Result<(Vec<u8>, String), std::process::ExitCode> {
+    match std::fs::read(path) {
+        Ok(b) => {
+            let doc = String::from_utf8_lossy(&b).into_owned();
+            Ok((b, doc))
         }
-        i += 1;
+        Err(e) => {
+            eprintln!("mere: cannot read {path}: {e}");
+            Err(std::process::ExitCode::from(2))
+        }
     }
-    let Some(path) = path else {
-        eprintln!("usage: mere <phext> [--section <prefix>]");
-        return std::process::ExitCode::from(2);
-    };
+}
 
+fn print_violations(violations: &[Violation]) {
+    println!("violations: {}", violations.len());
+    for v in violations {
+        println!("- {} — {}: {}", v.coord, v.kind, v.detail);
+    }
+}
+
+fn run_validate(path: &str, section_prefix: &str) -> std::process::ExitCode {
     // The clock starts when the bytes arrive and stops when the verdict
     // stands. That interval — nothing excluded — is TIME TO VALIDATE.
     let start = Instant::now();
-    let bytes = match std::fs::read(&path) {
-        Ok(b) => b,
-        Err(e) => {
-            eprintln!("mere: cannot read {path}: {e}");
-            return std::process::ExitCode::from(2);
-        }
+    let (bytes, doc) = match read_input(path) {
+        Ok(x) => x,
+        Err(code) => return code,
     };
     let fingerprint = xxh64(&bytes, 0);
-    let doc = String::from_utf8_lossy(&bytes);
-    let report = validate(&doc, &section_prefix);
+    let report = validate(&doc, section_prefix);
     let elapsed = start.elapsed();
 
     println!("TIME TO VALIDATE: {:.3} ms", elapsed.as_secs_f64() * 1000.0);
@@ -399,9 +810,18 @@ fn main() -> std::process::ExitCode {
         .join(", ");
     println!("entered: {} — {counts_line}", report.entered);
     println!(
-        "checks: one-status {}; basis-legality {}",
+        "receipts: bound {}, unbound {}",
+        report.receipts_bound, report.receipts_unbound
+    );
+    println!(
+        "legibility: largest claim scroll {} bytes; {} claim scroll(s) over {} bytes",
+        report.legibility_largest, report.legibility_oversized, PAGE_BUDGET
+    );
+    println!(
+        "checks: one-status {}; basis-legality {}; receipt-binding {}",
         if report.check_failed("one-status") { "FAIL" } else { "PASS" },
         if report.check_failed("basis-legality") { "FAIL" } else { "PASS" },
+        if report.check_failed("receipt-binding") { "FAIL" } else { "PASS" },
     );
     if report.valid() {
         println!("verdict: VALID");
@@ -409,12 +829,143 @@ fn main() -> std::process::ExitCode {
         std::process::ExitCode::SUCCESS
     } else {
         println!("verdict: NOT VALID");
-        println!("violations: {}", report.violations.len());
-        for v in &report.violations {
-            println!("- {} — {}: {}", v.coord, v.kind, v.detail);
-        }
+        print_violations(&report.violations);
         println!("assumptions: none");
         std::process::ExitCode::from(1)
+    }
+}
+
+fn run_preserve(before_path: &str, after_path: &str, section_prefix: &str) -> std::process::ExitCode {
+    let start = Instant::now();
+    let (b_bytes, b_doc) = match read_input(before_path) {
+        Ok(x) => x,
+        Err(code) => return code,
+    };
+    let (a_bytes, a_doc) = match read_input(after_path) {
+        Ok(x) => x,
+        Err(code) => return code,
+    };
+    let b_fp = xxh64(&b_bytes, 0);
+    let a_fp = xxh64(&a_bytes, 0);
+    let (b_book, _) = parse_book(&b_doc, section_prefix);
+    let (a_book, _) = parse_book(&a_doc, section_prefix);
+    let b_report = validate(&b_doc, section_prefix);
+    let a_report = validate(&a_doc, section_prefix);
+
+    // Preservation is a relation between two valid states. A book that
+    // does not validate on its own has no standing to be preserved
+    // from or to; its violations are the verdict.
+    let mut violations: Vec<Violation> = Vec::new();
+    for v in b_report.violations {
+        violations.push(Violation {
+            detail: format!("in the before book: {}", v.detail),
+            ..v
+        });
+    }
+    for v in a_report.violations {
+        violations.push(Violation {
+            detail: format!("in the after book: {}", v.detail),
+            ..v
+        });
+    }
+    let mut transitions: Vec<(String, Status, Status)> = Vec::new();
+    let pair = if violations.is_empty() {
+        let mut pair = preserve(&b_book, &a_book, section_prefix);
+        transitions = std::mem::take(&mut pair.transitions);
+        violations.append(&mut pair.violations);
+        Some(pair)
+    } else {
+        None
+    };
+    let elapsed = start.elapsed();
+
+    println!("TIME TO VALIDATE: {:.3} ms", elapsed.as_secs_f64() * 1000.0);
+    println!(
+        "input: {before_path} -> {after_path} ({} bytes, xxh64 {b_fp:016x}; {} bytes, xxh64 {a_fp:016x})",
+        b_bytes.len(),
+        a_bytes.len()
+    );
+    println!(
+        "scrolls: before {} ({} claim scrolls, {} registry section pages); after {} ({} claim scrolls, {} registry section pages)",
+        b_report.scrolls,
+        b_report.scrolls - b_report.section_pages,
+        b_report.section_pages,
+        a_report.scrolls,
+        a_report.scrolls - a_report.section_pages,
+        a_report.section_pages
+    );
+    println!(
+        "entered: before {}; after {}",
+        b_report.entered, a_report.entered
+    );
+    println!("transitions: {}", transitions.len());
+    for (coord, from, to) in &transitions {
+        println!("- {coord}: {} -> {}", from.name(), to.name());
+    }
+    // The pair's violations were moved into `violations` above; their
+    // check names survive the move, so the per-law verdicts read from
+    // the merged list. (Reading them off the drained pair would print
+    // PASS over a failed law.)
+    let pair_ran = pair.is_some();
+    let pair_check = |name: &str| -> &'static str {
+        if !pair_ran {
+            "NOT RUN (a book does not validate on its own)"
+        } else if violations.iter().any(|v| v.check == name) {
+            "FAIL"
+        } else {
+            "PASS"
+        }
+    };
+    println!(
+        "checks: no-deletions {}; legal-transitions {}; no-silent-rewrites {}",
+        pair_check("no-deletions"),
+        pair_check("legal-transitions"),
+        pair_check("no-silent-rewrites"),
+    );
+    if violations.is_empty() {
+        println!("verdict: VALID");
+        println!("assumptions: none");
+        std::process::ExitCode::SUCCESS
+    } else {
+        println!("verdict: NOT VALID");
+        print_violations(&violations);
+        println!("assumptions: none");
+        std::process::ExitCode::from(1)
+    }
+}
+
+fn main() -> std::process::ExitCode {
+    let args: Vec<String> = std::env::args().collect();
+    let mut section_prefix = "1.1.1/1.1.1/1.4.".to_string();
+    let mut positional: Vec<String> = Vec::new();
+    let mut i = 1;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--section" => {
+                i += 1;
+                match args.get(i) {
+                    Some(p) => section_prefix = p.clone(),
+                    None => {
+                        eprintln!("usage: mere <phext> [--section <prefix>]");
+                        eprintln!("       mere preserve <before.phext> <after.phext> [--section <prefix>]");
+                        return std::process::ExitCode::from(2);
+                    }
+                }
+            }
+            other => positional.push(other.to_string()),
+        }
+        i += 1;
+    }
+    match positional.first().map(|s| s.as_str()) {
+        Some("preserve") if positional.len() == 3 => {
+            run_preserve(&positional[1], &positional[2], &section_prefix)
+        }
+        _ if positional.len() == 1 => run_validate(&positional[0], &section_prefix),
+        _ => {
+            eprintln!("usage: mere <phext> [--section <prefix>]");
+            eprintln!("       mere preserve <before.phext> <after.phext> [--section <prefix>]");
+            std::process::ExitCode::from(2)
+        }
     }
 }
 
@@ -561,5 +1112,330 @@ mod tests {
         assert_eq!(status_of_basis("refuted"), Some(Status::False));
         assert_eq!(status_of_basis("construction"), Some(Status::Fiction));
         assert_eq!(status_of_basis("nonsense"), None);
+    }
+
+    // -- Receipt binding ------------------------------------------------
+
+    /// Claim B's entry carries a receipt pointer at Claim A's scroll,
+    /// whose hash the fixture computes the way the kernel does.
+    fn book_with_receipt(hash: String) -> String {
+        book(
+            &format!(
+                "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n- 1.1.1/1.1.1/1.1.2 — Claim B stands [verified] [receipt 1.1.1/1.1.1/1.1.1 xxh64:{hash}]\n"
+            ),
+            "# Registry: Unknown\n\nNone entered.\n",
+        )
+    }
+
+    #[test]
+    fn bound_receipt_validates_and_counts() {
+        let hash = format!("{:016x}", xxh64("# Claim A\n\nA stands.\n".as_bytes(), 0));
+        let r = validate(&book_with_receipt(hash), PREFIX);
+        assert!(r.valid(), "violations: {:?}", r.violations);
+        assert_eq!(r.receipts_bound, 1);
+        assert_eq!(r.receipts_unbound, 0);
+    }
+
+    #[test]
+    fn receipt_hash_mismatch_fails() {
+        let r = validate(&book_with_receipt("0000000000000000".to_string()), PREFIX);
+        assert!(!r.valid());
+        assert!(r.check_failed("receipt-binding"));
+        assert!(r
+            .violations
+            .iter()
+            .any(|v| v.kind == "receipt-hash-mismatch" && v.coord == "1.1.1/1.1.1/1.1.2"));
+        assert_eq!(r.receipts_bound, 0);
+    }
+
+    #[test]
+    fn receipt_missing_target_fails() {
+        let doc = book(
+            "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n- 1.1.1/1.1.1/1.1.2 — Claim B stands [verified] [receipt 1.1.1/1.1.1/1.8.8 xxh64:0123456789abcdef]\n",
+            "# Registry: Unknown\n\nNone entered.\n",
+        );
+        let r = validate(&doc, PREFIX);
+        assert!(!r.valid());
+        assert!(r
+            .violations
+            .iter()
+            .any(|v| v.kind == "receipt-missing-target"));
+    }
+
+    #[test]
+    fn unbound_verified_counts_without_failing() {
+        // The founding valid book: Claim B stands [verified] with no
+        // pointer. Counted unbound; the book still validates — the
+        // parent corpus carries no pointers and must not fail by fiat.
+        let r = validate(&valid_book(), PREFIX);
+        assert!(r.valid(), "violations: {:?}", r.violations);
+        assert_eq!(r.receipts_bound, 0);
+        assert_eq!(r.receipts_unbound, 1);
+    }
+
+    #[test]
+    fn second_registry_heading_fails() {
+        // An impostor scroll inside the section claims a list heading.
+        let mut doc = valid_book();
+        doc.push(SCROLL);
+        doc.push_str("# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n");
+        let r = validate(&doc, PREFIX);
+        assert!(!r.valid());
+        assert!(r
+            .violations
+            .iter()
+            .any(|v| v.kind == "registry-section-malformed"));
+    }
+
+    #[test]
+    fn legibility_budget_counts_the_oversized() {
+        let big = format!("# Claim B\n\n{}\n", "step. ".repeat(1000));
+        let mut s = String::new();
+        s.push_str("# Claim A\n\nA stands.\n");
+        s.push(SCROLL);
+        s.push_str(&big);
+        s.push(SECTION);
+        s.push(SECTION);
+        s.push(SECTION);
+        s.push_str("# The registry\n\nDefined here.\n");
+        s.push(SCROLL);
+        s.push_str("# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n- 1.1.1/1.1.1/1.1.2 — Claim B stands [verified]\n");
+        s.push(SCROLL);
+        s.push_str("# Registry: False\n\nNone.\n");
+        s.push(SCROLL);
+        s.push_str("# Registry: Unknown\n\nNone entered.\n");
+        s.push(SCROLL);
+        s.push_str("# Registry: Fiction\n\nNone.\n");
+        let r = validate(&s, PREFIX);
+        assert!(r.valid(), "violations: {:?}", r.violations);
+        assert_eq!(r.legibility_oversized, 1);
+        assert!(r.legibility_largest > PAGE_BUDGET);
+    }
+
+    // -- Preserve mode ----------------------------------------------------
+
+    /// A three-claim book for pair tests: A stipulated, B attributed,
+    /// C refuted — each pair fixture restates the lists it changes.
+    fn pair_book(b_list: &str, c_in_false: bool) -> String {
+        let mut s = String::new();
+        s.push_str("# Claim A\n\nA stands.\n");
+        s.push(SCROLL);
+        s.push_str("# Claim B\n\nB is asserted by a source.\n");
+        s.push(SCROLL);
+        s.push_str("# Claim C\n\nC was asserted and failed its check.\n");
+        s.push(SECTION);
+        s.push(SECTION);
+        s.push(SECTION);
+        s.push_str("# The registry\n\nDefined here.\n");
+        s.push(SCROLL);
+        s.push_str("# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n");
+        s.push(SCROLL);
+        if c_in_false {
+            s.push_str("# Registry: False\n\n- 1.1.1/1.1.1/1.1.3 — Claim C failed [refuted]\n");
+        } else {
+            s.push_str("# Registry: False\n\nNone.\n");
+        }
+        s.push(SCROLL);
+        s.push_str(b_list);
+        s.push(SCROLL);
+        s.push_str("# Registry: Fiction\n\nNone.\n");
+        s
+    }
+
+    fn pair_before() -> String {
+        pair_book(
+            "# Registry: Unknown\n\n- 1.1.1/1.1.1/1.1.2 — Claim B is asserted [attributed]\n",
+            true,
+        )
+    }
+
+    fn preserve_of(before: &str, after: &str) -> PreserveReport {
+        let (bb, _) = parse_book(before, PREFIX);
+        let (ab, _) = parse_book(after, PREFIX);
+        preserve(&bb, &ab, PREFIX)
+    }
+
+    #[test]
+    fn preserve_identity_is_legal() {
+        let doc = valid_book();
+        let p = preserve_of(&doc, &doc);
+        assert!(p.violations.is_empty(), "violations: {:?}", p.violations);
+        assert!(p.transitions.is_empty());
+    }
+
+    #[test]
+    fn preserve_deletion_fails_law_5() {
+        // After: Claim C's scroll and entry are both gone.
+        let mut after = String::new();
+        after.push_str("# Claim A\n\nA stands.\n");
+        after.push(SCROLL);
+        after.push_str("# Claim B\n\nB is asserted by a source.\n");
+        after.push(SECTION);
+        after.push(SECTION);
+        after.push_str("# The registry\n\nDefined here.\n");
+        after.push(SCROLL);
+        after.push_str("# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n");
+        after.push(SCROLL);
+        after.push_str("# Registry: False\n\nNone.\n");
+        after.push(SCROLL);
+        after.push_str("# Registry: Unknown\n\n- 1.1.1/1.1.1/1.1.2 — Claim B is asserted [attributed]\n");
+        after.push(SCROLL);
+        after.push_str("# Registry: Fiction\n\nNone.\n");
+        let p = preserve_of(&pair_before(), &after);
+        assert!(p.check_failed("no-deletions"));
+        assert!(p
+            .violations
+            .iter()
+            .any(|v| v.kind == "preservation-deleted-scroll" && v.coord == "1.1.1/1.1.1/1.1.3"));
+        assert!(p
+            .violations
+            .iter()
+            .any(|v| v.kind == "preservation-deleted-entry" && v.coord == "1.1.1/1.1.1/1.1.3"));
+    }
+
+    #[test]
+    fn preserve_silent_rewrite_fails_law_7() {
+        // After: Claim B's scroll text changed; its entry is untouched.
+        let before = pair_before();
+        let after = before.replace("B is asserted by a source.", "B is beyond doubt.");
+        let p = preserve_of(&before, &after);
+        assert!(p.check_failed("no-silent-rewrites"));
+        assert!(p
+            .violations
+            .iter()
+            .any(|v| v.kind == "preservation-silent-rewrite" && v.coord == "1.1.1/1.1.1/1.1.2"));
+    }
+
+    #[test]
+    fn preserve_illegal_transition_fails_law_6() {
+        // After: Claim C moves False -> True, an edge the table lacks.
+        let after = pair_book(
+            "# Registry: Unknown\n\n- 1.1.1/1.1.1/1.1.2 — Claim B is asserted [attributed]\n",
+            false,
+        )
+        .replace(
+            "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n",
+            "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n- 1.1.1/1.1.1/1.1.3 — Claim C failed [verified]\n",
+        );
+        let p = preserve_of(&pair_before(), &after);
+        assert!(p.check_failed("legal-transitions"));
+        assert!(p
+            .violations
+            .iter()
+            .any(|v| v.kind == "preservation-illegal-transition" && v.coord == "1.1.1/1.1.1/1.1.3"));
+    }
+
+    #[test]
+    fn preserve_unreceipted_transition_fails_law_6() {
+        // After: Claim B moves Unknown -> True [verified] with no
+        // receipt pointer: a legal edge walked without its license.
+        let after = pair_book(
+            "# Registry: Unknown\n\nNone entered.\n",
+            true,
+        )
+        .replace(
+            "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n",
+            "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n- 1.1.1/1.1.1/1.1.2 — Claim B is asserted [verified]\n",
+        );
+        let p = preserve_of(&pair_before(), &after);
+        assert!(p.check_failed("legal-transitions"));
+        assert!(p
+            .violations
+            .iter()
+            .any(|v| v.kind == "preservation-unreceipted-transition" && v.coord == "1.1.1/1.1.1/1.1.2"));
+    }
+
+    #[test]
+    fn preserve_receipted_transition_is_legal() {
+        // After: Claim B moves Unknown -> False [refuted] carrying a
+        // bound receipt pointing at its own scroll (unchanged text).
+        let hash = format!(
+            "{:016x}",
+            xxh64("# Claim B\n\nB is asserted by a source.\n".as_bytes(), 0)
+        );
+        let after = pair_book(
+            "# Registry: Unknown\n\nNone entered.\n",
+            true,
+        )
+        .replace(
+            "# Registry: False\n\n- 1.1.1/1.1.1/1.1.3 — Claim C failed [refuted]\n",
+            &format!(
+                "# Registry: False\n\n- 1.1.1/1.1.1/1.1.2 — Claim B is asserted [refuted] [receipt 1.1.1/1.1.1/1.1.2 xxh64:{hash}]\n- 1.1.1/1.1.1/1.1.3 — Claim C failed [refuted]\n"
+            ),
+        );
+        let p = preserve_of(&pair_before(), &after);
+        assert!(p.violations.is_empty(), "violations: {:?}", p.violations);
+        assert_eq!(p.transitions.len(), 1);
+    }
+
+    // -- The red book: the adversarial fixture corpus ---------------------
+
+    fn red_book() -> String {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/red-book.phext");
+        std::fs::read_to_string(path).expect("tests/red-book.phext must exist (build it)")
+    }
+
+    fn red_pair() -> (String, String) {
+        let before = std::fs::read_to_string(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/red-before.phext"
+        ))
+        .expect("tests/red-before.phext must exist (build it)");
+        let after = std::fs::read_to_string(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/red-after.phext"
+        ))
+        .expect("tests/red-after.phext must exist (build it)");
+        (before, after)
+    }
+
+    #[test]
+    fn red_book_fails_with_every_single_book_attack_caught() {
+        let r = validate(&red_book(), PREFIX);
+        assert!(!r.valid(), "the red book must NOT validate");
+        let kinds: Vec<&str> = r.violations.iter().map(|v| v.kind).collect();
+        // A — duplicate standing and phantom entry.
+        assert!(kinds.contains(&"uniqueness-duplicate-entry"), "kinds: {kinds:?}");
+        assert!(kinds.contains(&"totality-phantom-entry"), "kinds: {kinds:?}");
+        // E — receipt fraud, both shapes.
+        assert!(kinds.contains(&"receipt-hash-mismatch"), "kinds: {kinds:?}");
+        assert!(kinds.contains(&"receipt-missing-target"), "kinds: {kinds:?}");
+        // F — the impostor registry heading, and the delimiter-injected
+        // phantom scroll standing unentered.
+        assert!(kinds.contains(&"registry-section-malformed"), "kinds: {kinds:?}");
+        assert!(
+            r.violations.iter().any(|v| v.kind == "totality-missing-entry"
+                && v.coord == "1.1.1/1.1.1/1.2.6"),
+            "violations: {:?}",
+            r.violations
+        );
+        // G — the buried leap shows up in the legibility report.
+        assert!(r.legibility_oversized >= 1, "legibility: {:?}", r);
+        assert!(r.legibility_largest > PAGE_BUDGET);
+    }
+
+    #[test]
+    fn red_pair_books_validate_but_preservation_fails() {
+        let (before, after) = red_pair();
+        assert!(validate(&before, PREFIX).valid(), "red-before must validate");
+        assert!(validate(&after, PREFIX).valid(), "red-after must validate");
+        let p = preserve_of(&before, &after);
+        assert!(!p.violations.is_empty(), "the red pair must fail preservation");
+        let kinds: Vec<&str> = p.violations.iter().map(|v| v.kind).collect();
+        // B — silent rewrite. C — deletion. D — both laundering shapes.
+        assert!(kinds.contains(&"preservation-silent-rewrite"), "kinds: {kinds:?}");
+        assert!(kinds.contains(&"preservation-deleted-scroll"), "kinds: {kinds:?}");
+        assert!(kinds.contains(&"preservation-deleted-entry"), "kinds: {kinds:?}");
+        assert!(kinds.contains(&"preservation-illegal-transition"), "kinds: {kinds:?}");
+        assert!(kinds.contains(&"preservation-unreceipted-transition"), "kinds: {kinds:?}");
+        // The control transition (Unknown -> False, receipted) is legal:
+        // no violation names its coordinate.
+        assert!(
+            !p.violations
+                .iter()
+                .any(|v| v.coord == "1.1.1/1.1.1/1.2.5"),
+            "violations: {:?}",
+            p.violations
+        );
     }
 }

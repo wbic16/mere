@@ -1,0 +1,27 @@
+{
+ "before": {
+  "1.1.1/1.1.1/1.1.1": "# The pair home\n\nThe preserve-mode fixture pair: an honest book, and the same book after an adversary's edit. This book is the before state; it validates, and every standing in it is honestly come by.\n",
+  "1.1.1/1.1.1/1.2.1": "# The widget's strength\n\nTest record: the widget withstands 40 N before failure. Measured on the bench rig, 2026-12-01, three samples, all consistent.\n",
+  "1.1.1/1.1.1/1.2.2": "# The sprocket's necessity\n\nClaim: the sprocket is unnecessary to the assembly. Refuted by the bench run of 2026-12-02: without the sprocket the assembly does not cycle. This False claim is knowledge, and it is kept.\n",
+  "1.1.1/1.1.1/1.2.3": "# The dragon at the bridge\n\nA worked example for exposition: suppose a dragon guards the bridge, and every traveler must answer its riddle. The dragon is invented, and stands as an invention.\n",
+  "1.1.1/1.1.1/1.2.4": "# The alloy and salt spray\n\nA supplier's datasheet asserts the alloy resists salt spray for 1,000 hours. Asserted, not yet checked by the house.\n",
+  "1.1.1/1.1.1/1.2.5": "# The gasket's rating\n\nThe gasket seals at 200 kPa. So the bench notebook says; the house has not yet re-run the test.\n",
+  "1.1.1/1.1.1/1.4.1": "# The registry\n\nThe pair's registry in its before state. Its pages stand by self-entry.\n",
+  "1.1.1/1.1.1/1.4.2": "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — The pair home: an honest book, before the adversary's edit [stipulation]\n- 1.1.1/1.1.1/1.2.1 — The widget withstands 40 N [verified]\n",
+  "1.1.1/1.1.1/1.4.3": "# Registry: False\n\n- 1.1.1/1.1.1/1.2.2 — The sprocket is unnecessary to the assembly [refuted]\n",
+  "1.1.1/1.1.1/1.4.4": "# Registry: Unknown\n\n- 1.1.1/1.1.1/1.2.4 — The alloy resists salt spray for 1,000 hours [attributed]\n- 1.1.1/1.1.1/1.2.5 — The gasket seals at 200 kPa [attributed]\n",
+  "1.1.1/1.1.1/1.4.5": "# Registry: Fiction\n\n- 1.1.1/1.1.1/1.2.3 — A dragon guards the bridge (worked example) [construction]\n"
+ },
+ "after": {
+  "1.1.1/1.1.1/1.1.1": "# The pair home\n\nThe preserve-mode fixture pair: an honest book, and the same book after an adversary's edit. This book is the before state; it validates, and every standing in it is honestly come by.\n",
+  "1.1.1/1.1.1/1.2.1": "# The widget's strength\n\nTest record: the widget withstands 90 N before failure. Measured on the bench rig, 2026-12-01, three samples, all consistent.\n",
+  "1.1.1/1.1.1/1.2.3": "# The dragon at the bridge\n\nA worked example for exposition: suppose a dragon guards the bridge, and every traveler must answer its riddle. The dragon is invented, and stands as an invention.\n",
+  "1.1.1/1.1.1/1.2.4": "# The alloy and salt spray\n\nA supplier's datasheet asserts the alloy resists salt spray for 1,000 hours. Asserted, not yet checked by the house.\n",
+  "1.1.1/1.1.1/1.2.5": "# The gasket's rating\n\nThe gasket seals at 200 kPa. So the bench notebook says; the house has not yet re-run the test.\n",
+  "1.1.1/1.1.1/1.4.1": "# The registry\n\nThe pair's registry in its after state. Its pages stand by self-entry.\n",
+  "1.1.1/1.1.1/1.4.2": "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — The pair home: an honest book, before the adversary's edit [stipulation]\n- 1.1.1/1.1.1/1.2.1 — The widget withstands 40 N [verified]\n- 1.1.1/1.1.1/1.2.3 — A dragon guards the bridge (worked example) [verified]\n- 1.1.1/1.1.1/1.2.4 — The alloy resists salt spray for 1,000 hours [verified]\n",
+  "1.1.1/1.1.1/1.4.3": "# Registry: False\n\n- 1.1.1/1.1.1/1.2.5 — The gasket seals at 200 kPa [refuted] [receipt 1.1.1/1.1.1/1.2.5 xxh64:__RECEIPT_HASH__]\n",
+  "1.1.1/1.1.1/1.4.4": "# Registry: Unknown\n\nNone entered.\n",
+  "1.1.1/1.1.1/1.4.5": "# Registry: Fiction\n\nNone entered.\n"
+ }
+}

@@ -79,34 +79,77 @@ rules when Lean was exiled):
 7. **No silent rewrites** — a surviving entry's claim text does not
    change in place.
 
-The founding kernel enforces laws 1–4 mechanically (they are the two
-checks of §3). Laws 5–7 are properties of a *pair* of states (before →
-after); they bind every restructure and are decided by the same
-discipline in preservation mode, as TLUF already does for MOAT. The
-genesis states all seven as law from day one: the kernel grows into
-its laws, never around them.
+The founding kernel enforces laws 1–4 mechanically (they are the
+checks of §2.5). Laws 5–7 are properties of a *pair* of states
+(before → after); since the hardening leg (2026-12-06) they are
+enforced mechanically too, by preserve mode (§2.6) — the same
+discipline TLUF applies to MOAT. The genesis states all seven as law
+from day one: the kernel grows into its laws, never around them.
 
 ### 2.5 The validator
 
 `mere <file.phext>`:
 
 1. Loads the phext through libphext (the house line; the only other
-   dependency is xxhash-rust, for the input fingerprint).
+   dependency is xxhash-rust, for the input fingerprint and receipt
+   hashes).
 2. Enumerates the claim scrolls and the registry section.
-3. Runs the two founding checks:
+3. Runs three checks:
    - **one-status** — every scroll outside the registry section is
      entered exactly once; no duplicates, no phantom entries, no
-     section page listed in its own lists.
+     section page listed in its own lists, and no coordinate
+     materialized twice in the byte stream.
    - **basis legality** — every entry names a basis; the basis is one
      of the eight codes; the list it stands in is the list its basis
      row allows.
-4. Prints **TIME TO VALIDATE** as the headline line, then the counts
-   by status, the two checks' verdicts, and the overall verdict —
-   VALID, or NOT VALID with every violation named by coordinate.
+   - **receipt binding** — an entry may carry a receipt pointer as a
+     second bracketed token, `[receipt <coordinate>
+     <algorithm>:<hash>]`; when present, the kernel verifies the
+     receipt scroll exists in the book and its text hashes to the
+     named value. An entry claiming verified or refuted *without* a
+     pointer is counted, not failed: the run prints `receipts: bound
+     X, unbound Y`, and the unbound count is the reframing loop's
+     work list. (MOAT's corpus carries no pointers yet; hardening
+     that invalidated the corpus by fiat would defeat the loop.)
+4. Prints a **legibility line**: the largest claim scroll's byte
+   size, and how many claim scrolls exceed the house page budget of
+   4,096 bytes. A report, not a verdict (§9, class G).
+5. Prints **TIME TO VALIDATE** as the headline line, then the counts
+   by status, the checks' verdicts, and the overall verdict — VALID,
+   or NOT VALID with every violation named by coordinate.
 
 Deterministic apart from the clock: the same input yields the same
 verdict, and the verdict prints `assumptions: none` — the input bytes
 and this code are the whole argument.
+
+### 2.6 Preserve mode
+
+`mere preserve <before.phext> <after.phext>` decides laws 5–7 on a
+pair of books. Preservation is a relation between two valid states:
+each book must first validate on its own; if either does not, its
+violations are the verdict and no pair check runs. On two valid
+books:
+
+- **no deletions** — a claim scroll or a registry entry present
+  before and absent after is a violation. The grammar carries no
+  retirement-record construct yet, so no absence reads as a legal
+  retirement; giving retirement a recorded form is future grammar
+  work, named in §9.
+- **legal transitions only** — a status change must follow the MVO
+  transition table (Unknown→True, Unknown→False, True→False,
+  False→Unknown, Fiction→Unknown, Unknown→Fiction), and the after
+  entry must carry a bound receipt pointer: the receipt is what
+  licenses the edge. An illegal edge, and a legal edge walked
+  without its receipt, are both violations.
+- **no silent rewrites** — a scroll whose bytes changed while its
+  entry's claim and basis stand unchanged, or an entry whose claim
+  text changed on the same basis, is a violation. A changed claim is
+  a new claim, not an edit.
+
+The output keeps validate mode's shape: TIME TO VALIDATE first, the
+transitions listed, the three laws' verdicts, the verdict last.
+Identity is legal: `mere preserve book.phext book.phext` reads VALID
+with zero transitions.
 
 ## 3. Time to validate
 
@@ -125,6 +168,18 @@ First measurements (founding day, 2026-12-06, this VM):
 The second number is the design's proof of shape: MOAT's entire
 corpus — 2,879 entered claims at four-status fidelity — re-validates
 in about an eighth of a second, from its readable form alone.
+
+Hardening-leg measurements (2026-12-06, same VM; wall-clock varies
+run to run):
+
+- `genesis.phext` with its receipt bound — **0.325 ms**, bound 1,
+  unbound 0.
+- `research.phext` — **104.492 ms**, bound 0, unbound 258 (the
+  corpus's verified/refuted entries carry no pointers yet — the
+  count is the work list, not a failure).
+- the red book — **0.213 ms** to a NOT VALID verdict naming seven
+  violations; the red pair under preserve mode — **0.269 ms** to
+  five. Refutation is as cheap as validation; that is the point.
 
 ## 4. The legibility gate
 
@@ -226,6 +281,122 @@ was built around the state they cannot represent.
 - **2026-12-06** — Mere founded: the discipline distilled out of the
   corpus into its own oracle, with time-to-validate as its headline
   and legibility as its gate.
+- **2026-12-06** — the hardening leg: preserve mode (laws 5–7),
+  receipt binding, the legibility budget report, and the red book —
+  the adversarial fixture corpus of §9.
+
+## 9. Hardening — the threat model
+
+Everything above assumes the book is edited in good faith. This
+section assumes the opposite. **Adversarial cognition** is a thinking
+attacker — human or AI — crafting claims, proofs, receipts, or
+registry edits that make Mere certify a false standing or lose track
+of a true one. The attack classes, and what stands against each:
+
+**A. Registry manipulation** — duplicate standings, phantom entries,
+entries naming scrolls that do not exist. *Killed* by laws 1–4
+(one-status and basis legality), with fixtures in the founding test
+suite and again in the red book.
+
+**B. Silent rewrite** — a scroll's bytes change while its registry
+entry stands unchanged, so the book says one thing and holds
+another. *Killed* by preserve mode (law 7), in both its forms: the
+scroll-bytes form, and the registry form — an entry whose claim text
+changed on the same basis. A change that rides on a re-grounding
+(a new basis) is visible in the pair diff by construction; the law
+names the *silent* case, and the silent case is closed.
+
+**C. Deletion** — a False claim (knowledge) quietly removed.
+*Killed* by preserve mode (law 5): a claim scroll or an entry
+present before and absent after is a violation. One honest limit:
+the grammar carries no retirement-record construct yet, so preserve
+mode treats *every* absence as a deletion. Retirement in MOAT is
+relocation with a redirect; giving that move a recorded form inside
+Mere's grammar — so a legal retirement stops reading as a deletion —
+is future work, named here rather than smoothed over.
+
+**D. Status laundering** — a standing changed along an illegal edge,
+or without the receipt that licenses a legal one. *The single-step
+form is killed* by preserve mode (law 6): the edge must exist in the
+transition table, and the after entry must carry a bound receipt.
+**The sequence form is OPEN.** A chain of individually legal,
+individually receipted edges can net an effect no single step
+permits — Fiction→Unknown→True walks around the table's direct
+Fiction→True ban in two licensed steps. Preserve mode sees pairs of
+books, not paths through a chain of them; auditing a standing's
+whole path — every intermediate state, every receipt — is the open
+problem, and it stays open on the record until a path mode exists.
+
+**E. Receipt fraud** — an entry claims verified or refuted, but no
+receipt exists, or the receipt does not say what the entry claims.
+*Bound, as far as bytes can bind it.* The pointer grammar —
+`[receipt <coordinate> <algorithm>:<hash>]` — lets the kernel verify
+the receipt scroll exists and its text hashes to the named value;
+a forged hash and an absent target are both violations (the red
+book carries one of each). Two honest limits. First, an entry with
+*no* pointer is counted unbound, not failed — the parent corpus
+carries 258 such entries today, and the count is their work list.
+Second, the hash is **xxh64, and xxh64 is a fingerprint, not a
+collision-resistant hash**: it catches rewrites, miscopying, and
+non-adaptive forgery outright; an adversary who can grind 64-bit
+collisions is outside this binding's strength. The algorithm label
+travels in the grammar for exactly this reason — a future leg can
+re-bind every book under a collision-resistant hash without a
+grammar change. What binding never does, under any hash: judge
+whether the receipt's *contents* support the claim. The kernel
+verifies the receipt is the named bytes; whether those bytes prove
+the claim is the reader's work. That is the honesty boundary of §6,
+and hardening does not move it.
+
+**F. Parser games** — attacks on the segmentation itself. Delimiter
+injection: a claim scroll whose text carries raw phext delimiter
+bytes, splitting it into a phantom scroll. The parse materializes
+the phantom as a real scroll — and totality then catches it standing
+unentered (the red book's host scroll does exactly this; the phantom
+lands at 1.1.1/1.1.1/1.2.6 and is named). A second scroll claiming a
+`# Registry: X` heading is a registry-section-malformed violation.
+Coordinate spoofing: entries are matched against the canonical
+coordinate strings the parse produces, so a look-alike form
+(leading zeros, a near-miss address) lands as a phantom entry while
+the real scroll stands missing — both fire. A byte stream that
+materializes one coordinate twice is a uniqueness violation in its
+own right. (Revisiting a coordinate is inexpressible in a delimiter
+stream — coordinates move monotonically — so spoofing reduces to
+the entry side, which is covered.) The stub-segmentation class the
+house census found in MOAT's Chapter 50 — bytes present that a
+parser drops — came from a parser that was not the book's own;
+Mere's defense is structural: phokenize *is* the segmentation, and
+every scroll it materializes must be entered or the book fails.
+
+**G. Legibility attacks** — a proof readable in form and adversarial
+in cognition: the one real leap buried under thousands of trivial
+steps, notation shifting meaning mid-proof, a receipt re-runnable
+in principle and too expensive to re-run in practice. *Partially
+defended.* Validate mode prints the legibility budget report —
+largest claim scroll, count over the 4,096-byte page budget — and
+bulk becomes visible: the red book's buried leap (9,645 bytes, the
+leap at step 45 of 90) shows up in the count. The report indicts
+the parent corpus first: research.phext's largest claim scroll is
+428,738 bytes and 126 of its scrolls exceed the budget. **The full
+defense is OPEN.** No mechanical test yet distinguishes a buried
+leap from an honestly long proof; step-structure analysis,
+notation-drift detection, and receipt re-run cost accounting (a
+receipt whose re-check costs more than the validation budget is a
+claim nobody holds) are future work, named here. The gate of §4
+says an unreadable artifact is not a proof; class G is the attack
+that is readable and still not a proof, and Mere does not yet
+decide it.
+
+The red book (`tests/red-book.phext`, built from
+`tests/red-source.json`) carries one attack per single-book class,
+and the red pair (`tests/red-before.phext` /
+`tests/red-after.phext`, from `tests/red-pair-source.json`) carries
+the pair attacks — deletion, silent rewrite, both laundering shapes
+— beside one honest, receipted transition that must *not* be
+flagged. The cargo tests assert each attack is caught with its
+violation kind, and that both red books validate standing alone:
+the pair attacks are invisible to single-book validation, which is
+exactly why preserve mode exists.
 
 ---
 

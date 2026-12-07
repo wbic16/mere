@@ -64,15 +64,19 @@ See DESIGN.md.
 
 ```sh
 cargo build --release
-cargo test                      # the two founding checks, tested
+cargo test                      # every check, tested — red book included
 ./target/release/mere genesis.phext
 ./target/release/mere /path/to/research.phext
+./target/release/mere preserve before.phext after.phext
 ```
 
-`mere` loads a .phext, enumerates its claim scrolls, runs the two
-founding checks — **exactly one status per claim-bearing unit** and
-**basis legality** — and prints TIME TO VALIDATE as the headline.
-Exit codes: 0 = VALID, 1 = NOT VALID, 2 = usage / I/O error.
+`mere` loads a .phext, enumerates its claim scrolls, runs the three
+validate-mode checks — **exactly one status per claim-bearing unit**,
+**basis legality**, and **receipt binding** — prints a legibility
+budget report, and headlines TIME TO VALIDATE. `preserve` mode
+decides the pair laws (no deletions, legal transitions only, no
+silent rewrites) on two books. Exit codes: 0 = VALID, 1 = NOT VALID,
+2 = usage / I/O error.
 
 The genesis phext is built from its source, never hand-edited:
 
@@ -90,6 +94,9 @@ python3 build_genesis_phext.py --check  # prints CURRENT when they agree
   founding scrolls at 9D coordinates, registry included.
 - `genesis-source.json` + `build_genesis_phext.py` — its source and builder.
 - `src/main.rs` — the whole validator. Small enough to read in one sitting.
+- `tests/` — the red book and the red pair: the adversarial fixture
+  corpus of DESIGN.md §9, each phext built from its source JSON by
+  its builder, each attack asserted caught by the cargo tests.
 - `LICENSE` — MIT.
 
 ## Lineage

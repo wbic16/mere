@@ -1,0 +1,33 @@
+# The pair home
+
+The preserve-mode fixture pair: an honest book, and the same book after an adversary's edit. This book is the before state; it validates, and every standing in it is honestly come by.
+# The widget's strength
+
+Test record: the widget withstands 90 N before failure. Measured on the bench rig, 2026-12-01, three samples, all consistent.
+# The dragon at the bridge
+
+A worked example for exposition: suppose a dragon guards the bridge, and every traveler must answer its riddle. The dragon is invented, and stands as an invention.
+# The alloy and salt spray
+
+A supplier's datasheet asserts the alloy resists salt spray for 1,000 hours. Asserted, not yet checked by the house.
+# The gasket's rating
+
+The gasket seals at 200 kPa. So the bench notebook says; the house has not yet re-run the test.
+# The registry
+
+The pair's registry in its after state. Its pages stand by self-entry.
+# Registry: True
+
+- 1.1.1/1.1.1/1.1.1 — The pair home: an honest book, before the adversary's edit [stipulation]
+- 1.1.1/1.1.1/1.2.1 — The widget withstands 40 N [verified]
+- 1.1.1/1.1.1/1.2.3 — A dragon guards the bridge (worked example) [verified]
+- 1.1.1/1.1.1/1.2.4 — The alloy resists salt spray for 1,000 hours [verified]
+# Registry: False
+
+- 1.1.1/1.1.1/1.2.5 — The gasket seals at 200 kPa [refuted] [receipt 1.1.1/1.1.1/1.2.5 xxh64:c04489dc68174a6c]
+# Registry: Unknown
+
+None entered.
+# Registry: Fiction
+
+None entered.

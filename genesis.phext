@@ -88,7 +88,7 @@ The section's own pages are not listed in their own lists; a registry cannot lis
 - 1.1.1/1.1.1/1.2.2 — A status is never bare: eight basis codes constrain which status an entry may carry [stipulation]
 - 1.1.1/1.1.1/1.2.3 — Seven founding laws govern the registry: totality, uniqueness, basis legality, receipt-backed, no deletions, legal transitions only, no silent rewrites [stipulation]
 - 1.1.1/1.1.1/1.2.4 — Time to validate is the headline metric: wall-clock from bytes to verdict, printed on every run [stipulation]
-- 1.1.1/1.1.1/1.2.5 — Lean is exiled for cause (kernel holes 14806, 14807, 14838; CVE-2026-72711; CVE-2026-72844; lean4 16198) and a Lean formalization carries zero evidence weight here [verified]
+- 1.1.1/1.1.1/1.2.5 — Lean is exiled for cause (kernel holes 14806, 14807, 14838; CVE-2026-72711; CVE-2026-72844; lean4 16198) and a Lean formalization carries zero evidence weight here [verified] [receipt 1.1.1/1.1.1/1.2.5 xxh64:708642d8390e1c4d]
 - 1.1.1/1.1.1/1.2.6 — Legibility is a hard gate: Mere has one form, the readable form, and no compiled shadow [stipulation]
 - 1.1.1/1.1.1/1.2.8 — Validation is continuous reframing against the corpus; the minimum is structure, never content; nothing is pruned [stipulation]
 # Registry: False
