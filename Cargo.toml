@@ -1,0 +1,9 @@
+[package]
+name = "mere"
+version = "0.1.0"
+edition = "2021"
+description = "Mere — a minimal math oracle. Phext-native: claims are scrolls at 9D coordinates, each holding exactly one status on a named basis. Validates a phext registry (one-status discipline + basis legality) and prints TIME TO VALIDATE as the headline. The distilled genesis of MOAT; the from-first-principles successor line to TLUF, written after Lean's exile."
+
+[dependencies]
+libphext = "=0.6.6"
+xxhash-rust = { version = "0.8", features = ["xxh64"] }
