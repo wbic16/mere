@@ -1,0 +1,283 @@
+# The reserve — eight alien variants of Mere
+
+Canonical Mere is the house oracle, and it stays the house oracle. These eight variants are held in reserve: instruments of comparison, never silent replacements. Every paper files in canonical Mere and MOAT discipline; the variants are run beside the filing under the comparison protocol (1.1.1/1.1.1/1.1.2) to ask whether the paper's claims would stand more cleanly in a form built for a different world. A cleaner parse under a variant is bookkeeping — evidence about the paper's shape and about canonical Mere's blind spots, never a change of venue.
+
+Each variant is derived, not costumed. The derivation runs the same way every time: a planetary constraint fixes what memory can be; memory fixes what a claim is; the claim fixes what a proof is; proof fixes validation and its headline metric; and the whole fixes a status discipline and a way to die. Where a variant's world cannot hold discrete standings, the variant does not fake them — it says what it holds instead.
+
+Why these eight: they were chosen for spread across the axes along which an oracle can differ. The substrate of memory runs fluid gradient, living performance, standing wave, colony body, place, crystal, field, sediment. The lifetime of the knower runs from hours (Ember's performers, Chorus's workers) to geological (Terminus's markers, Salt's strata), while the claim's lifetime runs independently. Addressing exists in some (Chorus's body, Terminus's longitudes), is replaced by frequency in one (Chord), and does not exist at all in two (Brine's gradients have sources, not addresses; Lodestone holds topology, not coordinates). And truth itself is differently held in each: maintained, performed, resonated, traversed, located, survived, linked, deposited.
+
+Canonical Mere holds truth in inscribed standings on a persistent surface, addressed in 9D, legible to a long-lived literate knower, validated in milliseconds. Every clause of that sentence is a local fact about Earth. The variants are what the discipline becomes when the local facts are replaced, one world at a time.
+
+Copyright (c) 2026 Phext, Inc.
+# The comparison protocol
+
+"Parses more cleanly" is a measurement, not an impression. For a paper P and a variant V, the protocol runs as follows.
+
+1. Parse P canonically first. The filing lands in canonical Mere and MOAT discipline regardless of what follows; the variant check never moves a filing.
+2. For each variant that can take P's claims at all, run that variant's parse procedure (the last scroll of its specification) over the same claims.
+3. Score three counts for V against the canonical parse of the same claims:
+   - Standings lost and gained, counted in both directions separately: claims that take a settled standing under V but stand Unknown (or cannot be entered) canonically — and claims canonical settles that V must leave unsettled, or cannot hold at its resolution at all.
+   - Basis strains: claims filed under a basis (canonical) or basis-analogue (V) that fits poorly — the ground named is not the ground the claim actually stands on. Counted per claim, one strain per poor fit.
+   - Derivation length: steps from claim to ground, summed over the claims both forms can take. Shorter is cleaner, all else equal.
+4. Judgement: one line per variant — cleaner, comparable, worse, or cannot take the paper — with the claim that decided it named.
+5. The three counts and the judgement are reported in the filing's distillation. Bookkeeping only: they describe the parse, they do not re-stand a single claim.
+
+A variant that cannot take a paper is a result, not an error: it marks a kind of content that variant's world cannot hold, and the mark is recorded with the reason.
+# Smoke test — the protocol's first exercise (2026-12-06)
+
+Material: the four claims of the Mere test book — 2+2=4, 2+2=5, e^(i*pi)=-1, pi=3.141. Canonical Mere's parse is the baseline: 4 of 4 claims settled, 0 basis strains, 6 derivation steps in total (2+2=4 in 1; 2+2=5 in 2, refuted through its sibling; e^(i*pi)=-1 in 2, Euler's formula plus the 50-digit evaluation; pi=3.141 in 1). Each variant was scored by the protocol's three counts against that baseline.
+
+- Brine (V1): takes 3 of 4. Standings lost 1 (e^(i*pi)=-1 — a gradient holds no phase), gained 0. Strains 2. Derivation steps 10 over the 3 taken. Judgement: worse — arithmetic survives as plume-matching, but at triple the length, and the phase claim has no shape in water.
+- Ember (V2): takes 4 of 4. Lost 0, gained 0. Strains 1 (the pi performance needs a precision budget, a smuggled inscription). Steps 7. Judgement: comparable — and cleaner on 2+2=5, which falls in 1 step against canonical's 2: the performance does not cite the true sum, it performs it.
+- Chord (V3): takes 4 of 4. Lost 0, gained 0. Strains 0. Steps 7. Judgement: comparable overall, cleaner on e^(i*pi)=-1 — 1 step against canonical's 2, because a half-cycle phase inversion is Chord's native act; pi=3.141 is refuted by an audible beat, a physical ground canonical Mere does not have.
+- Chorus (V4): takes 4 of 4. Lost 0, gained 0. Strains 1 (the phase claim needs a spiral structure the colony must be given, not one it grows). Steps 11, at the highest body-cost of the eight. Judgement: worse on this set — everything parses, nothing is quick; Chorus's ground is traffic, and these claims carry none.
+- Terminus (V5): takes 3 of 4. Standings lost 1 (e^(i*pi)=-1 — a world without cycles holds no phase), gained 0. Strains 2. Steps 11 over the 3 taken. Judgement: worse, and instructive: pi is a rotation-world constant, and this set is full of rotation.
+- Anneal (V6): takes 4 of 4. Lost 0, gained 0. Strains 2. Steps 6, in cycle-steps. Judgement: comparable in length, different in kind — Anneal refutes 2+2=5 and pi=3.141 by instability, a ground canonical Mere cannot state; its standings would all read "survived 1", and the parse says so.
+- Lodestone (V7): takes 3 of 4. Standings lost 1 (pi=3.141 stands below its resolution — it holds "between 3 and 4", not the decimal), gained 0. Strains 1. Steps 5 over the 3 taken. Judgement: worse on coverage, cleaner where it reaches — e^(i*pi)=-1 in 1 step, the half-twist.
+- Salt (V8): takes 3 of 4. Standings lost 1 (e^(i*pi)=-1 — a deposit encodes no rotation), gained 0. Strains 1. Steps 7 over the 3 taken. Judgement: worse on this set — ratios are native to Salt and assay precisely; rotation is not.
+
+The headline: no variant beats canonical Mere on the whole set, and the protocol records that without strain — the set is arithmetic, canonical's home ground. The yield is per-claim: two variants beat canonical on the phase claim, one on the false sum, and three worlds cannot hold the set's constants at all. First exercise of the protocol, run the day the reserve was built; the counts are bookkeeping.
+# The registry
+
+This section is the registry for variants.phext: one entry per claim-bearing scroll, rendered as four lists — True, False, Unknown, Fiction — each entry naming its scroll's coordinate, its one-line claim, and its basis.
+
+The variant specifications stand as stipulations: they are definitions, ours to state, exactly as the genesis's own discipline scrolls stand in Mere's founding book. The smoke-test results stand verified: they are a run performed and recorded at the filing. The section's own pages are not listed in their own lists; by the standing rule inherited from MOAT, they are entered by self-entry as True on a stipulation basis. Every scroll outside this section is listed exactly once.
+# Registry: True
+
+- 1.1.1/1.1.1/1.1.1 — Eight alien variants of Mere are held in reserve as instruments of comparison; canonical Mere remains the house oracle [stipulation]
+- 1.1.1/1.1.1/1.1.2 — A parse is cleaner under a variant when it loses fewer standings, strains fewer bases, and derives in fewer steps, scored by the comparison protocol [stipulation]
+- 1.1.1/1.1.1/1.1.3 — The protocol's first exercise: on the four test claims no variant beats canonical Mere whole; Chord and Lodestone take e^(i*pi)=-1 in one step, Ember refutes 2+2=5 in one step [verified]
+- 1.1.1/1.1.1/2.1.1 — Brine: on a lightless ocean world, memory is a chemical gradient maintained against diffusion, and a claim is a sustained steady state [stipulation]
+- 1.1.1/1.1.1/2.1.2 — Brine validates by re-tasting, prints time remaining against dissipation, and holds standing as a concentration, not a status [stipulation]
+- 1.1.1/1.1.1/2.1.3 — Brine dies by dilution and by pumping: it cannot tell conviction from truth; its parse procedure rounds the discrete into the continuous and counts the cost [stipulation]
+- 1.1.1/1.1.1/2.2.1 — Ember: on a radiation world where no inscription survives, memory is a performed repertoire and a claim is a derivation some living knower can perform [stipulation]
+- 1.1.1/1.1.1/2.2.2 — Ember validates by independent re-performance, grounds standing in the teaching lineage, and holds three temporal standings: Performed, Held, Lost [stipulation]
+- 1.1.1/1.1.1/2.2.3 — Ember dies by the successful error: it selects for performability, not truth; its parse procedure turns derivations into scripts and counts their steps [stipulation]
+- 1.1.1/1.1.1/2.3.1 — Chord: on a gas giant, memory is atmospheric resonance and a claim is a mode the air will answer [stipulation]
+- 1.1.1/1.1.1/2.3.2 — Chord validates by re-excitation, prints time to ring, and holds standing as amplitude in superposition, not as a bin [stipulation]
+- 1.1.1/1.1.1/2.3.3 — Chord dies by bandwidth: claims closer than its resolution merge into one beating mode; its parse procedure maps quantities to frequencies and listens [stipulation]
+- 1.1.1/1.1.1/2.4.1 — Chorus: in a colony of hour-lived knowers, memory is built structure and a claim is a chamber complex that states it [stipulation]
+- 1.1.1/1.1.1/2.4.2 — Chorus validates by traversal, counts cost in worker-lifetimes, and holds standings as deposited, eroding, or demolished [stipulation]
+- 1.1.1/1.1.1/2.4.3 — Chorus dies by disuse, which it cannot tell from falsehood; its parse procedure builds each claim and walks it [stipulation]
+- 1.1.1/1.1.1/2.5.1 — Terminus: on a tidally locked world, memory is place and a claim is a located assertion whose content includes its longitude in the light [stipulation]
+- 1.1.1/1.1.1/2.5.2 — Terminus validates by re-journey, measures validation in distance, and holds standing as a field graded along the terminator band [stipulation]
+- 1.1.1/1.1.1/2.5.3 — Terminus dies at its untestable edges and by the silent migration of eroding markers; its parse procedure refuses claims that presuppose a cycle [stipulation]
+- 1.1.1/1.1.1/2.6.1 — Anneal: on a world that melts daily, memory is a seed stock and a claim is a shape that asserts it will re-form as itself [stipulation]
+- 1.1.1/1.1.1/2.6.2 — Anneal validates by the cycle, counts confidence in consecutive identical returns, and holds standing as an ordinal count, never a verdict [stipulation]
+- 1.1.1/1.1.1/2.6.3 — Anneal dies by the lowest-energy lie, a false shape its physics prefers; its parse procedure melts each claim and re-derives what returns [stipulation]
+- 1.1.1/1.1.1/2.7.1 — Lodestone: for magnetoreceptive knowers, memory is magnetisation and a claim is a field configuration whose lines close [stipulation]
+- 1.1.1/1.1.1/2.7.2 — Lodestone validates by re-tracing, measures firmness as relaxation time, and holds standings as linking classes, coarse and finite [stipulation]
+- 1.1.1/1.1.1/2.7.3 — Lodestone dies by saturation and by blindness below its invariants; its parse procedure closes each claim into a trace and records every coarsening [stipulation]
+- 1.1.1/1.1.1/2.8.1 — Salt: on a desert world where water is the only solvent, memory is an evaporite deposit and a claim is a crust pattern with a recipe [stipulation]
+- 1.1.1/1.1.1/2.8.2 — Salt validates by re-dissolution and assay, times validation as dissolution time, and holds standing stratified by layer and clarity [stipulation]
+- 1.1.1/1.1.1/2.8.3 — Salt dies by the flood and by hygroscopic blur; its parse procedure deposits each claim, assays it back, and states its layer [stipulation]
+# Registry: False
+
+The False list stands empty. No variant has been refuted on its own ground. Each specification carries its failure mode inside itself, where it belongs: a variant's death is part of its definition, not a claim standing against it.
+# Registry: Unknown
+
+The Unknown list stands empty. The reserve holds nothing it has not finished stating: eight specifications, one protocol, one exercise, each entered at its standing.
+# Registry: Fiction
+
+The Fiction list stands empty. The variants are definitions, not fictions: each is stipulated whole, failure mode included, and stands or falls as an instrument. Nothing in this book is an invented entity held for exposition.
+# V1 — Brine, the gradient oracle: the world and its memory
+
+Constraint: an ocean world, kilometres of lightless water, no persistent solid surface within its knowers' reach. Anything set down drifts or dissolves; there is nothing to inscribe and no one with eyes. The knowers taste and feel: their senses are chemical gradients and pressure, and their world is what diffuses through it.
+
+Memory is a maintained chemical gradient. To remember is to keep secreting: a plume of tracer held at a steady concentration against diffusion by continuous effort. The archive is the water column itself, written in concentration, erased by entropy on a timescale of hours to days wherever the effort stops.
+
+A claim is a steady state — a gradient that holds a shape. It is not inscribed; it is sustained. Its content is the plume's pattern: this region richer, that region poorer, in proportions other knowers can taste.
+# V1 — Brine: proof, validation, standing
+
+A proof is a re-derivation by tasting. A second knower swims the plume, samples the concentrations along its own path, and re-derives the pattern from its own sensing; two independently tasted shapes that agree are the proof event. There is nothing to re-read later — later, the plume is whatever it has become.
+
+Validation is re-tasting, everywhere the claim reaches, against the claim's required proportions. Brine's headline metric is TIME REMAINING: the interval until an unmaintained claim dissipates below readability, printed against the time a re-derivation takes. A claim is held exactly while re-deriving it is cheaper than its decay; when the ratio passes 1, the claim is already gone. Canonical Mere prints the time to validate; Brine prints the time left.
+
+Status discipline: none, and it does not fake one. Standing is a concentration — a real number sliding toward zero. There is no True, only currently-held-at-strength; no False, only dissipated or actively cancelled; a refutation is a counter-plume, secreted by an opponent, that neutralises the claim's pattern where they meet.
+
+The basis-analogue is the maintenance itself: who secretes, at what rate, against what current. A standing's ground is a flow, not a receipt — stop the flow and the ground is gone. That is not Brine's flaw in its own terms; it is Brine's whole theory of what a ground is.
+# V1 — Brine: failure mode and parse procedure
+
+Failure mode: dilution, and capture by pumping. A claim nobody re-secretes diffuses into the background — the oracle forgets by physics, silently, with no event to record. Worse: a false pattern pumped hard enough holds exactly as well as a true one for as long as the pumping lasts. Brine cannot tell conviction from truth, because in Brine conviction is the mechanism of holding. Every Brine registry is partly a map of who cares most.
+
+Parse procedure:
+1. Take each claim of the paper and ask whether its content can be held as a concentration pattern at all. Claims about phase, rotation, or any content with no spatial distribution have no plume shape: record them unholdable and stop for those claims.
+2. For each holdable claim, name the plume: what is concentrated, where, and at what relative strengths the claim requires.
+3. Turn the paper's derivation into maintenance: each derivation step becomes a secretion step that must be re-performed continuously. Count the steps; that is the derivation length.
+4. Judge standing by the ratio of re-derivation time to dissipation time. A claim whose maintenance costs more than its decay allows is filed as already-lost; the rest stand at a strength proportional to the margin.
+5. Record strains: every place a discrete or exact content was rounded into a continuous concentration is one strain.
+# V2 — Ember, the performed oracle: the world and its memory
+
+Constraint: a high-radiation world. No inscription survives it: stored structure — crystal, polymer, magnetic domain — is scrambled within hours, and the same radiation keeps the knowers short-lived. Nothing persists except what living bodies carry and hand on before they die.
+
+Memory is a performance tradition. Knowledge is a repertoire of derivations kept alive by being performed — recited, computed, demonstrated hand over hand — each generation of performers learning by watching the last. Memory is not stored anywhere. It is rehearsed, or it is gone.
+
+A claim is a performance that terminates correctly. It exists exactly while some living knower can perform its derivation end to end; the statement of the claim is the performance's title, and the claim is the doing of it.
+# V2 — Ember: proof, validation, standing
+
+A proof is a performance before witnesses. The performer derives the claim from its givens, step by step, in the open; the witnesses hold the repertoire and confirm that the termination matches the claim. There is no artifact to inspect afterward — the checking is the event, and it is over when it is over.
+
+Validation is re-performance by a different performer than the claimant. Ember's headline metric is RE-PERFORMANCE LATENCY: the wall-clock of one full independent re-performance, with DRIFT PER GENERATION — the count of steps that differ from the received performance — as its accuracy figure. Canonical Mere asks how fast a stored proof can be checked; Ember asks how faithfully a living one can be repeated.
+
+Status discipline: three standings, all temporal. Performed — some living knower can do it now. Held — no one can perform it today, but the teaching chain is intact: a teacher exists who could restore it. Lost — the chain broke; the claim survives as a title with no performance under it, a name only. Standings decay on their own: Performed slides to Held, Held to Lost, and only re-teaching moves a claim back up.
+
+The basis-analogue is the lineage: the named chain of performers, teacher to student, back to the claim's first performance. A standing's ground is who taught whom — and a break in the chain is visible in the ground itself, which is more than a receipt can say.
+# V2 — Ember: failure mode and parse procedure
+
+Failure mode: the successful error. A copying slip that makes a performance easier, shorter, or more beautiful out-replicates the correct performance — Ember selects for performability, not truth, and its history is a graveyard of true claims that were awkward to perform. There is no appeal outside the repertoire: if no living performance contradicts the error, the error is the claim.
+
+Parse procedure:
+1. For each claim, write its derivation as a performance script: numbered steps a performer executes in order, from the claim's givens to its termination.
+2. Count the steps; that is the derivation length. A claim whose derivation cannot be made executable — it rests on inspecting a stored artifact, or on a computation no performer could finish in a lifetime — is unholdable: record it and stop for that claim.
+3. Perform the script once, strictly, on paper. If it terminates at the claim, the claim stands Performed; if it terminates elsewhere, the claim is refuted by performance; if it cannot terminate, the claim stands Held at best.
+4. Record strains: every appeal to a stored table, a fixed precision budget, or any reference the performance must stop and consult is one strain — Ember's ground is the lineage, and a consulted artifact is a smuggled inscription.
+# V3 — Chord, the resonant oracle: the world and its memory
+
+Constraint: a gas giant. At the knowers' level there are no solids and no shapes that keep: a pattern drawn in gas is weather, gone in a day. What persists is sound. The atmosphere rings in standing modes that outlive any storm, and the knowers hear across a spectrum far wider than ours.
+
+Memory is resonance. The atmosphere's mode structure is the archive: a pattern is remembered by being a mode the air itself sustains, re-excited by each generation of knowers, who sing into it and hear it answer. The archive is not kept by the knowers; it is kept by the world, and the knowers keep it excited.
+
+A claim is a mode: a named frequency and shape. To claim is to say — excite the air this way, and it will ring so. A claim's content is its spectrum.
+# V3 — Chord: proof, validation, standing
+
+A proof is excitation and answer. Sing the claim's excitation; if the atmosphere takes it up — resonating at the claimed mode, amplitude growing out of the noise — the claim is proved in the only sense Chord has: the world answers in kind. An excitation that damps is a refutation, delivered by the air itself.
+
+Validation is re-excitation from a different region. The modes are global; a resonance that only sounds locally is weather, not proof. Chord's headline metric is TIME TO RING: the count of cycles from excitation to lock, the oscillations a claim needs before it stands clear of the noise. Canonical Mere times a reading; Chord times a listening.
+
+Status discipline: spectral, not discrete — and it does not fake discreteness. A claim stands at an amplitude. Two claims can stand at once in superposition, and near claims blur into beats. Settled and refuted exist only at the extremes — locked, and damped. Between them lies most of knowledge, held honestly as a spectrum with numbers on it.
+
+The basis-analogue is the excitation record: what was sung, from where, and what the air answered. A standing's ground is a response, not a document — the world's own amplitude at the claimed frequency, measured by anyone with ears.
+# V3 — Chord: failure mode and parse procedure
+
+Failure mode: bandwidth. Two claims closer in frequency than the atmosphere's resolution cannot be held apart: they merge into a single beating mode, and the oracle sincerely holds their sum as one claim. And a great storm is broadband noise — in storm season nothing rings, and Chord's whole registry stands at noise level until the air clears. Chord's knowledge has weather.
+
+Parse procedure:
+1. For each claim, find its spectrum: state the claim as an excitation — what would have to be sung for the world to answer it. A claim with no excitation form, a claim about a text or an inscription as such, is unholdable; record it and stop for that claim.
+2. Map the claim's quantities to frequencies: counts become harmonic numbers, an equality becomes a frequency match, an inversion or negation becomes a half-cycle phase shift. Each mapping that must be imposed rather than found in the claim is one strain.
+3. Excite and listen, on paper: the paper's derivation is the excitation path — count its steps as the derivation length — and derive whether the claimed mode locks (proved), damps (refuted), or beats against a neighbouring claim from the same paper (record the interference; both stand at reduced amplitude).
+4. Judge standing by amplitude: locked claims stand settled, damped claims stand refuted, and everything between stands at its computed amplitude, reported as a number, never rounded into a bin.
+# V4 — Chorus, the colony oracle: the world and its memory
+
+Constraint: a colony organism. The knowers are workers who live for hours and never hold a whole thought between them; the colony lives for millennia and is the only knower there is. There is no writing. There is building — the colony's body and nest are its one persistent surface, and its one memory.
+
+Memory is structure. The nest's chambers, galleries, and marked paths are the archive; scent marks fade in days, but the built shape persists, and traffic through a shape refreshes its marks. The colony remembers what its body is shaped like, and it remembers nothing else.
+
+A claim is a deposited structure: a chamber complex whose shape states it — this many chambers, joined so, in this proportion. A claim holds in Chorus exactly while the structure stands and the traffic flows through it as the claim requires.
+# V4 — Chorus: proof, validation, standing
+
+A proof is a traversal. A worker released at the structure's entrance either completes the path the claim describes — arriving where the claim says, in the count the claim says — or it does not. The proof is a walk, repeated by many workers; the colony's verdict is the traffic's statistics, not any single walk.
+
+Validation is re-traversal by fresh workers who have never taken the path. Chorus's headline metric is TRAVERSAL COST IN BODIES: the number of worker-lifetimes one full validation consumes. It is the slowest metric of the eight, and Chorus does not apologise for it: its claims are load-bearing, and a claim that cannot bear traffic is demolished.
+
+Status discipline: deposited, eroding, demolished — standings of a structure, not of a proposition. A claim stands while its structure stands and is walked; erosion is continuous, so Chorus holds a stock, not a set, and its standings have mass. Refutation is a failed traversal, and its remedy is demolition and rebuild — never annotation. Chorus has no marginalia; it has rubble and new chambers.
+
+The basis-analogue is the traffic record: counts of completed and failed traversals, kept as marks at the structure's entrance. A standing's ground is use. The colony believes what its feet have confirmed.
+# V4 — Chorus: failure mode and parse procedure
+
+Failure mode: disuse is indistinguishable from falsehood. A true claim whose structure falls out of the traffic pattern erodes exactly as a false one does; when the colony later needs it, it is simply gone. Chorus cannot keep knowledge it does not use, and it has no way to say "true but forgotten" — its false and its forgotten are the same pile of rubble, and no audit can separate them afterward.
+
+Parse procedure:
+1. For each claim, design its structure: chambers for the claim's objects, galleries for its relations, counts for its quantities. A claim with no structural form — nothing in it that is a count, a ratio, or a connection — is unholdable; record it and stop for that claim.
+2. Walk it, on paper: trace the traversal the claim requires, passage by passage. Each chamber-to-chamber passage is one derivation step; count them.
+3. Judge: a traversal that completes as stated proves the claim; one that cannot complete — a gallery the claim needs and its own structure does not provide — refutes it; one that completes only by adding chambers the claim did not state carries one strain per added chamber.
+4. Report the metric honestly: steps multiplied by the worker-lifetime unit. A paper whose claims all parse but cost thousands of bodies to validate is a worse parse in Chorus than a shorter one, whatever its truth.
+# V5 — Terminus, the located oracle: the world and its memory
+
+Constraint: a tidally locked world. One face burns, one freezes, and life holds the terminator — a permanent twilight band circling the planet. There are no cycles at all: no day, no season, no rotation, nothing that returns. Time is marked only by erosion, and by travel along the band.
+
+Memory is place. Knowledge is anchored to locations along the light-gradient: cairns, cut marks, and standing structures at fixed positions, and what a marker means depends on where along the gradient it stands. The archive is a map that is also its own index — to shelve a claim is to choose its longitude.
+
+A claim is a located assertion: a marker at a position, stating what holds there. Its content includes its place. The same words cut at a different longitude are a different claim, and Terminus is not confused by this; it is the point.
+# V5 — Terminus: proof, validation, standing
+
+A proof is a journey. A knower travels to the marker, stands in its light, and checks the assertion against what that place shows. The claim is tested under the only conditions it was ever stated in, by a checker who had to go there.
+
+Validation is a re-journey by a knower travelling the other way around the band, arriving at the marker from the opposite direction. Terminus's headline metric is MIGRATION TIME: the travel time a re-validation costs, measured in the only clock this world has, which is distance. Canonical Mere validates in milliseconds because its claims live nowhere; Terminus's claims live somewhere, and the metric is the road.
+
+Status discipline: a field, not a list — and it does not fake a list. Standing is a function of position: one assertion can stand firm in the bright marches, weakly at mid-band, and be untestable in the dark, all at once and without contradiction, because the standing was never the words alone. Terminus holds a climate of belief, graded by longitude.
+
+The basis-analogue is the itinerary: the recorded journey, its direction of travel, and the light at arrival. A standing's ground is where the checker stood when they checked.
+# V5 — Terminus: failure mode and parse procedure
+
+Failure mode: the untestable edges, and the silent migration of markers. Claims near the extremes can never be visited — too hot, too cold — so the edges of Terminus's knowledge are permanently unsettled by climate, and the oracle knows it and cannot help it. And the markers erode: a claim whose cairn slumps migrates, silently, into a claim about a slightly different place, and no one can say when it moved. Terminus's oldest claims are about places that no longer quite exist.
+
+Parse procedure:
+1. For each claim, ask where it lives: what position in the gradient its content presupposes. A claim that presupposes a cycle — a period, a phase, a rotation, a return — has no home longitude: record it unholdable and stop for that claim. This is Terminus's sharpest cut: pi enters our mathematics through circles and cycles, and Terminus has neither turning wheels nor returning lights, only surveyed curvature at heroic cost.
+2. For each holdable claim, place it: assign its longitude by the conditions its derivation needs, and restate the claim as located.
+3. Derive the journey: the paper's derivation steps become legs of travel; count them as the derivation length, and mark every step that must be taken in light too strong or too weak for the checker as one strain.
+4. Judge standing by arrival: a journey that arrives and finds the place as stated proves the claim at that longitude. The same claim at other longitudes stands exactly as settled as the journeys made there — report the standing as a range along the band, never as a point.
+# V6 — Anneal, the melt oracle: the world and its memory
+
+Constraint: a world of violent thermal cycling. Every day the surface melts entire; every night it re-freezes. Nothing built survives the noon. The only persistence is self-templating: a crystal seed carried through the melt grows, as the world cools, into the crystal it was. Shape is inherited through dissolution, or it is not inherited at all.
+
+Memory is the seed stock. Keepers carry small perfect crystals through the melt in insulated vaults, and the world's knowledge is the collection of shapes that reliably re-grow. The archive re-forms nightly — or it does not exist.
+
+A claim is a seed. To claim is to present a seed and assert: melt me, cool me, and I return as this. A claim's content is a shape, and the claim itself is the shape's stability.
+# V6 — Anneal: proof, validation, standing
+
+A proof is the cycle. The seed is melted entire and the melt cooled under the standard night; the re-grown crystal is compared against the claimed shape, facet by facet. Proof is survival with identity — nothing else is offered, and Anneal holds that nothing else was ever on offer anywhere.
+
+Validation is repetition across cycles: one return proves little, and the registry counts consecutive identical returns. Anneal's headline metric is CYCLES TO CONVERGENCE: the number of melt-freeze cycles before a claim's re-formed shape stops changing. Canonical Mere validates once, instantly; Anneal validates nightly, forever, and its confidence is a count of nights.
+
+Status discipline: an ordinal, not a verdict — and it does not fake a verdict. A claim stands at the number of consecutive cycles it has survived unchanged; "survived 412" is a complete standing in Anneal. There is no True. There is not-yet-refuted-by-the-melt, with a count. Refutation is a changed return: the claim falls to zero, and its new shape, if that stabilises, is a new claim beginning its own count.
+
+The basis-analogue is the cycle log: growth rings in a keeper crystal that is never melted, recording each night's comparison. A standing's ground is a witnessed history of returns.
+# V6 — Anneal: failure mode and parse procedure
+
+Failure mode: the lowest-energy lie. Some false shapes are thermodynamically favoured: they re-form perfectly, forever, because the melt prefers them — and Anneal cannot distinguish "true" from "merely the shape this world's physics finds cheapest". Its other death is the hard season: one exceptional melt erases the seed stock indiscriminately, true and false together, and the oracle wakes to a world of first claims.
+
+Parse procedure:
+1. For each claim, cut its seed: state the claim as a shape that could re-form — its objects become facets, its relations become angles, its quantities become proportions. A claim whose content cannot be a shape is unholdable; record it and stop for that claim.
+2. Run one cycle in derivation: melt the claim — drop every part of it that is notation, convention, or presentation — then re-derive it from the seed under the paper's own rules. What returns unchanged is the claim's stable content; what returns changed is its refuted part; what does not return at all is its melt-loss.
+3. Count: the derivation length is the number of re-derivation steps per cycle. The standing a new claim would hold is 1 by construction, and the parse must say so rather than borrow the authority of cycles it has not survived.
+4. Record strains: every place the re-derivation needed a keeper's hand — an unstated convention the parser supplied to make the shape return — is one strain. Three strains on one claim demote it to melt-loss: it did not re-form; it was rebuilt.
+# V7 — Lodestone, the field oracle: the world and its memory
+
+Constraint: a magnetoreceptive world. Its knowers sense fields the way we see light: directly, in high resolution, as the primary sense. Surfaces are poor and rare, and nothing about the knowers rewards inscription. What carries state is the field — in magnetised rock, in the planet's own magnetosphere, in the knowers' bodies.
+
+Memory is magnetisation and topology. A pattern is remembered as a field configuration held in iron-bearing stone; and what survives perturbation is not the field's strength but its topology — how its lines link, wind, and close.
+
+A claim is a field configuration whose lines close. To claim is to exhibit a configuration and assert its invariant: these lines link so many times, wind so, and close. A configuration whose lines do not close is not a false claim in Lodestone; it is not a claim at all. It leaks away before it can be stated.
+# V7 — Lodestone: proof, validation, standing
+
+A proof is a following. A checker traces a field line from any point of the configuration, through the whole pattern, and arrives back at the start carrying the claimed winding — or does not. The proof is the completed trace.
+
+Validation is re-tracing from a different starting point, under perturbed conditions: a real invariant survives shaking. Lodestone's headline metric is RELAXATION TIME: the interval after a perturbation before the field settles back to its invariant — the measure of how firmly the claim is itself. Canonical Mere reads a registry; Lodestone waits for a field to stop trembling.
+
+Status discipline: invariant classes — finite, coarse, and honest about both. A claim stands as its linking class. Standings are integers and parities, not verdicts, and two claims with the same invariant hold the same standing whether their contents agree or not. Lodestone does not hold True and False; it holds linked-so, wound-so, closed. A claim finer than its classes — an exact decimal, a long exact text — has no standing at all until it is coarsened into one.
+
+The basis-analogue is the trace: the recorded path of a completed following, with its starting point and the perturbations it survived. A standing's ground is a journey around the lines.
+# V7 — Lodestone: failure mode and parse procedure
+
+Failure mode: saturation, and blindness below the invariant. Drive the field too strong and everything aligns: all distinctions vanish into a single direction, and the oracle holds one claim about everything. And permanently: whatever differs only within a class is invisible. Lodestone can be serenely correct about the topology of a paper and wholly wrong about its content, and it cannot feel the difference. That is the price of a standing that no perturbation can shake: it is shaken by nothing, including the truth.
+
+Parse procedure:
+1. For each claim, find its configuration: state the claim as a pattern of lines that must close — objects become sources, relations become linkages, an equality becomes a closure. A claim that cannot be closed at its stated precision is unholdable at that precision; record whether a coarsened form closes, and at what class.
+2. Trace it, on paper: follow the claim's derivation as a path. Each return to a previously visited point is a winding. Count the steps as the derivation length.
+3. Judge: a trace that closes with the claimed invariant proves the claim at its class; a trace that closes with a different invariant refutes it; a trace that does not close means the claim was never holdable here, whatever its standing elsewhere.
+4. Record strains: every coarsening — every place the claim's content was rounded to fit a class — is one strain, and the parse reports the class it landed in beside the claim's original precision, so the loss is on the record.
+# V8 — Salt, the deposit oracle: the world and its memory
+
+Constraint: a desert world where water is the only solvent and rain is a generational event. There is no ink and nothing to make it from. Chemistry — all of it — is done by dissolution and evaporation, and what persists is what water leaves behind.
+
+Memory is the deposit. A solution is carried to a pan, spread, and dried; the salts fall out in sequence, and the pattern of the crust is the record. Stratigraphy is automatic: each deposit lies on the last, and the archive is a stack of crusts, oldest at the bottom, that no one can edit without dissolving the whole pan. Salt's past is not merely kept; it is load-bearing.
+
+A claim is a crust pattern: a stated mixture, deposited in a stated order, whose assay on re-dissolution returns the claim's quantities. A claim is a recipe with a residue.
+# V8 — Salt: proof, validation, standing
+
+A proof is re-dissolution and assay. The crust is dissolved; the solution is tested — taste, precipitation, flame colour, the weight of each recovered salt — and the recovered quantities are compared against the claim. Proof is getting the same salts back.
+
+Validation is the assay of a second pan, deposited independently from the same recipe. Salt's headline metric is DISSOLUTION TIME: the interval from wetting the crust to a completed assay, including the drying that must precede any second reading. Canonical Mere reads instantly because its medium is light on a page; Salt's medium is solubility, and its metric is honest about the wait.
+
+Status discipline: stratified standing. A claim stands at the depth of its layer and the clarity of its assay: freshly deposited and cleanly assayed stands high; a claim whose layer was blurred by a damp season stands degraded — not false, but no longer readable at its stated precision. False is an assay that returns different salts. There is no appeal from the pan.
+
+The basis-analogue is the recovered weights: the assay sheet, kept as a small standard crust beside the claim's pan. A standing's ground is what came back out of the water.
+# V8 — Salt: failure mode and parse procedure
+
+Failure mode: the flood. One true rain dissolves the archive wholesale — every pan at once, all layers together — and Salt's knowledge ends not claim by claim but as an ecology. Short of the flood: hygroscopic blur. Claims whose salts drink moisture from the air creep a little further every year, smearing their own quantities, so the oldest claims are the least precise and no one can say when they stopped being exact. Salt's archive is honest, complete, and slowly dissolving in the air of its own world.
+
+Parse procedure:
+1. For each claim, write its recipe: the claim's quantities become mixture proportions, its objects become salts, its relations become deposition order. A claim with no quantitative or compositional content — a pure existence claim, a claim about rotation or phase — is unholdable; record it and stop for that claim.
+2. Deposit it, on paper: run the claim's derivation as a deposition sequence. Each derived quantity is a salt falling out; count the falls as the derivation length.
+3. Assay it: re-derive the claim from the deposited quantities alone, without the paper. What the assay returns is the claim's standing. A mismatch in any quantity refutes that quantity's part of the claim; a quantity the assay cannot recover at the stated precision is one strain.
+4. Report the layer: a new paper's claims deposit on top. The parse states their depth and the blur they should expect, so the filing knows its own half-life in the stack.
