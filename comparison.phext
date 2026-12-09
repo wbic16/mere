@@ -42,6 +42,9 @@ No check/preserve equivalent exists for oleans: the artifact is opaque to any su
 # The frame
 
 Lean is binary and Mere is non-binary in three senses. Verdict: one bit against four standings on eight bases. Artifact: a binary checked form against a book that is its own checked form. Trust: all-or-nothing in kernel, toolchain, and axioms against trust distributed across standings, bases, and receipts, with the reader checking the argument. Our synthesis — the organizing claim of COMPARISON.md, held as synthesis, open to a counterexample on any of the three senses.
+# Two bits per statement
+
+By definition (Will, 2026-12-08), a Mere statement's standing is two bits of information: 00 — Disproven (lies); 01 — Unknown (uncertain); 10 — Proved (truth); 11 — Story/Commentary (fiction). One bit carries the truth of the matter; the other carries what kind of speech it is. Lean spends one bit per claim — the kernel's accept or reject — and nothing else survives the check. Mere spends two bits per statement, and names the basis beside the bits.
 # The registry
 
 This section is Mere's registry for comparison.phext: one entry per claim-bearing scroll, rendered as four lists — True, False, Unknown, Fiction — each entry naming its scroll's coordinate, its one-line claim, and its basis.
@@ -58,6 +61,7 @@ The section's own pages are not listed in their own lists; a registry cannot lis
 - 1.1.1/1.1.1/1.2.6 — TLUF check + preserve gates the parent corpus and caught silent rewrites in real filings: 26 violations at Paper 125, 15 at Paper 127, both restored and re-run ACCURATE [verified]
 - 1.1.1/1.1.1/1.2.7 — Mere does not check derivations: the kernel checks bookkeeping only, and the reader checks the argument [stipulation]
 - 1.1.1/1.1.1/1.2.8 — Mere's verdict is a standing, not a bit: four statuses constrained by eight basis codes, Unknown first-class [stipulation]
+- 1.1.1/1.1.1/1.2.14 — A Mere statement's standing is two bits by definition: 00 Disproven, 01 Unknown, 10 Proved, 11 Fiction; Lean spends one bit per claim [stipulation]
 # Registry: False
 
 The False list stands empty at this book's founding. Nothing filed here has yet been refuted. When a refutation receipt arrives, the claim falls here along a legal edge, with its history kept.

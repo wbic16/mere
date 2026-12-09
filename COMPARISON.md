@@ -9,6 +9,18 @@ table says so — the honesty is the contrast._
 
 ## The frame
 
+In bits: Lean spends one bit per claim — the kernel's accept or
+reject, and nothing else survives. A Mere statement's standing is
+two bits, by definition (Will, 2026-12-08):
+
+- 00 — Disproven — lies
+- 01 — Unknown — uncertain
+- 10 — Proved — truth
+- 11 — Story/Commentary — fiction
+
+— with the basis named beside the bits. The three senses below are
+what the extra bit buys.
+
 **Verdict.** Lean's kernel answers one bit: accept or reject. A claim
 carries no graded standing, and a declaration proved with `sorry`
 enters the environment on the same surface as a proved one — the
