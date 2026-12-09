@@ -1,0 +1,166 @@
+{
+  "section": "C",
+  "section_title": "What Lean checks",
+  "lessons": [
+    {
+      "id": "C1",
+      "title": "Contexts and dependent functions",
+      "url": "https://www.leanmath.ai/essentials/learn/c-essentials-contexts-dependent-functions",
+      "builds_on": [
+        "B5 · Quantifiers",
+        "B9 · Curry–Howard: propositions as types"
+      ],
+      "claims": [
+        "The course teaches that a context in Lean, written Gamma, is a list of variables with their types, and the typing judgment Gamma |- t : tau reads that in context Gamma the term t has type tau [attributed]",
+        "The course teaches that context order matters in Lean because a type may mention an earlier variable, so an entry cannot be swapped before a variable it uses [attributed]",
+        "The course teaches that checking typing judgments is the main work of Lean's kernel, which it describes as the part of Lean that has the last word on every definition and proof [attributed]",
+        "The course teaches that a dependent function type (x : alpha) -> beta x is a function type whose result type beta x mentions the argument x, with a family beta : alpha -> Type [attributed]",
+        "The course teaches that introduction of a dependent function in Lean is by fun, which adds x : alpha to the context, and elimination is application, where f a has type beta a for f : (x : alpha) -> beta x and a : alpha [attributed]",
+        "The course teaches that the ordinary function type alpha -> beta is the special case of a dependent function type in which the result type does not mention the argument [attributed]",
+        "The course teaches that in Lean, forall x : alpha, P x is the dependent function type (x : alpha) -> P x when P x is a proposition, so universal introduction is fun and universal elimination is application [attributed]"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Dependent pairs",
+      "url": "https://www.leanmath.ai/essentials/learn/c-essentials-dependent-pairs",
+      "builds_on": [
+        "C1 · Contexts and dependent functions"
+      ],
+      "claims": [
+        "The course teaches that a dependent pair type in Lean, (x : alpha) x beta x, also written Sigma x : alpha, beta x, has values <a, b> with a : alpha and b : beta a, so the second component's type depends on the first component's value [attributed]",
+        "The course teaches that for a dependent pair q in Lean, the projections are q.1 : alpha and q.2 : beta q.1, and the projections of <a, b> compute to a and b [attributed]",
+        "The course teaches that the ordinary pair type alpha x beta in Lean is the case of a dependent pair in which the family does not depend on its argument, although Lean defines it separately as Prod [attributed]",
+        "The course teaches that a subtype in Lean, { x : alpha // P x } for a predicate P : alpha -> Prop, is a pair <a, h> of a value a : alpha and a proof h : P a, with fields val and property [attributed]",
+        "The course teaches that in Lean, exists x : alpha, P x is a proposition and is the dependent-pair construction read for propositions, unlike a subtype or dependent pair, which are types [attributed]",
+        "The course teaches that a proof of an existential in Lean can be taken apart only to prove another proposition and, without an axiom, never yields data, so projecting its witness is refused [attributed]",
+        "The course teaches that extracting a choice function from forall x, exists y, R x y in Lean uses Classical.choose and Classical.choose_spec and depends on the axiom Classical.choice, whereas a function into subtypes already contains its choice function in its val projections [attributed]"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Universes, Prop and Type",
+      "url": "https://www.leanmath.ai/essentials/learn/c-essentials-universes-prop-type",
+      "builds_on": [
+        "C1 · Contexts and dependent functions",
+        "C2 · Dependent pairs"
+      ],
+      "claims": [
+        "The course teaches that Lean does not allow Type : Type, because a type of all types containing itself would allow Girard's paradox and a proof of False, so Lean arranges types in a hierarchy of universes [attributed]",
+        "The course teaches that in Lean, Nat : Type, Type : Type 1, and Type 1 : Type 2, and Lean's name Sort unifies them with Prop as Sort 0 and Type u as Sort (u + 1) [attributed]",
+        "The course teaches that Lean's universes are not cumulative, so each type lives in exactly one universe, and Lean lifts a type to a higher universe only on request, for example ULift Nat [attributed]",
+        "The course teaches that in Lean, if alpha : Type u and beta : Type v then alpha -> beta : Type (max u v), and the same max rule applies to dependent function types and products, which the course calls predicative [attributed]",
+        "The course teaches that Prop is impredicative in Lean: a dependent function type whose result is a proposition is itself a proposition whatever its argument ranges over, formalised by (x : alpha) -> beta x : Sort (imax u v), where imax u v is 0 when v is 0 and max u v otherwise [attributed]",
+        "The course teaches that in Lean a proof cannot in general be taken apart to compute data, because a proposition-valued recursor such as Or.casesOn can only eliminate into Prop, with exceptions for the axiom of choice and for subsingletons [attributed]",
+        "The course teaches that a definition in Lean can take universe level parameters, written .{...}, which Lean fills in at each use, and this is universe polymorphism as in List.{u} (alpha : Type u) : Type u [attributed]"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Inductive types and recursors",
+      "url": "https://www.leanmath.ai/essentials/learn/c-essentials-inductive-types-recursors",
+      "builds_on": [
+        "C3 · Universes, Prop and Type",
+        "A8 · Recursion and termination"
+      ],
+      "claims": [
+        "The course teaches that neither match nor recursion is part of the core that Lean's kernel checks; for each inductive type the kernel knows the type, its constructors, its recursor, and how the recursor computes [attributed]",
+        "The course teaches that an inductive declaration in Lean adds its constructors as introduction rules, the only ways to build values of the type, and an elimination rule called the recursor or eliminator, named after the type such as Nat.rec [attributed]",
+        "The course teaches that a recursor in Lean takes a motive saying what the result is, possibly a different type for each constructor case, then one minor premise per constructor, and finally the value being eliminated as the major premise [attributed]",
+        "The course teaches that Nat.rec in Lean has computation rules returning the zero case at Nat.zero and applying the succ case to n and to Nat.rec at n at Nat.succ n, and needs no termination check because it only recurses on the predecessor [attributed]",
+        "The course teaches that Lean's equation compiler translates match and structural recursion into terms built from recursors, sits outside the kernel, and the kernel checks only the term it produces [attributed]",
+        "The course teaches that the same recursor in Lean gives recursion with a constant motive and induction with a motive into Prop, where the recursive argument supplied in a successor case is the induction hypothesis [attributed]",
+        "The course teaches that an inductive family in Lean, such as Even : Nat -> Prop or Vec alpha : Nat -> Type, has parameters fixed throughout and indices chosen by its constructors, and its recursor's motive takes the index as well [attributed]",
+        "The course teaches that Or.rec in Lean can only return proofs, while And.rec may return values of any universe because And is a subsingleton with one constructor whose arguments are proofs, which the course calls subsingleton elimination [attributed]"
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "Equality and reduction",
+      "url": "https://www.leanmath.ai/essentials/learn/c-essentials-equality-reduction",
+      "builds_on": [
+        "C4 · Inductive types and recursors"
+      ],
+      "claims": [
+        "The course teaches that Lean distinguishes definitional equality, which Lean checks by computing both sides until they agree, from propositional equality a = b, which needs a proof, and every definitional equation can be proved with rfl but not conversely [attributed]",
+        "The course teaches that Lean checks definitional equality by reduction with the beta rule applying a fun to its argument, the delta rule unfolding a definition, the iota rule running a recursor on a constructor, and the zeta rule replacing a let variable by its value [attributed]",
+        "The course teaches that reduction in Lean can get stuck when recursion must inspect a variable that is neither a constructor form such as zero nor a successor, as with 0 + n for a variable n, while n + 0 reduces to n [attributed]",
+        "The course teaches that equality in Lean is an inductive family Eq with a single constructor Eq.refl : a = a, and rfl is Eq.refl accepted as a proof of a = b when a and b reduce to the same term [attributed]",
+        "The course teaches that whether rfl proves an equation in Lean depends on how the functions in it are defined, not only on whether the equation is true, and a function defined by well-founded recursion is irreducible by default so rfl can fail on it even for closed arguments [attributed]",
+        "The course teaches that Eq.subst in Lean transports a proof along an equality: from h : a = b and a proof of motive a it gives a proof of motive b, and the rewrite notation h ▸ e works the motive out from the expected type [attributed]"
+      ]
+    },
+    {
+      "id": "C6",
+      "title": "Elaboration",
+      "url": "https://www.leanmath.ai/essentials/learn/c-essentials-elaboration",
+      "builds_on": [
+        "C5 · Equality and reduction",
+        "A9 · Type classes"
+      ],
+      "claims": [
+        "The course teaches that what a user types in Lean is not what Lean checks: Lean parses a command into syntax, expands notations, elaborates the syntax into a term of its small core theory, and has the kernel check that term [attributed]",
+        "The course teaches that elaboration in Lean fills in implicit arguments, finds type class instances, and inserts coercions, and implicit and named arguments exist only in the written language, becoming plain function application in the elaborated term [attributed]",
+        "The course teaches that for each implicit argument the elaborator in Lean creates a metavariable and solves it by unification, which the course defines as checking that two types are definitionally equal while assigning metavariables on the way [attributed]",
+        "The course teaches that elaboration in Lean fails when nothing determines a metavariable, and the user can supply the missing argument by a type annotation, a type ascription, a named argument, or by giving every argument after @ [attributed]",
+        "The course teaches that an instance-implicit argument in Lean, written in square brackets, is found by searching the declared instances, that the search waits until the types are known, and that default instances apply when a numeral's or operator's type is never settled [attributed]",
+        "The course teaches that when the elaborator in Lean expects one type and finds another it tries to insert a coercion found by instance search too, for example Nat.cast for a natural number used as an integer, and where the coercion is inserted changes the meaning [attributed]",
+        "The course teaches that the elaborator in Lean is extensible and can have bugs and is not what is trusted, because the term it produces goes to the kernel, which performs no unification and checks only the finished, fully explicit term [attributed]"
+      ]
+    },
+    {
+      "id": "C7",
+      "title": "The kernel and the trust boundary",
+      "url": "https://www.leanmath.ai/essentials/learn/c-essentials-kernel-trust-boundary",
+      "builds_on": [
+        "C6 · Elaboration",
+        "B6 · Constructive and classical reasoning"
+      ],
+      "claims": [
+        "The course teaches that Lean trusts none of its elaboration machinery, including unification, instance search, coercions and tactics, and that what the elaborator produces goes to a small separate program, the kernel, which checks the finished term against the rules of Lean's type theory [attributed]",
+        "The course teaches that for a theorem the kernel in Lean checks that the statement is a well-formed type and that the proof term has that type, using reduction where needed, and runs no tactics because every by block has already become a term [attributed]",
+        "The course teaches that an axiom in Lean declares a constant with a type and no value, and the kernel checks only that the type is well formed, not that the axiom is consistent, so a false axiom can yield a proof of False that the kernel accepts step by step [attributed]",
+        "The course teaches that sorry in Lean is the axiom sorryAx, which proves anything, and native_decide records its result as a new axiom so the result rests on the whole compiler rather than on the small kernel, unlike decide, which the kernel rechecks by reduction [attributed]",
+        "The course teaches that #print axioms t in Lean lists every axiom t depends on through every lemma it uses, however indirectly, and a list containing at most propext, Classical.choice and Quot.sound means the theorem is proved relative to Lean's type theory and those axioms [attributed]",
+        "The course teaches that a checked theorem in Lean proves its statement relative to its axioms, but no checker answers whether the statement and its definitions say what anyone meant, which a person must confirm [attributed]",
+        "The course teaches that the kernel itself in Lean is trusted, not proved correct, that soundness bugs in Lean 4's kernel have been found and fixed, and that the remedy the course names is rechecking proofs with independent checkers such as Lean4Lean [attributed]"
+      ]
+    },
+    {
+      "id": "C8",
+      "title": "Proof irrelevance",
+      "url": "https://www.leanmath.ai/essentials/learn/c-essentials-proof-irrelevance",
+      "builds_on": [
+        "C3 · Universes, Prop and Type",
+        "C5 · Equality and reduction",
+        "C2 · Dependent pairs"
+      ],
+      "claims": [
+        "The course teaches that proof irrelevance in Lean is the rule that if p : Prop and h1 h2 : p then h1 and h2 are definitionally equal, so rfl proves h1 = h2 and the library states it as proof_irrel [attributed]",
+        "The course teaches that proof irrelevance in Lean is part of the kernel's definitional equality, so it needs no axiom, and a proof carries no information beyond the fact that its proposition holds [attributed]",
+        "The course teaches that proof irrelevance in Lean applies only to Prop, so two Booleans, for example, need not be equal and rfl does not prove b1 = b2 for arbitrary b1 b2 : Bool [attributed]",
+        "The course teaches that in Lean two subtype or Fin values with the same underlying value are equal by rfl whatever their proofs, and Subtype.ext turns an equality of the values into an equality of the pairs [attributed]",
+        "The course teaches that proof irrelevance in Lean is why programs cannot look inside proofs: two proofs of the same disjunction or existential built from different sides or witnesses are equal, so a program depending on which one was given would prove distinct data values equal [attributed]",
+        "The course teaches that inside a proof in Lean a proof may be taken apart, and subsingletons such as True, False, And and Eq may be eliminated into data because matching on their proofs reveals nothing that could differ [attributed]",
+        "The course teaches that because no program in Lean can depend on a proof, the compiler erases proofs from compiled code [attributed]"
+      ]
+    },
+    {
+      "id": "C9",
+      "title": "Axioms, choice and quotients",
+      "url": "https://www.leanmath.ai/essentials/learn/c-essentials-axioms-choice-quotients",
+      "builds_on": [
+        "C7 · The kernel and the trust boundary",
+        "C8 · Proof irrelevance"
+      ],
+      "claims": [
+        "The course teaches that Lean's library adds three axioms, propext, Classical.choice and Quot.sound, plus the built-in quotient construction, for principles that do not follow from Lean's type theory alone, and an axiom has no definition so it never reduces and computation through it stops [attributed]",
+        "The course teaches that propext in Lean states that propositions that imply each other are equal, (a <-> b) -> a = b, allowing one proposition to be replaced by an equivalent one anywhere, at the cost that reduction through a cast along such an equation can get stuck while compiled code is unaffected [attributed]",
+        "The course teaches that a quotient in Lean, Quot r for any relation r : alpha -> alpha -> Prop, is built into the type theory with Quot.mk, Quot.lift and Quot.ind and a computation rule that Quot.lift f h (Quot.mk r a) reduces to f a, none of which are axioms [attributed]",
+        "The course teaches that Quot.sound in Lean states that related elements have equal classes, r a b -> Quot.mk r a = Quot.mk r b, that equality in Quot r behaves like the smallest equivalence relation containing r, and that function extensionality funext is a theorem proved from Quot.sound, not an axiom [attributed]",
+        "The course teaches that Classical.choice in Lean takes a proof that a type is nonempty and returns an element of it, that Classical.choose extracts a witness from an existential proof and Classical.choose_spec proves the witness satisfies the predicate, and that definitions using choice for data must be marked noncomputable [attributed]",
+        "The course teaches that excluded middle in Lean is not a fourth axiom but the theorem Classical.em, proved from choice, propext and function extensionality, so by_cases on an undecided proposition or proof by contradiction brings in all three standard axioms [attributed]"
+      ]
+    }
+  ]
+}

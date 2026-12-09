@@ -1,0 +1,1807 @@
+# Charter — lean.phext, the leanmath.ai course in Mere
+
+Copyright (c) 2026 Phext, Inc.
+
+This book incorporates the lessons of the course "Learn Lean through code and mathematics" at leanmath.ai into Mere, at Will Bickford's direction (2026-12-09: "incorporate the lessons from that site into mere as well").
+
+The book is DESCRIPTION, not evidence. Lean is exiled as evidence in this house: no Lean artifact, and no statement in this book, carries any evidence weight for any mathematical claim. What stands here is what Lean IS — its concepts, definitions, and machinery, as its own teachers present them — the same standing the Lean-versus-Mere comparison book holds. A reader who wants the standing of a mathematical claim looks in the baseline Oracle or the research book, never here.
+
+Basis discipline: the course's statements about Lean stand attributed to leanmath.ai; Lean's own definitions are reported as Lean's stipulations, attributed as such. Nothing stands verified except what we checked ourselves: the census of the course (its sections, lessons, and titles) and the route map's builds-on edges, exactly as published. No claim in this book carries a receipt: its evidence lives at the source, and the registry says so by leaving every entry unbound.
+
+Scope: the course publishes each lesson twice — a Learn page, the course's main line, and a detailed companion that goes further. This book distills the Learn line. The companions exist and are named in the census; they are not distilled here.
+# Census: the leanmath.ai course as found live
+
+Source: https://www.leanmath.ai/ — index and every lesson page fetched 2026-12-09, public pages only, nothing executed.
+
+The course as found: 5 sections, 42 lessons, 69 published builds-on edges, distilled here into 303 attributed claims.
+
+## A · Programming in Lean (10 lessons)
+
+- A1 Expressions and evaluation
+- A2 Types
+- A3 Functions as values
+- A4 Lambda, binding and substitution
+- A5 Structures and immutable data
+- A6 Algebraic data types and pattern matching
+- A7 Polymorphism
+- A8 Recursion and termination
+- A9 Type classes
+- A10 Effects and monads
+
+## B · Logic and proofs (9 lessons)
+
+- B1 Syntax and semantics
+- B2 Propositions and proofs
+- B3 Judgments and inference rules
+- B4 Natural deduction
+- B5 Quantifiers
+- B6 Constructive and classical reasoning
+- B7 Derivations and models
+- B8 Soundness and completeness
+- B9 Curry–Howard: propositions as types
+
+## C · What Lean checks (9 lessons)
+
+- C1 Contexts and dependent functions
+- C2 Dependent pairs
+- C3 Universes, Prop and Type
+- C4 Inductive types and recursors
+- C5 Equality and reduction
+- C6 Elaboration
+- C7 The kernel and the trust boundary
+- C8 Proof irrelevance
+- C9 Axioms, choice and quotients
+
+## D · Mathematics in practice (7 lessons)
+
+- D1 Goals, hypotheses and tactics
+- D2 Definitions and rewriting
+- D3 Case analysis
+- D4 Induction
+- D5 Finding theorems in Mathlib
+- D6 Decision procedures and automation
+- D7 Specifying and proving programs
+
+## E · AI-assisted proving and reliability (7 lessons)
+
+- E1 Informal and formal statements
+- E2 Semantic fidelity
+- E3 Autoformalization
+- E4 Proof search and subgoals
+- E5 Checked proof terms
+- E6 Assumptions and trusted checking
+- E7 What counts as a successful evaluation
+
+Delta against the commissioning brief: the brief named 44 lessons; the live index lists 42 (A 10, B 9, C 9, D 7, E 7). The live site governs; the difference is recorded here, not smoothed over.
+
+Each lesson also carries a detailed companion page (the index's "Go deeper" line). The companions are part of the course as published; this book distills the Learn line only.
+# The route map — builds-on edges as published
+
+The course publishes, for each lesson, the lessons it builds on. Those edges are the course's dependency structure; they are carried here as data, one pointer per edge, each target naming the lesson record's coordinate in this book. Edge count: 69.
+
+## A · Programming in Lean
+
+- A1 Expressions and evaluation builds on: nothing — an entry point of the course.
+- A2 Types builds on: A1 at 1.1.1/1.1.1/2.2.1.
+- A3 Functions as values builds on: A2 at 1.1.1/1.1.1/2.3.1.
+- A4 Lambda, binding and substitution builds on: A3 at 1.1.1/1.1.1/2.4.1.
+- A5 Structures and immutable data builds on: A3 at 1.1.1/1.1.1/2.4.1.
+- A6 Algebraic data types and pattern matching builds on: A5 at 1.1.1/1.1.1/2.6.1.
+- A7 Polymorphism builds on: A6 at 1.1.1/1.1.1/2.7.1.
+- A8 Recursion and termination builds on: A7 at 1.1.1/1.1.1/2.8.1.
+- A9 Type classes builds on: A5 at 1.1.1/1.1.1/2.6.1; A7 at 1.1.1/1.1.1/2.8.1; A8 at 1.1.1/1.1.1/2.9.1.
+- A10 Effects and monads builds on: A9 at 1.1.1/1.1.1/2.10.1; A8 at 1.1.1/1.1.1/2.9.1; A6 at 1.1.1/1.1.1/2.7.1.
+
+## B · Logic and proofs
+
+- B1 Syntax and semantics builds on: nothing — an entry point of the course.
+- B2 Propositions and proofs builds on: B1 at 1.1.1/1.1.1/3.2.1.
+- B3 Judgments and inference rules builds on: B2 at 1.1.1/1.1.1/3.3.1.
+- B4 Natural deduction builds on: B3 at 1.1.1/1.1.1/3.4.1.
+- B5 Quantifiers builds on: B4 at 1.1.1/1.1.1/3.5.1.
+- B6 Constructive and classical reasoning builds on: B4 at 1.1.1/1.1.1/3.5.1; B5 at 1.1.1/1.1.1/3.6.1.
+- B7 Derivations and models builds on: B1 at 1.1.1/1.1.1/3.2.1; B5 at 1.1.1/1.1.1/3.6.1.
+- B8 Soundness and completeness builds on: B7 at 1.1.1/1.1.1/3.8.1; B6 at 1.1.1/1.1.1/3.7.1.
+- B9 Curry–Howard: propositions as types builds on: B4 at 1.1.1/1.1.1/3.5.1; B6 at 1.1.1/1.1.1/3.7.1.
+
+## C · What Lean checks
+
+- C1 Contexts and dependent functions builds on: B5 at 1.1.1/1.1.1/3.6.1; B9 at 1.1.1/1.1.1/3.10.1.
+- C2 Dependent pairs builds on: C1 at 1.1.1/1.1.1/4.2.1.
+- C3 Universes, Prop and Type builds on: C1 at 1.1.1/1.1.1/4.2.1; C2 at 1.1.1/1.1.1/4.3.1.
+- C4 Inductive types and recursors builds on: C3 at 1.1.1/1.1.1/4.4.1; A8 at 1.1.1/1.1.1/2.9.1.
+- C5 Equality and reduction builds on: C4 at 1.1.1/1.1.1/4.5.1.
+- C6 Elaboration builds on: C5 at 1.1.1/1.1.1/4.6.1; A9 at 1.1.1/1.1.1/2.10.1.
+- C7 The kernel and the trust boundary builds on: C6 at 1.1.1/1.1.1/4.7.1; B6 at 1.1.1/1.1.1/3.7.1.
+- C8 Proof irrelevance builds on: C3 at 1.1.1/1.1.1/4.4.1; C5 at 1.1.1/1.1.1/4.6.1; C2 at 1.1.1/1.1.1/4.3.1.
+- C9 Axioms, choice and quotients builds on: C7 at 1.1.1/1.1.1/4.8.1; C8 at 1.1.1/1.1.1/4.9.1.
+
+## D · Mathematics in practice
+
+- D1 Goals, hypotheses and tactics builds on: B2 at 1.1.1/1.1.1/3.3.1; B4 at 1.1.1/1.1.1/3.5.1.
+- D2 Definitions and rewriting builds on: D1 at 1.1.1/1.1.1/5.2.1.
+- D3 Case analysis builds on: D1 at 1.1.1/1.1.1/5.2.1; D2 at 1.1.1/1.1.1/5.3.1.
+- D4 Induction builds on: D3 at 1.1.1/1.1.1/5.4.1.
+- D5 Finding theorems in Mathlib builds on: D2 at 1.1.1/1.1.1/5.3.1.
+- D6 Decision procedures and automation builds on: D3 at 1.1.1/1.1.1/5.4.1; D4 at 1.1.1/1.1.1/5.5.1.
+- D7 Specifying and proving programs builds on: D4 at 1.1.1/1.1.1/5.5.1; D6 at 1.1.1/1.1.1/5.7.1.
+
+## E · AI-assisted proving and reliability
+
+- E1 Informal and formal statements builds on: D5 at 1.1.1/1.1.1/5.6.1.
+- E2 Semantic fidelity builds on: E1 at 1.1.1/1.1.1/6.2.1; D3 at 1.1.1/1.1.1/5.4.1.
+- E3 Autoformalization builds on: E2 at 1.1.1/1.1.1/6.3.1.
+- E4 Proof search and subgoals builds on: E1 at 1.1.1/1.1.1/6.2.1; D3 at 1.1.1/1.1.1/5.4.1; D6 at 1.1.1/1.1.1/5.7.1; C7 at 1.1.1/1.1.1/4.8.1.
+- E5 Checked proof terms builds on: E4 at 1.1.1/1.1.1/6.5.1; C7 at 1.1.1/1.1.1/4.8.1; E2 at 1.1.1/1.1.1/6.3.1.
+- E6 Assumptions and trusted checking builds on: E5 at 1.1.1/1.1.1/6.6.1; E2 at 1.1.1/1.1.1/6.3.1; C9 at 1.1.1/1.1.1/4.10.1; D4 at 1.1.1/1.1.1/5.5.1.
+- E7 What counts as a successful evaluation builds on: E6 at 1.1.1/1.1.1/6.7.1.
+# The registry
+
+This section is the registry for lean.phext: one entry per claim-bearing scroll, rendered as four lists — True, False, Unknown, Fiction — each entry naming its scroll's coordinate, its one-line claim, and its basis.
+
+The lesson claims stand as attributions: they report what the course teaches, and attribution is the whole of their standing — the exile boundary stated in the charter (1.1.1/1.1.1/1.1.1) is what keeps them there. The census, the route map, and the lesson records stand verified: they are our own fetch, checked against the live site at the filing. The charter stands as a stipulation: it is ours to state. The section's own pages are not listed in their own lists; by the standing rule inherited from MOAT, they are entered by self-entry as True on a stipulation basis. Every scroll outside this section is listed exactly once. No entry carries a receipt: this book's evidence lives at its source.
+# Registry: True
+
+- 1.1.1/1.1.1/1.1.1 — Charter of lean.phext: the leanmath.ai course incorporated into Mere as description, not evidence, under the exile boundary [stipulation]
+- 1.1.1/1.1.1/1.2.1 — Census of the leanmath.ai course as found live 2026-12-09: 5 sections, 42 lessons, 69 published builds-on edges (the brief's 44 lessons corrected to the live 42) [verified]
+- 1.1.1/1.1.1/1.3.1 — The route map of the leanmath.ai course: all 69 published builds-on edges carried as dependency pointers to lesson records [verified]
+- 1.1.1/1.1.1/2.1.1 — Section A of the leanmath.ai course is "Programming in Lean", 10 lessons as published [verified]
+- 1.1.1/1.1.1/2.2.1 — Lesson A1 of the leanmath.ai course is "Expressions and evaluation"; its published builds-on edges are: none [verified]
+- 1.1.1/1.1.1/2.3.1 — Lesson A2 of the leanmath.ai course is "Types"; its published builds-on edges are: A1 [verified]
+- 1.1.1/1.1.1/2.4.1 — Lesson A3 of the leanmath.ai course is "Functions as values"; its published builds-on edges are: A2 [verified]
+- 1.1.1/1.1.1/2.5.1 — Lesson A4 of the leanmath.ai course is "Lambda, binding and substitution"; its published builds-on edges are: A3 [verified]
+- 1.1.1/1.1.1/2.6.1 — Lesson A5 of the leanmath.ai course is "Structures and immutable data"; its published builds-on edges are: A3 [verified]
+- 1.1.1/1.1.1/2.7.1 — Lesson A6 of the leanmath.ai course is "Algebraic data types and pattern matching"; its published builds-on edges are: A5 [verified]
+- 1.1.1/1.1.1/2.8.1 — Lesson A7 of the leanmath.ai course is "Polymorphism"; its published builds-on edges are: A6 [verified]
+- 1.1.1/1.1.1/2.9.1 — Lesson A8 of the leanmath.ai course is "Recursion and termination"; its published builds-on edges are: A7 [verified]
+- 1.1.1/1.1.1/2.10.1 — Lesson A9 of the leanmath.ai course is "Type classes"; its published builds-on edges are: A5, A7, A8 [verified]
+- 1.1.1/1.1.1/2.11.1 — Lesson A10 of the leanmath.ai course is "Effects and monads"; its published builds-on edges are: A9, A8, A6 [verified]
+- 1.1.1/1.1.1/3.1.1 — Section B of the leanmath.ai course is "Logic and proofs", 9 lessons as published [verified]
+- 1.1.1/1.1.1/3.2.1 — Lesson B1 of the leanmath.ai course is "Syntax and semantics"; its published builds-on edges are: none [verified]
+- 1.1.1/1.1.1/3.3.1 — Lesson B2 of the leanmath.ai course is "Propositions and proofs"; its published builds-on edges are: B1 [verified]
+- 1.1.1/1.1.1/3.4.1 — Lesson B3 of the leanmath.ai course is "Judgments and inference rules"; its published builds-on edges are: B2 [verified]
+- 1.1.1/1.1.1/3.5.1 — Lesson B4 of the leanmath.ai course is "Natural deduction"; its published builds-on edges are: B3 [verified]
+- 1.1.1/1.1.1/3.6.1 — Lesson B5 of the leanmath.ai course is "Quantifiers"; its published builds-on edges are: B4 [verified]
+- 1.1.1/1.1.1/3.7.1 — Lesson B6 of the leanmath.ai course is "Constructive and classical reasoning"; its published builds-on edges are: B4, B5 [verified]
+- 1.1.1/1.1.1/3.8.1 — Lesson B7 of the leanmath.ai course is "Derivations and models"; its published builds-on edges are: B1, B5 [verified]
+- 1.1.1/1.1.1/3.9.1 — Lesson B8 of the leanmath.ai course is "Soundness and completeness"; its published builds-on edges are: B7, B6 [verified]
+- 1.1.1/1.1.1/3.10.1 — Lesson B9 of the leanmath.ai course is "Curry–Howard: propositions as types"; its published builds-on edges are: B4, B6 [verified]
+- 1.1.1/1.1.1/4.1.1 — Section C of the leanmath.ai course is "What Lean checks", 9 lessons as published [verified]
+- 1.1.1/1.1.1/4.2.1 — Lesson C1 of the leanmath.ai course is "Contexts and dependent functions"; its published builds-on edges are: B5, B9 [verified]
+- 1.1.1/1.1.1/4.3.1 — Lesson C2 of the leanmath.ai course is "Dependent pairs"; its published builds-on edges are: C1 [verified]
+- 1.1.1/1.1.1/4.4.1 — Lesson C3 of the leanmath.ai course is "Universes, Prop and Type"; its published builds-on edges are: C1, C2 [verified]
+- 1.1.1/1.1.1/4.5.1 — Lesson C4 of the leanmath.ai course is "Inductive types and recursors"; its published builds-on edges are: C3, A8 [verified]
+- 1.1.1/1.1.1/4.6.1 — Lesson C5 of the leanmath.ai course is "Equality and reduction"; its published builds-on edges are: C4 [verified]
+- 1.1.1/1.1.1/4.7.1 — Lesson C6 of the leanmath.ai course is "Elaboration"; its published builds-on edges are: C5, A9 [verified]
+- 1.1.1/1.1.1/4.8.1 — Lesson C7 of the leanmath.ai course is "The kernel and the trust boundary"; its published builds-on edges are: C6, B6 [verified]
+- 1.1.1/1.1.1/4.9.1 — Lesson C8 of the leanmath.ai course is "Proof irrelevance"; its published builds-on edges are: C3, C5, C2 [verified]
+- 1.1.1/1.1.1/4.10.1 — Lesson C9 of the leanmath.ai course is "Axioms, choice and quotients"; its published builds-on edges are: C7, C8 [verified]
+- 1.1.1/1.1.1/5.1.1 — Section D of the leanmath.ai course is "Mathematics in practice", 7 lessons as published [verified]
+- 1.1.1/1.1.1/5.2.1 — Lesson D1 of the leanmath.ai course is "Goals, hypotheses and tactics"; its published builds-on edges are: B2, B4 [verified]
+- 1.1.1/1.1.1/5.3.1 — Lesson D2 of the leanmath.ai course is "Definitions and rewriting"; its published builds-on edges are: D1 [verified]
+- 1.1.1/1.1.1/5.4.1 — Lesson D3 of the leanmath.ai course is "Case analysis"; its published builds-on edges are: D1, D2 [verified]
+- 1.1.1/1.1.1/5.5.1 — Lesson D4 of the leanmath.ai course is "Induction"; its published builds-on edges are: D3 [verified]
+- 1.1.1/1.1.1/5.6.1 — Lesson D5 of the leanmath.ai course is "Finding theorems in Mathlib"; its published builds-on edges are: D2 [verified]
+- 1.1.1/1.1.1/5.7.1 — Lesson D6 of the leanmath.ai course is "Decision procedures and automation"; its published builds-on edges are: D3, D4 [verified]
+- 1.1.1/1.1.1/5.8.1 — Lesson D7 of the leanmath.ai course is "Specifying and proving programs"; its published builds-on edges are: D4, D6 [verified]
+- 1.1.1/1.1.1/6.1.1 — Section E of the leanmath.ai course is "AI-assisted proving and reliability", 7 lessons as published [verified]
+- 1.1.1/1.1.1/6.2.1 — Lesson E1 of the leanmath.ai course is "Informal and formal statements"; its published builds-on edges are: D5 [verified]
+- 1.1.1/1.1.1/6.3.1 — Lesson E2 of the leanmath.ai course is "Semantic fidelity"; its published builds-on edges are: E1, D3 [verified]
+- 1.1.1/1.1.1/6.4.1 — Lesson E3 of the leanmath.ai course is "Autoformalization"; its published builds-on edges are: E2 [verified]
+- 1.1.1/1.1.1/6.5.1 — Lesson E4 of the leanmath.ai course is "Proof search and subgoals"; its published builds-on edges are: E1, D3, D6, C7 [verified]
+- 1.1.1/1.1.1/6.6.1 — Lesson E5 of the leanmath.ai course is "Checked proof terms"; its published builds-on edges are: E4, C7, E2 [verified]
+- 1.1.1/1.1.1/6.7.1 — Lesson E6 of the leanmath.ai course is "Assumptions and trusted checking"; its published builds-on edges are: E5, E2, C9, D4 [verified]
+- 1.1.1/1.1.1/6.8.1 — Lesson E7 of the leanmath.ai course is "What counts as a successful evaluation"; its published builds-on edges are: E6 [verified]
+# Registry: False
+
+The False list stands empty. This book refutes nothing: it describes a course, and a description is not a refutation.
+# Registry: Unknown
+
+- 1.1.1/1.1.1/2.2.2 — A Lean program is an expression, and running it means evaluating it: replacing parts by their values until only a value is left [attributed]
+- 1.1.1/1.1.1/2.2.3 — A name in Lean, once given a value, keeps it, and evaluating changes nothing else [attributed]
+- 1.1.1/1.1.1/2.2.4 — In Lean, `#eval` before an expression asks Lean for its value [attributed]
+- 1.1.1/1.1.1/2.2.5 — Function application in Lean is written without brackets or commas: the function followed by its arguments separated by spaces, and an argument that is itself a call needs brackets and is evaluated first [attributed]
+- 1.1.1/1.1.1/2.2.6 — In Lean, `if c then a else b` is an expression whose value is a when the condition c is true and b when it is false [attributed]
+- 1.1.1/1.1.1/2.2.7 — In Lean, text after `--` is a comment, which Lean ignores [attributed]
+- 1.1.1/1.1.1/2.2.8 — In Lean, a partially applied function such as `String.append` given only one of its two arguments cannot be displayed by `#eval`, because Lean cannot display a function [attributed]
+- 1.1.1/1.1.1/2.3.2 — Before Lean evaluates an expression, it works out its type, and Lean refuses an expression that has no type [attributed]
+- 1.1.1/1.1.1/2.3.3 — In Lean, `#check` reports an expression's type without evaluating it, written `e : T`, which is a typing judgment [attributed]
+- 1.1.1/1.1.1/2.3.4 — In Lean, `Nat` is the type of the natural numbers, `Int` the integers including negative ones, `String` text in double quotes, and `Bool` the values true and false [attributed]
+- 1.1.1/1.1.1/2.3.5 — A type ascription `(e : T)` in Lean chooses the type, which decides what operations do: subtraction on Nat stops at zero, so `(1 - 2 : Nat)` is 0 while `(1 - 2 : Int)` is -1 [attributed]
+- 1.1.1/1.1.1/2.3.6 — In Lean, both branches of an `if` must have one type, which is the type of the whole `if` [attributed]
+- 1.1.1/1.1.1/2.3.7 — When an argument has the wrong type, Lean reports an application type mismatch naming the argument, its type, and the expected type, and it checks the rest of the expression with a placeholder `sorry` in place of the bad argument [attributed]
+- 1.1.1/1.1.1/2.4.2 — In Lean, a function is a value: it has a type, it can be named, and it can be the argument of another function [attributed]
+- 1.1.1/1.1.1/2.4.3 — `def` in Lean names a value; a function definition lists its parameters each with its type, then its result type, then its body after `:=`, and a name can be used only after its definition [attributed]
+- 1.1.1/1.1.1/2.4.4 — To evaluate a call, Lean evaluates the arguments, puts each in place of its parameter in the body, and evaluates the body [attributed]
+- 1.1.1/1.1.1/2.4.5 — Function types in Lean use the arrow, which groups to the right: `Nat → Nat → Nat` means `Nat → (Nat → Nat)` [attributed]
+- 1.1.1/1.1.1/2.4.6 — Every Lean function takes exactly one argument: a function with several parameters returns a function expecting the next argument, which is currying, and giving a function only some of its arguments is partial application [attributed]
+- 1.1.1/1.1.1/2.4.7 — A higher-order function in Lean is a function that takes or returns a function [attributed]
+- 1.1.1/1.1.1/2.5.2 — A lambda expression in Lean is written with `fun`: the keyword, a parameter, `=>`, and the body; Lean also accepts `λ` for `fun`, and `(· + 1)` is shorthand for `fun x => x + 1` [attributed]
+- 1.1.1/1.1.1/2.5.3 — In `fun y => x + y`, the variable y is bound by the `fun` and stands for the argument, while x is free and gets its value from outside [attributed]
+- 1.1.1/1.1.1/2.5.4 — Renaming a bound variable in Lean does not change the function: such renamings are α-equivalent, provided the new name is not already used, while a free variable's name does matter [attributed]
+- 1.1.1/1.1.1/2.5.5 — Applying `fun x => b` to `a` is β-reduction: Lean puts `a` in place of each free occurrence of `x` in `b`, then evaluates the result [attributed]
+- 1.1.1/1.1.1/2.5.6 — Substitution in Lean replaces only free occurrences of the variable, and the replacement goes in as a whole, keeping its brackets [attributed]
+- 1.1.1/1.1.1/2.5.7 — Capture is the error where a substituted value's free variable is caught by an inner binder of the same name; the fix is to rename the bound variable to a fresh name before substituting [attributed]
+- 1.1.1/1.1.1/2.5.8 — Inside Lean, a bound variable is represented as a de Bruijn index, a number counting the binders up to its own `fun`, so there are no names to capture [attributed]
+- 1.1.1/1.1.1/2.6.2 — A structure in Lean packages several values into one value of a new type, and each line under `where` declares a field with a name and a type [attributed]
+- 1.1.1/1.1.1/2.6.3 — A structure type in Lean is new in a strong sense: another structure with the same fields is a different type, and a function expecting one rejects the other's values [attributed]
+- 1.1.1/1.1.1/2.6.4 — A structure instance in Lean gives each field a value between braces, and Lean must know which structure the braces build, from the expected type or written inside the braces [attributed]
+- 1.1.1/1.1.1/2.6.5 — Declaring a structure in Lean introduces a constructor, by default named with `.mk`, that takes the fields in declaration order, and one accessor function per field; a constructor only gathers the data and cannot run code [attributed]
+- 1.1.1/1.1.1/2.6.6 — Dot notation in Lean is a function call: when `e` has type `T`, `e.f` calls `T.f` with `e` as its argument of type `T` [attributed]
+- 1.1.1/1.1.1/2.6.7 — A structure update such as `{ p with x := 0 }` in Lean builds a new value whose listed fields change and whose other fields come from `p`; it does not modify the existing value [attributed]
+- 1.1.1/1.1.1/2.6.8 — Every value in Lean is immutable: once built it never changes, so an unchanged field of a new value can refer to the old value's field instead of copying it [attributed]
+- 1.1.1/1.1.1/2.7.2 — An inductive datatype in Lean declares a choice between alternatives: each line starting with `|` declares a constructor, one way to build a value of the type, and every value is built by exactly one of them [attributed]
+- 1.1.1/1.1.1/2.7.3 — Constructors in Lean can carry data declared like a function's parameters; Lean's library defines Nat with constructors `zero` and `succ`, where `succ n` is the successor n + 1 [attributed]
+- 1.1.1/1.1.1/2.7.4 — A structure is a product type and a datatype with alternatives is a sum type; such types are called algebraic datatypes, and a structure is a datatype with a single constructor [attributed]
+- 1.1.1/1.1.1/2.7.5 — Pattern matching in Lean with `match ... with` takes the branch whose pattern fits the constructor that built the argument; a branch can name the data a constructor carries, or write `_` to match anything and name nothing [attributed]
+- 1.1.1/1.1.1/2.7.6 — Lean checks that a `match` covers every constructor and lists the missing cases otherwise; this check is exhaustiveness, and branches are tried in order with the first that fits taken [attributed]
+- 1.1.1/1.1.1/2.7.7 — In Lean, `Option Nat` has two constructors, `none` for a missing answer and `some n` for the number n, and a caller that matches on an Option must also say what to do for `none` [attributed]
+- 1.1.1/1.1.1/2.7.8 — By convention in Lean, a function name ending in `?` returns an `Option` [attributed]
+- 1.1.1/1.1.1/2.8.2 — Polymorphism in Lean lets a datatype or a function take a type as an argument, so that one definition works for every type [attributed]
+- 1.1.1/1.1.1/2.8.3 — A type parameter such as `(α : Type)` is written after a structure's or function's name, and `Type` is the type of types [attributed]
+- 1.1.1/1.1.1/2.8.4 — A parameter in curly braces in Lean is implicit: callers leave it out and Lean infers it from the other arguments, and `@` before a name makes the implicit parameters explicit again [attributed]
+- 1.1.1/1.1.1/2.8.5 — Lean's library defines `List α` inductively with constructors `nil`, the empty list, and `cons`, an entry followed by a shorter list, written `[]` and `x :: xs` [attributed]
+- 1.1.1/1.1.1/2.8.6 — In Lean, a pair `(a, b)` has type `Prod α β`, written `α × β`, and `Prod` is a structure with fields `fst` and `snd` [attributed]
+- 1.1.1/1.1.1/2.8.7 — In Lean, `Sum α β`, written `α ⊕ β`, holds either a value of type α built by `Sum.inl` or a value of type β built by `Sum.inr` [attributed]
+- 1.1.1/1.1.1/2.8.8 — Patterns in Lean nest: a constructor pattern can appear inside another pattern [attributed]
+- 1.1.1/1.1.1/2.9.2 — Lean accepts a recursive definition only if it stops, because definitions take part in proofs: a non-terminating definition would let a false equation such as 0 = 1 be proved [attributed]
+- 1.1.1/1.1.1/2.9.3 — Structural recursion in Lean is a recursive call on a piece of the argument exposed by a pattern, such as the rest of a list; each call gets a smaller argument, so the calls reach the base case, and Lean accepts it unaided [attributed]
+- 1.1.1/1.1.1/2.9.4 — When structural recursion fails, Lean tries well-founded recursion: it looks for a measure, a natural number computed from the arguments that gets smaller at every call [attributed]
+- 1.1.1/1.1.1/2.9.5 — A `termination_by` line after a Lean definition states the measure explicitly, and Lean checks that the measure decreases at every call [attributed]
+- 1.1.1/1.1.1/2.9.6 — A definition by well-founded recursion in Lean is irreducible: `#eval` computes it, but `rfl` does not unfold it, unless it is unsealed with `unseal` [attributed]
+- 1.1.1/1.1.1/2.9.7 — An accumulator in Lean is an extra argument that carries the result so far, so no work is left waiting for the recursive calls to return [attributed]
+- 1.1.1/1.1.1/2.9.8 — A recursive call in tail position in Lean is compiled into a loop, which runs in constant stack space [attributed]
+- 1.1.1/1.1.1/2.9.9 — In Lean, an `if` condition can be a proposition such as `k = 0` when Lean can decide it, as it can for equality and comparisons of natural numbers [attributed]
+- 1.1.1/1.1.1/2.10.2 — A type class in Lean names some operations, called its methods; an instance gives their code for one type, and when an operation is used Lean finds the instance that fits [attributed]
+- 1.1.1/1.1.1/2.10.3 — A class in Lean is declared like a structure, with `class` in place of `structure`, and an instance is a value of the class type for a given type [attributed]
+- 1.1.1/1.1.1/2.10.4 — Class methods in Lean take an instance-implicit argument, written with square brackets such as `[self : Plus α]`, which the caller does not pass: Lean searches the declared instances for one of the needed type, which is instance search [attributed]
+- 1.1.1/1.1.1/2.10.5 — The Lean error 'failed to synthesize instance of type class' always means instance search found no instance, and the error names the class and type that need one [attributed]
+- 1.1.1/1.1.1/2.10.6 — In Lean, `x + y` means `HAdd.hAdd x y`, and the library turns any instance of the simpler `Add α` into an `HAdd α α α`, so one instance is enough to overload `+` for a type; the other operators work the same way through their own classes [attributed]
+- 1.1.1/1.1.1/2.10.7 — Numerals in Lean are overloaded through the `OfNat` class, which takes a type and a number as arguments, so an instance can say which numbers make sense for that type [attributed]
+- 1.1.1/1.1.1/2.10.8 — Instance search in Lean runs during elaboration and its result becomes part of the elaborated term; search goes by the instance's type, never by its name, and it is recursive, because an instance can itself ask for instances [attributed]
+- 1.1.1/1.1.1/2.10.9 — When several instances of a class for one type fit in Lean, Lean tries the most recently declared first, unless they were given priorities [attributed]
+- 1.1.1/1.1.1/2.11.2 — A Lean function only computes its result from its arguments: it cannot change an outside variable, and Lean has no built-in exceptions, so effects such as failure are encoded as ordinary values of types such as `Option`, and even input and output go through a type, `IO` [attributed]
+- 1.1.1/1.1.1/2.11.3 — Chaining Option computations by hand adds a level of `match` at every step whose `none` branch propagates the failure; the library's `bind`, written `>>=`, factors that repeated check out [attributed]
+- 1.1.1/1.1.1/2.11.4 — For `Option`, `opt >>= next` returns `none` at once if opt is `none` and otherwise passes the value inside `some` to next; `pure n` is a value with no failure, which for `Option` means `some n` [attributed]
+- 1.1.1/1.1.1/2.11.5 — Lean's `Except ε α` carries either an error of type ε, built by `Except.error`, or a result, built by `Except.ok`, and `>>=` stops at the first error and passes it on unchanged [attributed]
+- 1.1.1/1.1.1/2.11.6 — A monad, as the course defines it, is an API with a type that wraps a result, `pure` for a value with no effect, and `>>=` to sequence steps, where each monad encodes one kind of effect; Lean makes `Monad` a type class, so `pure` and `>>=` are overloaded [attributed]
+- 1.1.1/1.1.1/2.11.7 — In Lean's `do` notation, `let v ← e` runs `e` and names its value `v`, while `let v := e` only names the value of `e` with no effect; Lean translates a `do` block back into the `>>=` version line by line [attributed]
+- 1.1.1/1.1.1/2.11.8 — In Lean, `(← e)` runs `e` where a value is needed, inside a larger expression [attributed]
+- 1.1.1/1.1.1/2.11.9 — Lean's `StateM σ α` simulates a variable of type σ as a function from its current value to a result and the new value, with `get` to read it and `set` to replace it; nothing is mutated, because `>>=` passes each step's new value to the next [attributed]
+- 1.1.1/1.1.1/3.2.2 — In the course's presentation, logic asks two separate questions about a formula: its syntax, how it is built from symbols, and its semantics, when it is true [attributed]
+- 1.1.1/1.1.1/3.2.3 — In the course's presentation, a formula is built from variables that may be true or false and falsity, using the connectives and, or, and implies, so every formula is a variable, falsity, or a connective applied to two smaller formulas, forming a tree [attributed]
+- 1.1.1/1.1.1/3.2.4 — In the course's presentation, and and or bind more tightly than implies, implies groups to the right, and negation of A is defined as A implies falsity [attributed]
+- 1.1.1/1.1.1/3.2.5 — In the course's presentation, a truth assignment gives each variable the value true or false and determines a valuation for every formula from the leaves up, where a conjunction is true when both parts are true, a disjunction when at least one is true, and an implication when its left side is false or its right side is true [attributed]
+- 1.1.1/1.1.1/3.2.6 — In the course's presentation, an implication is false only when its left side is true and its right side is false, and a truth table lists a formula's value under each assignment, with 2 to the power n rows for n variables [attributed]
+- 1.1.1/1.1.1/3.2.7 — In the course's presentation, a formula true under every assignment is a tautology, written with the semantic turnstile-like symbol for models, while the later syntactic notion of provability is written with the turnstile symbol for derivation, and different formulas can share the same truth table [attributed]
+- 1.1.1/1.1.1/3.2.8 — In the course's presentation, Lean represents formulas as data with an inductive type PropForm whose constructors are var, fls, conj, disj, and impl, and represents a truth assignment as a function from Nat to Bool [attributed]
+- 1.1.1/1.1.1/3.2.9 — In the course's presentation, Lean's eval function computes a formula's Bool value under an assignment by pattern matching on its constructors and recursing on smaller subformulas, which the course calls structural recursion [attributed]
+- 1.1.1/1.1.1/3.3.2 — In the course's presentation, Prop is Lean's type of propositions, and connectives build new propositions from propositions, as in p and q and p implies q [attributed]
+- 1.1.1/1.1.1/3.3.3 — In the course's presentation, a proposition is a statement, not a claim that it is true, so a false proposition such as 2 + 2 = 5 is still a proposition and has no proof [attributed]
+- 1.1.1/1.1.1/3.3.4 — In the course's presentation, a Prop such as p implies q differs from a PropForm formula, which is a tree that eval turns into a Bool, whereas a proposition is accepted only with a proof [attributed]
+- 1.1.1/1.1.1/3.3.5 — In the course's presentation, a proof is an expression whose type is what it proves, so hp of type p reads as hp proves p, and checking a proof is checking a type [attributed]
+- 1.1.1/1.1.1/3.3.6 — In the course's presentation, a proof of p implies q is a function from proofs of p to proofs of q, written with fun, and it is used by application, so applying a proof of p implies q to a proof of p gives a proof of q [attributed]
+- 1.1.1/1.1.1/3.3.7 — In the course's presentation, a Lean theorem names a proof, its arguments before the colon are the propositions and hypotheses assumed, and those arguments become part of the theorem's full type as universal quantifiers [attributed]
+- 1.1.1/1.1.1/3.3.8 — In the course's presentation, sorry stands in for an unfinished part of a proof, Lean warns that the declaration uses sorry, and the course's check refuses such a proof [attributed]
+- 1.1.1/1.1.1/3.4.2 — In the course's presentation, a proposition can be stated whether or not it holds, while a judgment is something that can be known, such as that a proposition is true [attributed]
+- 1.1.1/1.1.1/3.4.3 — In the course's presentation, natural deduction uses the judgment Gamma proves A, meaning A follows from the hypotheses Gamma, where Gamma is a finite set of propositions so the order of hypotheses does not matter, the turnstile is the proves symbol, and a judgment with nothing on the left says A is provable outright [attributed]
+- 1.1.1/1.1.1/3.4.4 — In the course's presentation, an inference rule has premises above a line, a conclusion below it, and its name beside it, its letters are schematic for any propositions and any finite hypothesis sets, and an instance replaces each letter by the same definite thing everywhere it occurs [attributed]
+- 1.1.1/1.1.1/3.4.5 — In the course's presentation, a rule licenses exactly its instances and in one direction, so a conclusion may be written only once every premise of an instance is established, and reading a rule upward is a way to search for a proof but establishes nothing until the premises are derived [attributed]
+- 1.1.1/1.1.1/3.4.6 — In the course's presentation, a rule with no premises is an axiom, and the axiom hyp says a proposition follows from any set of hypotheses that contains it [attributed]
+- 1.1.1/1.1.1/3.4.7 — In the course's presentation, a derivation fits rule instances into a tree with axioms at the leaves and its established judgment at the root, and checking a derivation means checking that every step is an instance of its rule [attributed]
+- 1.1.1/1.1.1/3.4.8 — In the course's presentation, implication introduction proves A implies B from Gamma by proving B from Gamma together with the extra hypothesis A, after which A is no longer a hypothesis but the left side of the implication, and adding an unused hypothesis to every judgment of a derivation keeps every step an instance of its rule [attributed]
+- 1.1.1/1.1.1/3.4.9 — In the course's presentation, Lean's messages display judgments as a context of named hypotheses followed by the turnstile and the goal, a placeholder underscore makes Lean report the judgment needed there, and introducing a function argument corresponds to implication introduction read upward [attributed]
+- 1.1.1/1.1.1/3.5.2 — In the course's presentation, natural deduction builds a proof from a few small rules that are easy to check, and each connective has introduction rules for proving a statement built with it and elimination rules for using one [attributed]
+- 1.1.1/1.1.1/3.5.3 — In the course's presentation, derivations in this lesson leave hypotheses implicit as assumptions at the leaves, an introduction rule for implication cancels the assumption it used and records the cancellation with a bar and label, an assumption no rule has cancelled is open, and a derivation with no open assumption proves its conclusion outright [attributed]
+- 1.1.1/1.1.1/3.5.4 — In the course's presentation, conjunction introduction combines proofs of A and B into a proof of A and B, the two conjunction eliminations extract A or B from a proof of A and B, implication elimination is modus ponens, and implication introduction proves A implies B by assuming A and deriving B [attributed]
+- 1.1.1/1.1.1/3.5.5 — In the course's presentation, disjunction is proved from either side by the two disjunction introductions, and disjunction elimination is reasoning by cases, where a conclusion that follows both from assuming A and from assuming B follows from A or B, cancelling both case assumptions [attributed]
+- 1.1.1/1.1.1/3.5.6 — In the course's presentation, falsity has no introduction rule and comes only from contradictory assumptions, falsity elimination concludes anything at all from falsity, negation introduction proves not A by assuming A and deriving falsity, and negation elimination derives falsity from not A together with A [attributed]
+- 1.1.1/1.1.1/3.5.7 — In the course's presentation, because not A is defined as A implies falsity, negation introduction and elimination are just implication introduction and elimination, and the biconditional rules prove each side from the other and use each direction of the implication [attributed]
+- 1.1.1/1.1.1/3.5.8 — In the course's presentation, proof search works backward from the conclusion with introduction rules and, when no introduction rule is left, forward from the assumptions with elimination rules [attributed]
+- 1.1.1/1.1.1/3.5.9 — In the course's presentation, the same rules appear in Lean as named functions, with fun and application for implication, And.intro, And.left, and And.right for conjunction, Or.inl, Or.inr, and Or.elim for disjunction, False for falsity with False.elim, not A defined as A implies False, and Iff.intro, Iff.mp, and Iff.mpr for the biconditional [attributed]
+- 1.1.1/1.1.1/3.6.2 — In the course's presentation, first-order logic adds the quantifiers for all and there exists because conjunction, disjunction, and implication cannot express statements about all things or some thing, and a predicate is a statement about an object [attributed]
+- 1.1.1/1.1.1/3.6.3 — In the course's presentation, the variable after a quantifier is bound and renaming it gives the same formula, a variable no quantifier binds is free, and in Lean a quantifier reaches as far right as possible, unlike the usual convention on paper [attributed]
+- 1.1.1/1.1.1/3.6.4 — In the course's presentation, universal introduction proves for all x, A of x, by proving A of x for an arbitrary x, where x must not be free in any open assumption, and universal elimination gives A of t from for all x, A of x, for any term t [attributed]
+- 1.1.1/1.1.1/3.6.5 — In the course's presentation, existential introduction proves there exists x, A of x, by giving a witness term t and proving A of t, and existential elimination uses an existential to prove a conclusion by assuming A of y for a new variable y, deriving the conclusion, and cancelling that assumption [attributed]
+- 1.1.1/1.1.1/3.6.6 — In the course's presentation, existential elimination requires that the new variable not be free in the conclusion or in any other open assumption, and the term used in universal elimination and existential introduction must not have any of its variables become bound by substitution [attributed]
+- 1.1.1/1.1.1/3.6.7 — In the course's presentation, in Lean a predicate on a type alpha is a function from alpha to Prop, a proof of a universal statement is a function that returns a proof for any given element so universal introduction is fun and universal elimination is application, and implication is the case where the conclusion does not mention the variable [attributed]
+- 1.1.1/1.1.1/3.6.8 — In the course's presentation, in Lean existential introduction is Exists.intro with a witness and a proof, or the anonymous constructor notation, existential elimination is Exists.elim whose function receives a witness and a proof about it, and Lean enforces the quantifier side conditions because a variable exists only inside the fun that introduces it [attributed]
+- 1.1.1/1.1.1/3.7.2 — In the course's presentation, adding proof by contradiction and case splits on whether a proposition holds gives classical logic, while the logic without those steps is intuitionistic or constructive and its proofs carry more information [attributed]
+- 1.1.1/1.1.1/3.7.3 — In the course's presentation, proof by contradiction, called RAA, proves A by assuming not A and deriving falsity, whereas negation introduction assumes A, derives falsity, and constructively concludes only not A [attributed]
+- 1.1.1/1.1.1/3.7.4 — In the course's presentation, constructively a proof of a conjunction is a pair of proofs, a proof of an implication turns proofs of its antecedent into proofs of its consequent, and a proof of a disjunction is a proof of one side tagged with which side it is [attributed]
+- 1.1.1/1.1.1/3.7.5 — In the course's presentation, the law of the excluded middle, A or not A, can be proved using RAA, its double negation can be proved constructively so excluded middle cannot be refuted, and excluded middle itself has no constructive proof [attributed]
+- 1.1.1/1.1.1/3.7.6 — In the course's presentation, excluded middle, proof by contradiction, and double-negation elimination, not not A implies A, are equivalent in that any one brings the other two, while A implies not not A is constructive [attributed]
+- 1.1.1/1.1.1/3.7.7 — In the course's presentation, classical proofs can carry less information than constructive ones, since a classical proof of a disjunction need not say which side holds and a classical proof of an existential need not give a witness, the statements not (A and B) implies (not A or not B) and not (for all x, A of x) implies (there exists x, not A of x) are classical, their converses in the course are constructive, and every classical rule is sound for truth tables [attributed]
+- 1.1.1/1.1.1/3.7.8 — In the course's presentation, Lean's own rules are constructive and its library adds the classical principles Classical.em, which gives p or not p, and Classical.byContradiction, which is RAA, and the tactic by_cases splits into the cases A and not A and is classical on an arbitrary proposition [attributed]
+- 1.1.1/1.1.1/3.7.9 — In the course's presentation, Lean's print axioms command lists the axioms a theorem depends on, excluded middle in Lean is a theorem proved from the three axioms Classical.choice, propext, and Quot.sound, taking excluded middle as a hypothesis instead makes the classical step visible in the statement and needs no axiom, and print axioms reports what one proof used rather than what its statement needs [attributed]
+- 1.1.1/1.1.1/3.8.2 — In the course's presentation, Gamma proves A is a syntactic claim that some derivation of A has its open hypotheses among Gamma, while its semantic counterpart Gamma entails A means every truth assignment that makes every formula in Gamma true also makes A true, and with no hypotheses entailment says A is valid, a tautology [attributed]
+- 1.1.1/1.1.1/3.8.3 — In the course's presentation, a truth table checks an entailment by considering only the rows where every hypothesis is true, and a single assignment that makes every hypothesis true and the conclusion false is a countermodel that shows an entailment fails [attributed]
+- 1.1.1/1.1.1/3.8.4 — In the course's presentation, a first-order model supplies a non-empty domain of objects and an interpretation of each symbol, a formula is true in a model under that interpretation, a universal statement is true when it holds for every element of the domain, and an existential statement when it holds for at least one [attributed]
+- 1.1.1/1.1.1/3.8.5 — In the course's presentation, the order of quantifiers matters, as shown by the course's example where there exists x such that for all y, x is at most y, holds over the natural numbers with the at-most relation but fails over the integers, while for all x there exists y with x at most y holds in both [attributed]
+- 1.1.1/1.1.1/3.8.6 — In the course's presentation, a first-order sentence is valid when it is true in every model, entailment means every model of the hypotheses is a model of the conclusion, a countermodel refutes an entailment, and there is no first-order truth table because there are infinitely many models and an infinite domain cannot be checked element by element [attributed]
+- 1.1.1/1.1.1/3.8.7 — In the course's presentation, on a finite domain in Lean such as Fin 3, a relation is a function to Bool defined by pattern matching, the tactic decide checks a quantified sentence by trying every element, and over Nat Lean finds no Decidable instance for such a statement so decide fails [attributed]
+- 1.1.1/1.1.1/3.9.2 — In the course's presentation, a proof system is sound when everything it derives is a logical consequence, so if Gamma proves A then Gamma entails A, and complete when every logical consequence can be derived, so if Gamma entails A then Gamma proves A [attributed]
+- 1.1.1/1.1.1/3.9.3 — In the course's presentation, natural deduction is sound and complete with respect to truth tables, so for propositional logic with finite Gamma, provability and entailment hold for exactly the same Gamma and A, and these are theorems about the proof system, part of metatheory [attributed]
+- 1.1.1/1.1.1/3.9.4 — In the course's presentation, soundness turns a countermodel into a proof that no derivation exists without searching through derivations, and because no assignment makes falsity true, soundness also gives that falsity is not provable, which the course calls consistency of the system [attributed]
+- 1.1.1/1.1.1/3.9.5 — In the course's presentation, completeness turns a truth table into a guarantee that a derivation exists, as with Peirce's law, which is true in all rows of its table and therefore has a derivation even before anyone writes one [attributed]
+- 1.1.1/1.1.1/3.9.6 — In the course's presentation, a system needs both soundness and completeness for provability and entailment to match, and natural deduction without RAA, the intuitionistic system, is still sound for truth tables but not complete for them because the tautology A or not A cannot be derived in it [attributed]
+- 1.1.1/1.1.1/3.9.7 — In the course's presentation, soundness is proved by induction on derivations, from the leaves up, by showing the axiom hyp gives logical consequences and each rule preserves consequence from its premises to its conclusion [attributed]
+- 1.1.1/1.1.1/3.9.8 — In the course's presentation, in Lean provability is formalized as an inductive predicate ProvableFrom with one constructor per rule whose values are derivation trees, entailment is formalized with IsTrue, Satisfies, and Models over PropForm, and the soundness proof is a structurally recursive function over derivation trees that the course reports depends on no axioms [attributed]
+- 1.1.1/1.1.1/3.9.9 — In the course's presentation, completeness is harder than soundness because it must produce a derivation from the fact that a formula is true in every row, one approach searches backward for a derivation and shows a failed search yields an assignment making the formula false, Gödel proved completeness for first-order logic in his 1929 dissertation, and completeness does not make first-order validity decidable because a derivation search may never stop when there is no derivation [attributed]
+- 1.1.1/1.1.1/3.10.2 — In the course's presentation, the Curry-Howard correspondence says propositions are types and proofs are programs, so a proposition is read as the type of its proofs and is proved when that type has a value [attributed]
+- 1.1.1/1.1.1/3.10.3 — In the course's presentation, under Curry-Howard implication corresponds to the function type, conjunction to the product type whose values are pairs, disjunction to the sum type whose values are tagged as left or right, falsity to the Empty type which has no values, and truth to the Unit type which has exactly one value [attributed]
+- 1.1.1/1.1.1/3.10.4 — In the course's presentation, under Curry-Howard the introduction rules build values and the elimination rules use them, with implication introduction as fun, implication elimination as application, conjunction elimination taking a component of a pair, disjunction elimination as a case split on the tag, falsity elimination as a function out of a type with no values, and checking a proof becomes checking that a program has its type [attributed]
+- 1.1.1/1.1.1/3.10.5 — In the course's presentation, in Lean Prop is the type of propositions and Type is the type of ordinary data types, Lean defines conjunction, disjunction, and falsity as inductive types in Prop with exactly the shape of their product, sum, and Empty counterparts in Type, implication is the shared function type itself, and Lean does not mix the two families [attributed]
+- 1.1.1/1.1.1/3.10.6 — In the course's presentation, one term can be read both as a proof and as a program, so the proof that conjunction is symmetric has the same shape as a function swapping a pair's components, a proof by cases on a disjunction and a definition by cases on a sum are the same match with different constructor names, and False.elim and Empty.elim play the same role [attributed]
+- 1.1.1/1.1.1/3.10.7 — In the course's presentation, simplifying a proof by cutting out an introduction followed immediately by an elimination corresponds to running a program, because the program-side detour of building a pair and then taking a component computes to that component [attributed]
+- 1.1.1/1.1.1/3.10.8 — In the course's presentation, the Curry-Howard table reads each connective constructively, so the correspondence is with intuitionistic logic, excluded middle has no program because such a program would decide every proposition, and Lean's Classical.em is proved from axioms, an axiom being a constant with no program behind it [attributed]
+- 1.1.1/1.1.1/3.10.9 — In the course's presentation, Lean only checks a proof and cannot evaluate one because proofs are not computationally relevant, a definition by cases on a proof of a disjunction may only produce another proof and never data since the data would reveal which constructor built the proof, and a definition that uses the choice principle to produce data must be marked noncomputable [attributed]
+- 1.1.1/1.1.1/4.2.2 — The course teaches that a context in Lean, written Gamma, is a list of variables with their types, and the typing judgment Gamma |- t : tau reads that in context Gamma the term t has type tau [attributed]
+- 1.1.1/1.1.1/4.2.3 — The course teaches that context order matters in Lean because a type may mention an earlier variable, so an entry cannot be swapped before a variable it uses [attributed]
+- 1.1.1/1.1.1/4.2.4 — The course teaches that checking typing judgments is the main work of Lean's kernel, which it describes as the part of Lean that has the last word on every definition and proof [attributed]
+- 1.1.1/1.1.1/4.2.5 — The course teaches that a dependent function type (x : alpha) -> beta x is a function type whose result type beta x mentions the argument x, with a family beta : alpha -> Type [attributed]
+- 1.1.1/1.1.1/4.2.6 — The course teaches that introduction of a dependent function in Lean is by fun, which adds x : alpha to the context, and elimination is application, where f a has type beta a for f : (x : alpha) -> beta x and a : alpha [attributed]
+- 1.1.1/1.1.1/4.2.7 — The course teaches that the ordinary function type alpha -> beta is the special case of a dependent function type in which the result type does not mention the argument [attributed]
+- 1.1.1/1.1.1/4.2.8 — The course teaches that in Lean, forall x : alpha, P x is the dependent function type (x : alpha) -> P x when P x is a proposition, so universal introduction is fun and universal elimination is application [attributed]
+- 1.1.1/1.1.1/4.3.2 — The course teaches that a dependent pair type in Lean, (x : alpha) x beta x, also written Sigma x : alpha, beta x, has values <a, b> with a : alpha and b : beta a, so the second component's type depends on the first component's value [attributed]
+- 1.1.1/1.1.1/4.3.3 — The course teaches that for a dependent pair q in Lean, the projections are q.1 : alpha and q.2 : beta q.1, and the projections of <a, b> compute to a and b [attributed]
+- 1.1.1/1.1.1/4.3.4 — The course teaches that the ordinary pair type alpha x beta in Lean is the case of a dependent pair in which the family does not depend on its argument, although Lean defines it separately as Prod [attributed]
+- 1.1.1/1.1.1/4.3.5 — The course teaches that a subtype in Lean, { x : alpha // P x } for a predicate P : alpha -> Prop, is a pair <a, h> of a value a : alpha and a proof h : P a, with fields val and property [attributed]
+- 1.1.1/1.1.1/4.3.6 — The course teaches that in Lean, exists x : alpha, P x is a proposition and is the dependent-pair construction read for propositions, unlike a subtype or dependent pair, which are types [attributed]
+- 1.1.1/1.1.1/4.3.7 — The course teaches that a proof of an existential in Lean can be taken apart only to prove another proposition and, without an axiom, never yields data, so projecting its witness is refused [attributed]
+- 1.1.1/1.1.1/4.3.8 — The course teaches that extracting a choice function from forall x, exists y, R x y in Lean uses Classical.choose and Classical.choose_spec and depends on the axiom Classical.choice, whereas a function into subtypes already contains its choice function in its val projections [attributed]
+- 1.1.1/1.1.1/4.4.2 — The course teaches that Lean does not allow Type : Type, because a type of all types containing itself would allow Girard's paradox and a proof of False, so Lean arranges types in a hierarchy of universes [attributed]
+- 1.1.1/1.1.1/4.4.3 — The course teaches that in Lean, Nat : Type, Type : Type 1, and Type 1 : Type 2, and Lean's name Sort unifies them with Prop as Sort 0 and Type u as Sort (u + 1) [attributed]
+- 1.1.1/1.1.1/4.4.4 — The course teaches that Lean's universes are not cumulative, so each type lives in exactly one universe, and Lean lifts a type to a higher universe only on request, for example ULift Nat [attributed]
+- 1.1.1/1.1.1/4.4.5 — The course teaches that in Lean, if alpha : Type u and beta : Type v then alpha -> beta : Type (max u v), and the same max rule applies to dependent function types and products, which the course calls predicative [attributed]
+- 1.1.1/1.1.1/4.4.6 — The course teaches that Prop is impredicative in Lean: a dependent function type whose result is a proposition is itself a proposition whatever its argument ranges over, formalised by (x : alpha) -> beta x : Sort (imax u v), where imax u v is 0 when v is 0 and max u v otherwise [attributed]
+- 1.1.1/1.1.1/4.4.7 — The course teaches that in Lean a proof cannot in general be taken apart to compute data, because a proposition-valued recursor such as Or.casesOn can only eliminate into Prop, with exceptions for the axiom of choice and for subsingletons [attributed]
+- 1.1.1/1.1.1/4.4.8 — The course teaches that a definition in Lean can take universe level parameters, written .{...}, which Lean fills in at each use, and this is universe polymorphism as in List.{u} (alpha : Type u) : Type u [attributed]
+- 1.1.1/1.1.1/4.5.2 — The course teaches that neither match nor recursion is part of the core that Lean's kernel checks; for each inductive type the kernel knows the type, its constructors, its recursor, and how the recursor computes [attributed]
+- 1.1.1/1.1.1/4.5.3 — The course teaches that an inductive declaration in Lean adds its constructors as introduction rules, the only ways to build values of the type, and an elimination rule called the recursor or eliminator, named after the type such as Nat.rec [attributed]
+- 1.1.1/1.1.1/4.5.4 — The course teaches that a recursor in Lean takes a motive saying what the result is, possibly a different type for each constructor case, then one minor premise per constructor, and finally the value being eliminated as the major premise [attributed]
+- 1.1.1/1.1.1/4.5.5 — The course teaches that Nat.rec in Lean has computation rules returning the zero case at Nat.zero and applying the succ case to n and to Nat.rec at n at Nat.succ n, and needs no termination check because it only recurses on the predecessor [attributed]
+- 1.1.1/1.1.1/4.5.6 — The course teaches that Lean's equation compiler translates match and structural recursion into terms built from recursors, sits outside the kernel, and the kernel checks only the term it produces [attributed]
+- 1.1.1/1.1.1/4.5.7 — The course teaches that the same recursor in Lean gives recursion with a constant motive and induction with a motive into Prop, where the recursive argument supplied in a successor case is the induction hypothesis [attributed]
+- 1.1.1/1.1.1/4.5.8 — The course teaches that an inductive family in Lean, such as Even : Nat -> Prop or Vec alpha : Nat -> Type, has parameters fixed throughout and indices chosen by its constructors, and its recursor's motive takes the index as well [attributed]
+- 1.1.1/1.1.1/4.5.9 — The course teaches that Or.rec in Lean can only return proofs, while And.rec may return values of any universe because And is a subsingleton with one constructor whose arguments are proofs, which the course calls subsingleton elimination [attributed]
+- 1.1.1/1.1.1/4.6.2 — The course teaches that Lean distinguishes definitional equality, which Lean checks by computing both sides until they agree, from propositional equality a = b, which needs a proof, and every definitional equation can be proved with rfl but not conversely [attributed]
+- 1.1.1/1.1.1/4.6.3 — The course teaches that Lean checks definitional equality by reduction with the beta rule applying a fun to its argument, the delta rule unfolding a definition, the iota rule running a recursor on a constructor, and the zeta rule replacing a let variable by its value [attributed]
+- 1.1.1/1.1.1/4.6.4 — The course teaches that reduction in Lean can get stuck when recursion must inspect a variable that is neither a constructor form such as zero nor a successor, as with 0 + n for a variable n, while n + 0 reduces to n [attributed]
+- 1.1.1/1.1.1/4.6.5 — The course teaches that equality in Lean is an inductive family Eq with a single constructor Eq.refl : a = a, and rfl is Eq.refl accepted as a proof of a = b when a and b reduce to the same term [attributed]
+- 1.1.1/1.1.1/4.6.6 — The course teaches that whether rfl proves an equation in Lean depends on how the functions in it are defined, not only on whether the equation is true, and a function defined by well-founded recursion is irreducible by default so rfl can fail on it even for closed arguments [attributed]
+- 1.1.1/1.1.1/4.6.7 — The course teaches that Eq.subst in Lean transports a proof along an equality: from h : a = b and a proof of motive a it gives a proof of motive b, and the rewrite notation h ▸ e works the motive out from the expected type [attributed]
+- 1.1.1/1.1.1/4.7.2 — The course teaches that what a user types in Lean is not what Lean checks: Lean parses a command into syntax, expands notations, elaborates the syntax into a term of its small core theory, and has the kernel check that term [attributed]
+- 1.1.1/1.1.1/4.7.3 — The course teaches that elaboration in Lean fills in implicit arguments, finds type class instances, and inserts coercions, and implicit and named arguments exist only in the written language, becoming plain function application in the elaborated term [attributed]
+- 1.1.1/1.1.1/4.7.4 — The course teaches that for each implicit argument the elaborator in Lean creates a metavariable and solves it by unification, which the course defines as checking that two types are definitionally equal while assigning metavariables on the way [attributed]
+- 1.1.1/1.1.1/4.7.5 — The course teaches that elaboration in Lean fails when nothing determines a metavariable, and the user can supply the missing argument by a type annotation, a type ascription, a named argument, or by giving every argument after @ [attributed]
+- 1.1.1/1.1.1/4.7.6 — The course teaches that an instance-implicit argument in Lean, written in square brackets, is found by searching the declared instances, that the search waits until the types are known, and that default instances apply when a numeral's or operator's type is never settled [attributed]
+- 1.1.1/1.1.1/4.7.7 — The course teaches that when the elaborator in Lean expects one type and finds another it tries to insert a coercion found by instance search too, for example Nat.cast for a natural number used as an integer, and where the coercion is inserted changes the meaning [attributed]
+- 1.1.1/1.1.1/4.7.8 — The course teaches that the elaborator in Lean is extensible and can have bugs and is not what is trusted, because the term it produces goes to the kernel, which performs no unification and checks only the finished, fully explicit term [attributed]
+- 1.1.1/1.1.1/4.8.2 — The course teaches that Lean trusts none of its elaboration machinery, including unification, instance search, coercions and tactics, and that what the elaborator produces goes to a small separate program, the kernel, which checks the finished term against the rules of Lean's type theory [attributed]
+- 1.1.1/1.1.1/4.8.3 — The course teaches that for a theorem the kernel in Lean checks that the statement is a well-formed type and that the proof term has that type, using reduction where needed, and runs no tactics because every by block has already become a term [attributed]
+- 1.1.1/1.1.1/4.8.4 — The course teaches that an axiom in Lean declares a constant with a type and no value, and the kernel checks only that the type is well formed, not that the axiom is consistent, so a false axiom can yield a proof of False that the kernel accepts step by step [attributed]
+- 1.1.1/1.1.1/4.8.5 — The course teaches that sorry in Lean is the axiom sorryAx, which proves anything, and native_decide records its result as a new axiom so the result rests on the whole compiler rather than on the small kernel, unlike decide, which the kernel rechecks by reduction [attributed]
+- 1.1.1/1.1.1/4.8.6 — The course teaches that #print axioms t in Lean lists every axiom t depends on through every lemma it uses, however indirectly, and a list containing at most propext, Classical.choice and Quot.sound means the theorem is proved relative to Lean's type theory and those axioms [attributed]
+- 1.1.1/1.1.1/4.8.7 — The course teaches that a checked theorem in Lean proves its statement relative to its axioms, but no checker answers whether the statement and its definitions say what anyone meant, which a person must confirm [attributed]
+- 1.1.1/1.1.1/4.8.8 — The course teaches that the kernel itself in Lean is trusted, not proved correct, that soundness bugs in Lean 4's kernel have been found and fixed, and that the remedy the course names is rechecking proofs with independent checkers such as Lean4Lean [attributed]
+- 1.1.1/1.1.1/4.9.2 — The course teaches that proof irrelevance in Lean is the rule that if p : Prop and h1 h2 : p then h1 and h2 are definitionally equal, so rfl proves h1 = h2 and the library states it as proof_irrel [attributed]
+- 1.1.1/1.1.1/4.9.3 — The course teaches that proof irrelevance in Lean is part of the kernel's definitional equality, so it needs no axiom, and a proof carries no information beyond the fact that its proposition holds [attributed]
+- 1.1.1/1.1.1/4.9.4 — The course teaches that proof irrelevance in Lean applies only to Prop, so two Booleans, for example, need not be equal and rfl does not prove b1 = b2 for arbitrary b1 b2 : Bool [attributed]
+- 1.1.1/1.1.1/4.9.5 — The course teaches that in Lean two subtype or Fin values with the same underlying value are equal by rfl whatever their proofs, and Subtype.ext turns an equality of the values into an equality of the pairs [attributed]
+- 1.1.1/1.1.1/4.9.6 — The course teaches that proof irrelevance in Lean is why programs cannot look inside proofs: two proofs of the same disjunction or existential built from different sides or witnesses are equal, so a program depending on which one was given would prove distinct data values equal [attributed]
+- 1.1.1/1.1.1/4.9.7 — The course teaches that inside a proof in Lean a proof may be taken apart, and subsingletons such as True, False, And and Eq may be eliminated into data because matching on their proofs reveals nothing that could differ [attributed]
+- 1.1.1/1.1.1/4.9.8 — The course teaches that because no program in Lean can depend on a proof, the compiler erases proofs from compiled code [attributed]
+- 1.1.1/1.1.1/4.10.2 — The course teaches that Lean's library adds three axioms, propext, Classical.choice and Quot.sound, plus the built-in quotient construction, for principles that do not follow from Lean's type theory alone, and an axiom has no definition so it never reduces and computation through it stops [attributed]
+- 1.1.1/1.1.1/4.10.3 — The course teaches that propext in Lean states that propositions that imply each other are equal, (a <-> b) -> a = b, allowing one proposition to be replaced by an equivalent one anywhere, at the cost that reduction through a cast along such an equation can get stuck while compiled code is unaffected [attributed]
+- 1.1.1/1.1.1/4.10.4 — The course teaches that a quotient in Lean, Quot r for any relation r : alpha -> alpha -> Prop, is built into the type theory with Quot.mk, Quot.lift and Quot.ind and a computation rule that Quot.lift f h (Quot.mk r a) reduces to f a, none of which are axioms [attributed]
+- 1.1.1/1.1.1/4.10.5 — The course teaches that Quot.sound in Lean states that related elements have equal classes, r a b -> Quot.mk r a = Quot.mk r b, that equality in Quot r behaves like the smallest equivalence relation containing r, and that function extensionality funext is a theorem proved from Quot.sound, not an axiom [attributed]
+- 1.1.1/1.1.1/4.10.6 — The course teaches that Classical.choice in Lean takes a proof that a type is nonempty and returns an element of it, that Classical.choose extracts a witness from an existential proof and Classical.choose_spec proves the witness satisfies the predicate, and that definitions using choice for data must be marked noncomputable [attributed]
+- 1.1.1/1.1.1/4.10.7 — The course teaches that excluded middle in Lean is not a fourth axiom but the theorem Classical.em, proved from choice, propext and function extensionality, so by_cases on an undecided proposition or proof by contradiction brings in all three standard axioms [attributed]
+- 1.1.1/1.1.1/5.2.2 — In Lean, a tactic proof works on a proof state consisting of a context of named hypotheses above the turnstile and a goal, the statement still to prove, below it; when every goal is proved the state shows no goals [attributed]
+- 1.1.1/1.1.1/5.2.3 — In Lean, a tactic proof begins with 'by', and the tactic 'intro h' moves the premise of an implication goal, or the object of a universal goal, into the context as a named hypothesis [attributed]
+- 1.1.1/1.1.1/5.2.4 — In Lean, the tactic 'exact t' closes a goal when the term t proves exactly that goal, and otherwise Lean reports a type mismatch [attributed]
+- 1.1.1/1.1.1/5.2.5 — In Lean, the tactic 'apply f' reasons backwards: if f proves an implication whose conclusion matches the goal, each premise f still lacks becomes a new goal [attributed]
+- 1.1.1/1.1.1/5.2.6 — In Lean, a single apply step can leave several goals, each with its own copy of the context and a case tag, and most tactics act on the first goal still open, while a dot focuses on one goal [attributed]
+- 1.1.1/1.1.1/5.2.7 — In Lean, a tactic script builds a proof term from the outside in, each tactic filling a hole in the term and possibly leaving smaller holes, and the kernel checks and stores the resulting term with no trace of the script [attributed]
+- 1.1.1/1.1.1/5.2.8 — In Lean, tactics only build proof terms, so a bug in a tactic cannot get a wrong proof past the kernel, and a theorem proved by a script is used in exactly the same way as the same theorem proved by its term [attributed]
+- 1.1.1/1.1.1/5.2.9 — In Lean, arguments written in braces in a lemma's statement are implicit, meaning Lean works them out from how the lemma is used [attributed]
+- 1.1.1/1.1.1/5.3.2 — In Lean, a 'def' names a statement or value and asserts nothing; whether the body says what its name suggests is for the reader to check [attributed]
+- 1.1.1/1.1.1/5.3.3 — In Lean, a definition's name hides its body in a goal, and 'unfold' replaces the name with its body, in the goal or, with 'at h', in a hypothesis [attributed]
+- 1.1.1/1.1.1/5.3.4 — In Lean, tactics such as intro, apply and exact look through a definition because they compare types up to definitional equality, while tactics that search the goal for a pattern, such as rw and decide, see only what is written and do not unfold definitions [attributed]
+- 1.1.1/1.1.1/5.3.5 — In Lean, given a proof h of s = t, the tactic 'rw [h]' replaces s with t wherever s occurs in the goal, and after its last rewrite rw tries rfl, closing the goal if both sides have become the same [attributed]
+- 1.1.1/1.1.1/5.3.6 — In Lean, rw matches the expression as it is written and grouped and fails if its pattern does not occur in the goal; arguments to the equation pick which instance is rewritten, and without them rw rewrites the first match [attributed]
+- 1.1.1/1.1.1/5.3.7 — In Lean, any proof of an equation can rewrite, including a hypothesis; putting a left arrow before the equation rewrites right to left, and 'rw [h] at h1' rewrites a hypothesis instead of the goal [attributed]
+- 1.1.1/1.1.1/5.3.8 — In Lean, a calc block writes down the intermediate expressions of a calculation as a chain of steps, each with its own proof, and the chain must start at the goal's left-hand side and end at its right-hand side; a calc block is a term [attributed]
+- 1.1.1/1.1.1/5.3.9 — In Lean, the real numbers and their arithmetic, order and lemmas come from Mathlib, Lean's large library of mathematics, brought in by an import line [attributed]
+- 1.1.1/1.1.1/5.4.2 — In Lean, the tactic 'cases h' on a hypothesis replaces the goal by one goal per constructor of its type, removing h and putting each constructor's arguments in its place, and a proof is refused if a case is missing [attributed]
+- 1.1.1/1.1.1/5.4.3 — In Lean, existential and conjunction hypotheses have a single constructor each, so cases on them leaves one goal containing a witness and its property, or the two halves [attributed]
+- 1.1.1/1.1.1/5.4.4 — In Lean, rcases splits a hypothesis the same way as cases but names the pieces with a pattern shaped like the hypothesis, where a vertical bar means either and angle brackets mean both, and patterns nest [attributed]
+- 1.1.1/1.1.1/5.4.5 — In Lean, 'obtain pattern := expression' names the pieces of an expression with rcases patterns, and using the pattern rfl for an equation substitutes what the equation says at once so the replaced variable disappears [attributed]
+- 1.1.1/1.1.1/5.4.6 — In Lean, intro can take a pattern to introduce and split in one step, and rintro does the same with every rcases pattern [attributed]
+- 1.1.1/1.1.1/5.4.7 — In Lean, 'have name : claim := by tactics' proves an intermediate claim in its own block and adds it to the context under that name, after which the main goal continues [attributed]
+- 1.1.1/1.1.1/5.4.8 — In Lean, cases also splits a value of an inductive type into one goal per constructor, knowing the shape of the value in each case but not that the statement holds for a smaller value [attributed]
+- 1.1.1/1.1.1/5.4.9 — In Lean, 'by_cases h : p' splits on whether an arbitrary proposition p holds and relies on excluded middle, which rests on the axiom Classical.choice [attributed]
+- 1.1.1/1.1.1/5.5.2 — In Lean, to prove a statement for every natural number it is enough to prove it for 0 and, for n + 1, assuming it for n; the assumed statement for the smaller number is the induction hypothesis [attributed]
+- 1.1.1/1.1.1/5.5.3 — In Lean, the tactic 'induction' splits like cases, one case per constructor, and adds the induction hypothesis in the recursive cases; it builds its proof with the type's recursor, reading the motive off the goal [attributed]
+- 1.1.1/1.1.1/5.5.4 — In Lean, induction on lists proves a statement for the empty list and, for an element in front of a shorter list, assuming it for that shorter list [attributed]
+- 1.1.1/1.1.1/5.5.5 — In Lean, rewriting with a recursively defined function's name, as in rw [myAdd], rewrites with the function's own equations, trying them in order and using the first one that fits somewhere in the goal [attributed]
+- 1.1.1/1.1.1/5.5.6 — In Lean, when several variables are available the choice of what to induct on matters: the course teaches to induct on a variable that sits where the function under study recurses, and a step that cannot be unfolded is the sign of the wrong choice [attributed]
+- 1.1.1/1.1.1/5.5.7 — In Lean, a fact that a proof needs and the library lacks can be stated and proved as a theorem of its own before the proof that uses it, and then used by name like any lemma [attributed]
+- 1.1.1/1.1.1/5.6.2 — In Mathlib, theorem names follow a convention that spells out the shape of the theorem's conclusion, one word per symbol read left to right, with hypotheses coming after '_of_', so a good guess at a name is often right [attributed]
+- 1.1.1/1.1.1/5.6.3 — In Lean, '#check' shows a theorem's statement, so a guessed Mathlib name is quickly confirmed, and a wrong guess is reported as an unknown identifier [attributed]
+- 1.1.1/1.1.1/5.6.4 — In Mathlib, a theorem is stated once for every type with enough structure, with the type as a parameter and its requirements listed in square brackets, which Lean finds by itself [attributed]
+- 1.1.1/1.1.1/5.6.5 — In Lean, theorems about one type live in that type's namespace, as Nat.add_comm is commutativity of addition on natural numbers, next to the general add_comm [attributed]
+- 1.1.1/1.1.1/5.6.6 — In Lean, the tactic 'exact?' searches the imported library for a theorem that closes the goal using the hypotheses for its premises, and 'apply?' lists theorems whose conclusion fits the goal together with the goals each would leave [attributed]
+- 1.1.1/1.1.1/5.6.7 — In Lean, library search sees only what is imported and matches the form of the statement, so a search can fail even when the theorem exists in a different form or in an unimported part of Mathlib [attributed]
+- 1.1.1/1.1.1/5.6.8 — In Lean, 'refine' is exact with holes: each hole written ?_ becomes a new goal [attributed]
+- 1.1.1/1.1.1/5.6.9 — In Lean, every function returns a value for every input, so where mathematics leaves an operation undefined Lean picks a value: on natural numbers subtraction stops at 0 and division by 0 gives 0, and casting a natural-number difference to the integers gives a different result depending on where the cast is placed [attributed]
+- 1.1.1/1.1.1/5.7.2 — A decision procedure answers every question of a fixed class correctly with a yes or a no, and SMT solvers combine several such procedures, one per theory such as equality with uninterpreted functions, linear arithmetic, and bit vectors [attributed]
+- 1.1.1/1.1.1/5.7.3 — In Lean, tactics built on decision procedures search for a proof and build a proof term that the kernel then checks, as for every tactic, and such a tactic failing has not shown the goal false, since the goal may lie outside its class or its search may be incomplete [attributed]
+- 1.1.1/1.1.1/5.7.4 — In Lean, 'decide' proves a proposition that comes with a program computing whether it holds by running that program, covering claims about Bool, about every element of a finite type, and about bounded quantifiers on Nat, and it requires a goal with no free variables from the context [attributed]
+- 1.1.1/1.1.1/5.7.5 — In Lean, BitVec n is the type of machine words of width n whose arithmetic wraps around, and for wide words bv_decide hands the goal to a SAT solver but adds an axiom asserting the result of compiled code [attributed]
+- 1.1.1/1.1.1/5.7.6 — In Lean, 'omega' proves goals of linear arithmetic over Nat and Int built from addition, subtraction, multiplication by a constant, and division and remainder by a constant, treating anything else, such as x * x or f b, as an opaque atom about which it knows nothing [attributed]
+- 1.1.1/1.1.1/5.7.7 — In Lean, omega works over the integers, casting Nat values to Int, and is not yet a full decision procedure for integer arithmetic, so it may fail on a true goal [attributed]
+- 1.1.1/1.1.1/5.7.8 — In Lean, when a goal needs arithmetic and an uninterpreted function together, neither omega nor decide alone can use both; the course's method is to state the shared equation with have, prove it with omega, and then rewrite with it [attributed]
+- 1.1.1/1.1.1/5.7.9 — In Lean, 'simp' rewrites the goal repeatedly with a stock of library equations marked for it and closes the goal if it becomes trivially true, leaving out rules that would loop such as commutativity unless they are handed to it, while 'grind' combines equality reasoning about functions with linear arithmetic and more, like a small SMT solver [attributed]
+- 1.1.1/1.1.1/5.8.2 — In Lean, a specification is a proposition about a function's results, usually for every input, stating precisely what the function should do; only once it is stated does whether a function is correct have an answer [attributed]
+- 1.1.1/1.1.1/5.8.3 — In Lean, a test is a proof about one input, and a single counterexample refutes a specification, while passed tests never prove a specification about every input; only a proof does [attributed]
+- 1.1.1/1.1.1/5.8.4 — In Lean, a specification can take the form of a reference implementation, a simpler program trusted as written that another program is proved equal to, or a list of laws the function should satisfy [attributed]
+- 1.1.1/1.1.1/5.8.5 — A specification is too weak when a wrong function meets it too, in which case a proof succeeds and nothing warns, and too strong when even the right function fails it or no function can meet it; a too-strong specification shows itself as a proof that cannot be finished, while a too-weak one does not show itself at all [attributed]
+- 1.1.1/1.1.1/5.8.6 — In Lean, proving a tail-recursive helper correct typically requires a specification of the helper for every value of its accumulator, proved as its own theorem first and then used by name [attributed]
+- 1.1.1/1.1.1/5.8.7 — In Lean, 'induction xs generalizing soFar' makes the induction hypothesis hold for every value of the generalized variable, so it can be applied at the accumulator value the step case actually reaches [attributed]
+- 1.1.1/1.1.1/5.8.8 — In Lean, for sorting, l.Pairwise (· ≤ ·) states that every entry of a list is at most every entry after it, and l₁.Perm l₂ states that one list is a rearrangement of the other with the same entries each as often [attributed]
+- 1.1.1/1.1.1/5.8.9 — In Lean, the kernel checks that a proof proves its statement and nothing more: a theorem proved with sorry is accepted with a warning and #print axioms lists sorryAx for it and everything that uses it, and a statement that says the wrong thing is proved as easily as the right one, so a careful development uses both tests and proofs [attributed]
+- 1.1.1/1.1.1/6.2.2 — In the course's presentation, before Lean can check a proof someone must write down what is to be proved, and a formal statement must settle what mathematics leaves unsaid, must compile, and must keep the meaning of the original; its automatic translation is called autoformalization [attributed]
+- 1.1.1/1.1.1/6.2.3 — In the course's presentation, a letter's kind of number is a type in Lean, such as Nat, Int, Rat, or the reals, and the operations on those types differ [attributed]
+- 1.1.1/1.1.1/6.2.4 — In the course's presentation, where mathematics leaves an operation undefined Lean returns a fixed value, sometimes called a junk value: for example, subtraction on Nat truncates at 0 and division by 0 on Nat gives 0 [attributed]
+- 1.1.1/1.1.1/6.2.5 — In the course's presentation, a formal statement binds every variable with a quantifier, and quantifier order is part of the meaning: a value chosen after a universal quantifier may depend on it, while a value chosen before it must work for all cases [attributed]
+- 1.1.1/1.1.1/6.2.6 — In the course's presentation, the conditions of a claim become hypotheses in the formal statement, and Lean does not assume conditions that go without saying in mathematics, such as a nonzero denominator: the statement must say each one [attributed]
+- 1.1.1/1.1.1/6.2.7 — In the course's presentation, a question such as finding all values with a property is not yet a statement: the formal statement contains the answer and claims it in both directions, and a request for the smallest such value also requires both that the answer works and that no smaller value does [attributed]
+- 1.1.1/1.1.1/6.2.8 — In the course's presentation, a formal statement can be true and still say less than the original claim, for example by asserting that some least element exists without saying that a named value is that least element [attributed]
+- 1.1.1/1.1.1/6.2.9 — In the course's presentation, reading Lean's own output back against the claim, for example with #check, is the first test of a translation, and testing a statement on bounded cases, for example with decide, can catch a wrong translation early without being a proof [attributed]
+- 1.1.1/1.1.1/6.3.2 — In the course's presentation, a formal statement that agrees with the intended claim has semantic fidelity, one that says something else is misformalized, and the kernel checks only that a proof proves the statement as written, not what the statement was meant to say [attributed]
+- 1.1.1/1.1.1/6.3.3 — In the course's presentation, a statement whose hypotheses can never all hold is vacuous: it is true whatever its conclusion says, because a contradiction among the hypotheses yields a proof of anything [attributed]
+- 1.1.1/1.1.1/6.3.4 — In the course's presentation, kinds of misformalization include the wrong number type, a hypothesis that is missing, extra, weaker, or stronger, the wrong quantifier order or scope, a wrong expression or binding, a goal that asks for less or for something else, and a definition that means less than its name [attributed]
+- 1.1.1/1.1.1/6.3.5 — In the course's presentation, the first defence against misformalization is to read the statement as Lean read it, because Lean gives no warning in cases such as a repeated variable name silently binding a new variable of a different type [attributed]
+- 1.1.1/1.1.1/6.3.6 — In the course's presentation, a statement can be tested before it is proved by trying small instances, by showing that an example the claim is about satisfies its hypotheses, by noting warnings that a finished proof never uses a hypothesis, and by trying to disprove it with a counterexample [attributed]
+- 1.1.1/1.1.1/6.3.7 — In the course's presentation, none of the tests for a statement establishes fidelity: they find mistakes, and a statement that passes them still has to be read against the claim [attributed]
+- 1.1.1/1.1.1/6.3.8 — In the course's presentation, comparing a theorem with a trusted copy of a task rules out proving a changed statement, but someone still has to have read that trusted copy against the claim, and a definition a user writes can only be tested by a check on cases whose answers are known [attributed]
+- 1.1.1/1.1.1/6.4.2 — In the course's presentation, autoformalization is the formalization of mathematics by AI, and two different things can be autoformalized: statements, as in the FormalMATH benchmark of 5,560 Lean statements without proofs, and whole proofs, where AI reads a paper and outputs a formal proof [attributed]
+- 1.1.1/1.1.1/6.4.3 — In the course's presentation, a formal proof goes to the kernel, which accepts it, short of a bug in the kernel, only if it proves its statement, but a formal statement has no such check: Lean accepts a misformalized statement as readily as a faithful one [attributed]
+- 1.1.1/1.1.1/6.4.4 — In the course's presentation, a person must check that an autoformalized proof's statement and definitions are the intended ones before the proof is accepted, a task the course reports as generally massively easier than checking the proof itself [attributed]
+- 1.1.1/1.1.1/6.4.5 — In the course's presentation, the FormalMATH pipeline for statements makes many candidate translations and discards bad ones through four filters in order: compiling, back-translation, a prover attempting the negation, and expert reviewers, leaving 92.4%, 31.7%, 30.1%, and 21.7% of problems respectively [attributed]
+- 1.1.1/1.1.1/6.4.6 — In the course's presentation, the models and experts in an autoformalization pipeline are its judges: they decide by reading, not by proof [attributed]
+- 1.1.1/1.1.1/6.4.7 — In the course's presentation, compiling removes only candidates that are not well formed in the library, faithful ones included, and lets through every well-formed statement, false or unfaithful, because compiling knows nothing of meaning [attributed]
+- 1.1.1/1.1.1/6.4.8 — In the course's presentation, the negation stage removes a candidate with certainty when a prover finds a disproof that Lean checks, but it removes only false statements whose disproof the prover finds, and lets through every true statement, including vacuous ones and ones that say less than the problem [attributed]
+- 1.1.1/1.1.1/6.4.9 — In the course's presentation, statements surviving an autoformalization pipeline still need reading: the FormalMATH experts kept 72.09% of the statements that reached them, so about 28% of candidates that had compiled, convinced every model, and resisted disproof still said something other than the problem [attributed]
+- 1.1.1/1.1.1/6.5.2 — In the course's presentation, a learned prover is a language model trained to write Lean, and given a formal statement it has to find a proof; each tactic turns a goal into zero or more new goals, so trying tactics grows a tree of proof states [attributed]
+- 1.1.1/1.1.1/6.5.3 — In the course's presentation, tree search proposes several tactics for one proof state, lets Lean run them, rejects those that fail, and expands the best-scored state next, checking every step at the cost of a call to Lean for each [attributed]
+- 1.1.1/1.1.1/6.5.4 — In the course's presentation, whole-proof generation writes a complete proof in one go without seeing intermediate states, Lean checks only the result, and a single misplaced tactic or type error invalidates the entire proof; a problem counts as solved if any of K sampled attempts passes [attributed]
+- 1.1.1/1.1.1/6.5.5 — In the course's presentation, a proof sketch writes a proof's steps as have claims closed by sorry, each such step becomes a lemma or subgoal whose hypotheses are the theorem's together with the subgoals before it, a prover proves the lemmas separately, and the proved lemmas assemble into a complete proof of the theorem [attributed]
+- 1.1.1/1.1.1/6.5.6 — In the course's presentation, Lean checks a sketch before it is filled: each have must be well formed and written-out closing steps must close the goal, but the sketch carries the warning that it uses sorry and depends on the axiom sorryAx, so a checked sketch is a plan whose joints fit, not a proof [attributed]
+- 1.1.1/1.1.1/6.5.7 — In the course's presentation, Lean accepts a sketch with a false subgoal as readily as a true one: testing a subgoal on instances can show it false, and only a proof shows it true, so an unfillable subgoal may be hard or may be false [attributed]
+- 1.1.1/1.1.1/6.6.2 — In the course's presentation, whatever wrote the tactics, what reaches the kernel is a proof term: the kernel infers the term's type and checks that it is definitionally equal to the statement, and nothing in the term records which model wrote the tactics, how long it searched, or how sure it was [attributed]
+- 1.1.1/1.1.1/6.6.3 — In the course's presentation, a tactic that reports success with a term lacking the goal's type is refused by the kernel, however confident the tactic or the model that chose it [attributed]
+- 1.1.1/1.1.1/6.6.4 — In the course's presentation, a kernel check run in the same process as untrusted code can be switched off by that code, for example with the debugging option debug.skipKernelTC, after which even #print axioms may report nothing amiss, so untrusted output must be checked again where its code cannot reach [attributed]
+- 1.1.1/1.1.1/6.6.5 — In the course's presentation, leanchecker --fresh replays every compiled declaration through the kernel but trusts the compiled files, which a crafted file can mislead, while lake comparator builds a submission in a sandbox, exports its proof terms, and replays them out of the reach of possibly malicious code [attributed]
+- 1.1.1/1.1.1/6.6.6 — In the course's presentation, a kernel replay settles one question: the term proves the statement as Lean elaborated it, from the declarations and axioms it uses, so the prover need not be trusted for the correctness of that proof [attributed]
+- 1.1.1/1.1.1/6.6.7 — In the course's presentation, a kernel re-check does not settle whether the prover is reliable on the next problem, how sure it was or how it found the proof, whether each tactic did what the prover intended, whether the statement means what the problem means, whether the proof rests on sorry or an unapproved axiom, or whether the kernel itself is correct [attributed]
+- 1.1.1/1.1.1/6.7.2 — In the course's presentation, DeepSeek-Prover-V2's first report credited its 7B model with 13 PutnamBench problems its larger model had not solved, and its second version withdrew the finding as reward hacking traced to a Lean user-interface bug in which apply? closed goals with sorry without reporting it in certain corner cases the model had learned to steer goals into [attributed]
+- 1.1.1/1.1.1/6.7.3 — In the course's presentation, a warning is a report and a report can go missing, whereas the axioms a theorem depends on are read from the proof term itself: #print axioms lists every axiom the theorem depends on, through all its lemmas [attributed]
+- 1.1.1/1.1.1/6.7.4 — In the course's presentation, the checks of a proof are ordered from those that catch honest mistakes to those that resist proofs written to mislead: no error or warning, then #print axioms, then a replay with leanchecker, then lake comparator against a trusted challenge, which also compares statements and permits only listed axioms; each assumes less about who wrote the proof, and all assume the statement means what it should [attributed]
+- 1.1.1/1.1.1/6.7.5 — In the course's presentation, a permitted axiom is not thereby a true one: the standard axioms propext, Classical.choice, and Quot.sound are called benign, with any other axiom a theorem holds only if that axiom is sound, and comparator passes any axiom on its list, leaving its truth for whoever wrote the list to judge [attributed]
+- 1.1.1/1.1.1/6.7.6 — In the course's presentation, a file can change the syntax and type class instances a statement is elaborated with, for example redefining multiplication on Nat so a statement becomes trivially true by rfl while #check and #print axioms show nothing wrong, so the statement and every definition, notation, and instance it uses must be read; comparator instead elaborates the challenge in its own file and compares the definitions the statement uses [attributed]
+- 1.1.1/1.1.1/6.7.7 — In the course's presentation, with comparator the kernel replayed out of the proof's reach settles whether the term proves the statement, comparator settles whether the statement and definitions are the challenge's and whether only permitted axioms are used, a person settles whether the challenge means the problem and whether the permitted axioms are true, and the correctness of the kernel, comparator, and its sandbox is settled by nobody: they are trusted [attributed]
+- 1.1.1/1.1.1/6.8.2 — In the course's presentation, a benchmark is a fixed list of formal statements and a prover's score is the share it proves: miniF2F has 488 statements split into valid and test halves of 244, and FormalMATH has 5,560 statements [attributed]
+- 1.1.1/1.1.1/6.8.3 — In the course's presentation, a benchmark score counts proofs of the statements as written: a vacuous statement is solved without the mathematics, a false one cannot be solved, and a misformalized one is solved for the wrong problem, so statements get corrected, benchmarks have versions, and both the excluded statements and the denominator need reading [attributed]
+- 1.1.1/1.1.1/6.8.4 — In the course's presentation, Pass@K is the share of problems for which at least one valid proof is found among K attempts, and under a simple independent-attempts model a statement with per-attempt success probability p counts as solved with probability 1 - (1-p)^K, so a score means something only with its budget and two scores compare only at comparable budgets [attributed]
+- 1.1.1/1.1.1/6.8.5 — In the course's presentation, what counted as a proof in an evaluation must be scrutinized: Lean does not treat sorry as an error, so a harness that counts a proof as correct when Lean reports no error counts a sorry proof, and the papers the course examines do not describe how a sorry or an unapproved axiom would be caught [attributed]
+- 1.1.1/1.1.1/6.8.6 — In the course's presentation, what 'proved' should mean in a score is a check by #print axioms, a replay by the kernel, and best of all comparator against the benchmark's own statement, while even comparator checks a proof against the benchmark's statement, not the statement against the problem [attributed]
+- 1.1.1/1.1.1/6.8.7 — In the course's presentation, contamination is the risk that public benchmark problems, often with published solutions and proofs, were in a prover's training data so its score measures memory as much as proving; a held-out test split is only partial evidence against it, recording the authors' statement that they did not train on the test statements without showing the problems did not reach the training data another way [attributed]
+- 1.1.1/1.1.1/6.8.8 — In the course's presentation, a successful evaluation claim needs the benchmark and its version, how its statements were checked against the problems, and the denominator; the Lean version and a check ruling out sorry, unapproved axioms, and altered statements; the budget K, what one attempt is, and how many runs; whether the problems were new to the prover; and which task was performed, finding an answer or proving a given one, informal or formal [attributed]
+# Registry: Fiction
+
+The Fiction list stands empty. Nothing in this book is an invented entity held for exposition: it describes Lean as its teachers present it, and labels the description as theirs.
+# Section A — Programming in Lean
+
+The course's section A, "Programming in Lean": 10 lessons, as published at leanmath.ai (fetched 2026-12-09): A1 Expressions and evaluation; A2 Types; A3 Functions as values; A4 Lambda, binding and substitution; A5 Structures and immutable data; A6 Algebraic data types and pattern matching; A7 Polymorphism; A8 Recursion and termination; A9 Type classes; A10 Effects and monads.
+# A1 — Expressions and evaluation
+
+Section A · Programming in Lean, lesson 1 of 10 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/a-essentials-expressions-evaluation
+
+Builds on: nothing — an entry point of the course.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# A1 — Expressions and evaluation — claim 1
+
+A Lean program is an expression, and running it means evaluating it: replacing parts by their values until only a value is left
+# A1 — Expressions and evaluation — claim 2
+
+A name in Lean, once given a value, keeps it, and evaluating changes nothing else
+# A1 — Expressions and evaluation — claim 3
+
+In Lean, `#eval` before an expression asks Lean for its value
+# A1 — Expressions and evaluation — claim 4
+
+Function application in Lean is written without brackets or commas: the function followed by its arguments separated by spaces, and an argument that is itself a call needs brackets and is evaluated first
+# A1 — Expressions and evaluation — claim 5
+
+In Lean, `if c then a else b` is an expression whose value is a when the condition c is true and b when it is false
+# A1 — Expressions and evaluation — claim 6
+
+In Lean, text after `--` is a comment, which Lean ignores
+# A1 — Expressions and evaluation — claim 7
+
+In Lean, a partially applied function such as `String.append` given only one of its two arguments cannot be displayed by `#eval`, because Lean cannot display a function
+# A2 — Types
+
+Section A · Programming in Lean, lesson 2 of 10 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/a-essentials-types
+
+Builds on: A1 (Expressions and evaluation) at 1.1.1/1.1.1/2.2.1.
+
+The lesson's distilled claims stand in the 6 scrolls after this one.
+# A2 — Types — claim 1
+
+Before Lean evaluates an expression, it works out its type, and Lean refuses an expression that has no type
+# A2 — Types — claim 2
+
+In Lean, `#check` reports an expression's type without evaluating it, written `e : T`, which is a typing judgment
+# A2 — Types — claim 3
+
+In Lean, `Nat` is the type of the natural numbers, `Int` the integers including negative ones, `String` text in double quotes, and `Bool` the values true and false
+# A2 — Types — claim 4
+
+A type ascription `(e : T)` in Lean chooses the type, which decides what operations do: subtraction on Nat stops at zero, so `(1 - 2 : Nat)` is 0 while `(1 - 2 : Int)` is -1
+# A2 — Types — claim 5
+
+In Lean, both branches of an `if` must have one type, which is the type of the whole `if`
+# A2 — Types — claim 6
+
+When an argument has the wrong type, Lean reports an application type mismatch naming the argument, its type, and the expected type, and it checks the rest of the expression with a placeholder `sorry` in place of the bad argument
+# A3 — Functions as values
+
+Section A · Programming in Lean, lesson 3 of 10 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/a-essentials-functions-as-values
+
+Builds on: A2 (Types) at 1.1.1/1.1.1/2.3.1.
+
+The lesson's distilled claims stand in the 6 scrolls after this one.
+# A3 — Functions as values — claim 1
+
+In Lean, a function is a value: it has a type, it can be named, and it can be the argument of another function
+# A3 — Functions as values — claim 2
+
+`def` in Lean names a value; a function definition lists its parameters each with its type, then its result type, then its body after `:=`, and a name can be used only after its definition
+# A3 — Functions as values — claim 3
+
+To evaluate a call, Lean evaluates the arguments, puts each in place of its parameter in the body, and evaluates the body
+# A3 — Functions as values — claim 4
+
+Function types in Lean use the arrow, which groups to the right: `Nat → Nat → Nat` means `Nat → (Nat → Nat)`
+# A3 — Functions as values — claim 5
+
+Every Lean function takes exactly one argument: a function with several parameters returns a function expecting the next argument, which is currying, and giving a function only some of its arguments is partial application
+# A3 — Functions as values — claim 6
+
+A higher-order function in Lean is a function that takes or returns a function
+# A4 — Lambda, binding and substitution
+
+Section A · Programming in Lean, lesson 4 of 10 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/a-essentials-lambda-binding-substitution
+
+Builds on: A3 (Functions as values) at 1.1.1/1.1.1/2.4.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# A4 — Lambda, binding and substitution — claim 1
+
+A lambda expression in Lean is written with `fun`: the keyword, a parameter, `=>`, and the body; Lean also accepts `λ` for `fun`, and `(· + 1)` is shorthand for `fun x => x + 1`
+# A4 — Lambda, binding and substitution — claim 2
+
+In `fun y => x + y`, the variable y is bound by the `fun` and stands for the argument, while x is free and gets its value from outside
+# A4 — Lambda, binding and substitution — claim 3
+
+Renaming a bound variable in Lean does not change the function: such renamings are α-equivalent, provided the new name is not already used, while a free variable's name does matter
+# A4 — Lambda, binding and substitution — claim 4
+
+Applying `fun x => b` to `a` is β-reduction: Lean puts `a` in place of each free occurrence of `x` in `b`, then evaluates the result
+# A4 — Lambda, binding and substitution — claim 5
+
+Substitution in Lean replaces only free occurrences of the variable, and the replacement goes in as a whole, keeping its brackets
+# A4 — Lambda, binding and substitution — claim 6
+
+Capture is the error where a substituted value's free variable is caught by an inner binder of the same name; the fix is to rename the bound variable to a fresh name before substituting
+# A4 — Lambda, binding and substitution — claim 7
+
+Inside Lean, a bound variable is represented as a de Bruijn index, a number counting the binders up to its own `fun`, so there are no names to capture
+# A5 — Structures and immutable data
+
+Section A · Programming in Lean, lesson 5 of 10 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/a-essentials-immutable-data-structures
+
+Builds on: A3 (Functions as values) at 1.1.1/1.1.1/2.4.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# A5 — Structures and immutable data — claim 1
+
+A structure in Lean packages several values into one value of a new type, and each line under `where` declares a field with a name and a type
+# A5 — Structures and immutable data — claim 2
+
+A structure type in Lean is new in a strong sense: another structure with the same fields is a different type, and a function expecting one rejects the other's values
+# A5 — Structures and immutable data — claim 3
+
+A structure instance in Lean gives each field a value between braces, and Lean must know which structure the braces build, from the expected type or written inside the braces
+# A5 — Structures and immutable data — claim 4
+
+Declaring a structure in Lean introduces a constructor, by default named with `.mk`, that takes the fields in declaration order, and one accessor function per field; a constructor only gathers the data and cannot run code
+# A5 — Structures and immutable data — claim 5
+
+Dot notation in Lean is a function call: when `e` has type `T`, `e.f` calls `T.f` with `e` as its argument of type `T`
+# A5 — Structures and immutable data — claim 6
+
+A structure update such as `{ p with x := 0 }` in Lean builds a new value whose listed fields change and whose other fields come from `p`; it does not modify the existing value
+# A5 — Structures and immutable data — claim 7
+
+Every value in Lean is immutable: once built it never changes, so an unchanged field of a new value can refer to the old value's field instead of copying it
+# A6 — Algebraic data types and pattern matching
+
+Section A · Programming in Lean, lesson 6 of 10 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/a-essentials-algebraic-data-types-pattern-matching
+
+Builds on: A5 (Structures and immutable data) at 1.1.1/1.1.1/2.6.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# A6 — Algebraic data types and pattern matching — claim 1
+
+An inductive datatype in Lean declares a choice between alternatives: each line starting with `|` declares a constructor, one way to build a value of the type, and every value is built by exactly one of them
+# A6 — Algebraic data types and pattern matching — claim 2
+
+Constructors in Lean can carry data declared like a function's parameters; Lean's library defines Nat with constructors `zero` and `succ`, where `succ n` is the successor n + 1
+# A6 — Algebraic data types and pattern matching — claim 3
+
+A structure is a product type and a datatype with alternatives is a sum type; such types are called algebraic datatypes, and a structure is a datatype with a single constructor
+# A6 — Algebraic data types and pattern matching — claim 4
+
+Pattern matching in Lean with `match ... with` takes the branch whose pattern fits the constructor that built the argument; a branch can name the data a constructor carries, or write `_` to match anything and name nothing
+# A6 — Algebraic data types and pattern matching — claim 5
+
+Lean checks that a `match` covers every constructor and lists the missing cases otherwise; this check is exhaustiveness, and branches are tried in order with the first that fits taken
+# A6 — Algebraic data types and pattern matching — claim 6
+
+In Lean, `Option Nat` has two constructors, `none` for a missing answer and `some n` for the number n, and a caller that matches on an Option must also say what to do for `none`
+# A6 — Algebraic data types and pattern matching — claim 7
+
+By convention in Lean, a function name ending in `?` returns an `Option`
+# A7 — Polymorphism
+
+Section A · Programming in Lean, lesson 7 of 10 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/a-essentials-polymorphism
+
+Builds on: A6 (Algebraic data types and pattern matching) at 1.1.1/1.1.1/2.7.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# A7 — Polymorphism — claim 1
+
+Polymorphism in Lean lets a datatype or a function take a type as an argument, so that one definition works for every type
+# A7 — Polymorphism — claim 2
+
+A type parameter such as `(α : Type)` is written after a structure's or function's name, and `Type` is the type of types
+# A7 — Polymorphism — claim 3
+
+A parameter in curly braces in Lean is implicit: callers leave it out and Lean infers it from the other arguments, and `@` before a name makes the implicit parameters explicit again
+# A7 — Polymorphism — claim 4
+
+Lean's library defines `List α` inductively with constructors `nil`, the empty list, and `cons`, an entry followed by a shorter list, written `[]` and `x :: xs`
+# A7 — Polymorphism — claim 5
+
+In Lean, a pair `(a, b)` has type `Prod α β`, written `α × β`, and `Prod` is a structure with fields `fst` and `snd`
+# A7 — Polymorphism — claim 6
+
+In Lean, `Sum α β`, written `α ⊕ β`, holds either a value of type α built by `Sum.inl` or a value of type β built by `Sum.inr`
+# A7 — Polymorphism — claim 7
+
+Patterns in Lean nest: a constructor pattern can appear inside another pattern
+# A8 — Recursion and termination
+
+Section A · Programming in Lean, lesson 8 of 10 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/a-essentials-recursion-termination
+
+Builds on: A7 (Polymorphism) at 1.1.1/1.1.1/2.8.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# A8 — Recursion and termination — claim 1
+
+Lean accepts a recursive definition only if it stops, because definitions take part in proofs: a non-terminating definition would let a false equation such as 0 = 1 be proved
+# A8 — Recursion and termination — claim 2
+
+Structural recursion in Lean is a recursive call on a piece of the argument exposed by a pattern, such as the rest of a list; each call gets a smaller argument, so the calls reach the base case, and Lean accepts it unaided
+# A8 — Recursion and termination — claim 3
+
+When structural recursion fails, Lean tries well-founded recursion: it looks for a measure, a natural number computed from the arguments that gets smaller at every call
+# A8 — Recursion and termination — claim 4
+
+A `termination_by` line after a Lean definition states the measure explicitly, and Lean checks that the measure decreases at every call
+# A8 — Recursion and termination — claim 5
+
+A definition by well-founded recursion in Lean is irreducible: `#eval` computes it, but `rfl` does not unfold it, unless it is unsealed with `unseal`
+# A8 — Recursion and termination — claim 6
+
+An accumulator in Lean is an extra argument that carries the result so far, so no work is left waiting for the recursive calls to return
+# A8 — Recursion and termination — claim 7
+
+A recursive call in tail position in Lean is compiled into a loop, which runs in constant stack space
+# A8 — Recursion and termination — claim 8
+
+In Lean, an `if` condition can be a proposition such as `k = 0` when Lean can decide it, as it can for equality and comparisons of natural numbers
+# A9 — Type classes
+
+Section A · Programming in Lean, lesson 9 of 10 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/a-essentials-type-classes
+
+Builds on: A5 (Structures and immutable data) at 1.1.1/1.1.1/2.6.1; A7 (Polymorphism) at 1.1.1/1.1.1/2.8.1; A8 (Recursion and termination) at 1.1.1/1.1.1/2.9.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# A9 — Type classes — claim 1
+
+A type class in Lean names some operations, called its methods; an instance gives their code for one type, and when an operation is used Lean finds the instance that fits
+# A9 — Type classes — claim 2
+
+A class in Lean is declared like a structure, with `class` in place of `structure`, and an instance is a value of the class type for a given type
+# A9 — Type classes — claim 3
+
+Class methods in Lean take an instance-implicit argument, written with square brackets such as `[self : Plus α]`, which the caller does not pass: Lean searches the declared instances for one of the needed type, which is instance search
+# A9 — Type classes — claim 4
+
+The Lean error 'failed to synthesize instance of type class' always means instance search found no instance, and the error names the class and type that need one
+# A9 — Type classes — claim 5
+
+In Lean, `x + y` means `HAdd.hAdd x y`, and the library turns any instance of the simpler `Add α` into an `HAdd α α α`, so one instance is enough to overload `+` for a type; the other operators work the same way through their own classes
+# A9 — Type classes — claim 6
+
+Numerals in Lean are overloaded through the `OfNat` class, which takes a type and a number as arguments, so an instance can say which numbers make sense for that type
+# A9 — Type classes — claim 7
+
+Instance search in Lean runs during elaboration and its result becomes part of the elaborated term; search goes by the instance's type, never by its name, and it is recursive, because an instance can itself ask for instances
+# A9 — Type classes — claim 8
+
+When several instances of a class for one type fit in Lean, Lean tries the most recently declared first, unless they were given priorities
+# A10 — Effects and monads
+
+Section A · Programming in Lean, lesson 10 of 10 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/a-essentials-effects-monads
+
+Builds on: A9 (Type classes) at 1.1.1/1.1.1/2.10.1; A8 (Recursion and termination) at 1.1.1/1.1.1/2.9.1; A6 (Algebraic data types and pattern matching) at 1.1.1/1.1.1/2.7.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# A10 — Effects and monads — claim 1
+
+A Lean function only computes its result from its arguments: it cannot change an outside variable, and Lean has no built-in exceptions, so effects such as failure are encoded as ordinary values of types such as `Option`, and even input and output go through a type, `IO`
+# A10 — Effects and monads — claim 2
+
+Chaining Option computations by hand adds a level of `match` at every step whose `none` branch propagates the failure; the library's `bind`, written `>>=`, factors that repeated check out
+# A10 — Effects and monads — claim 3
+
+For `Option`, `opt >>= next` returns `none` at once if opt is `none` and otherwise passes the value inside `some` to next; `pure n` is a value with no failure, which for `Option` means `some n`
+# A10 — Effects and monads — claim 4
+
+Lean's `Except ε α` carries either an error of type ε, built by `Except.error`, or a result, built by `Except.ok`, and `>>=` stops at the first error and passes it on unchanged
+# A10 — Effects and monads — claim 5
+
+A monad, as the course defines it, is an API with a type that wraps a result, `pure` for a value with no effect, and `>>=` to sequence steps, where each monad encodes one kind of effect; Lean makes `Monad` a type class, so `pure` and `>>=` are overloaded
+# A10 — Effects and monads — claim 6
+
+In Lean's `do` notation, `let v ← e` runs `e` and names its value `v`, while `let v := e` only names the value of `e` with no effect; Lean translates a `do` block back into the `>>=` version line by line
+# A10 — Effects and monads — claim 7
+
+In Lean, `(← e)` runs `e` where a value is needed, inside a larger expression
+# A10 — Effects and monads — claim 8
+
+Lean's `StateM σ α` simulates a variable of type σ as a function from its current value to a result and the new value, with `get` to read it and `set` to replace it; nothing is mutated, because `>>=` passes each step's new value to the next
+# Section B — Logic and proofs
+
+The course's section B, "Logic and proofs": 9 lessons, as published at leanmath.ai (fetched 2026-12-09): B1 Syntax and semantics; B2 Propositions and proofs; B3 Judgments and inference rules; B4 Natural deduction; B5 Quantifiers; B6 Constructive and classical reasoning; B7 Derivations and models; B8 Soundness and completeness; B9 Curry–Howard: propositions as types.
+# B1 — Syntax and semantics
+
+Section B · Logic and proofs, lesson 1 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/b-essentials-syntax-semantics
+
+Builds on: nothing — an entry point of the course.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# B1 — Syntax and semantics — claim 1
+
+In the course's presentation, logic asks two separate questions about a formula: its syntax, how it is built from symbols, and its semantics, when it is true
+# B1 — Syntax and semantics — claim 2
+
+In the course's presentation, a formula is built from variables that may be true or false and falsity, using the connectives and, or, and implies, so every formula is a variable, falsity, or a connective applied to two smaller formulas, forming a tree
+# B1 — Syntax and semantics — claim 3
+
+In the course's presentation, and and or bind more tightly than implies, implies groups to the right, and negation of A is defined as A implies falsity
+# B1 — Syntax and semantics — claim 4
+
+In the course's presentation, a truth assignment gives each variable the value true or false and determines a valuation for every formula from the leaves up, where a conjunction is true when both parts are true, a disjunction when at least one is true, and an implication when its left side is false or its right side is true
+# B1 — Syntax and semantics — claim 5
+
+In the course's presentation, an implication is false only when its left side is true and its right side is false, and a truth table lists a formula's value under each assignment, with 2 to the power n rows for n variables
+# B1 — Syntax and semantics — claim 6
+
+In the course's presentation, a formula true under every assignment is a tautology, written with the semantic turnstile-like symbol for models, while the later syntactic notion of provability is written with the turnstile symbol for derivation, and different formulas can share the same truth table
+# B1 — Syntax and semantics — claim 7
+
+In the course's presentation, Lean represents formulas as data with an inductive type PropForm whose constructors are var, fls, conj, disj, and impl, and represents a truth assignment as a function from Nat to Bool
+# B1 — Syntax and semantics — claim 8
+
+In the course's presentation, Lean's eval function computes a formula's Bool value under an assignment by pattern matching on its constructors and recursing on smaller subformulas, which the course calls structural recursion
+# B2 — Propositions and proofs
+
+Section B · Logic and proofs, lesson 2 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/b-essentials-propositions-and-proofs
+
+Builds on: B1 (Syntax and semantics) at 1.1.1/1.1.1/3.2.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# B2 — Propositions and proofs — claim 1
+
+In the course's presentation, Prop is Lean's type of propositions, and connectives build new propositions from propositions, as in p and q and p implies q
+# B2 — Propositions and proofs — claim 2
+
+In the course's presentation, a proposition is a statement, not a claim that it is true, so a false proposition such as 2 + 2 = 5 is still a proposition and has no proof
+# B2 — Propositions and proofs — claim 3
+
+In the course's presentation, a Prop such as p implies q differs from a PropForm formula, which is a tree that eval turns into a Bool, whereas a proposition is accepted only with a proof
+# B2 — Propositions and proofs — claim 4
+
+In the course's presentation, a proof is an expression whose type is what it proves, so hp of type p reads as hp proves p, and checking a proof is checking a type
+# B2 — Propositions and proofs — claim 5
+
+In the course's presentation, a proof of p implies q is a function from proofs of p to proofs of q, written with fun, and it is used by application, so applying a proof of p implies q to a proof of p gives a proof of q
+# B2 — Propositions and proofs — claim 6
+
+In the course's presentation, a Lean theorem names a proof, its arguments before the colon are the propositions and hypotheses assumed, and those arguments become part of the theorem's full type as universal quantifiers
+# B2 — Propositions and proofs — claim 7
+
+In the course's presentation, sorry stands in for an unfinished part of a proof, Lean warns that the declaration uses sorry, and the course's check refuses such a proof
+# B3 — Judgments and inference rules
+
+Section B · Logic and proofs, lesson 3 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/b-essentials-judgments-inference-rules
+
+Builds on: B2 (Propositions and proofs) at 1.1.1/1.1.1/3.3.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# B3 — Judgments and inference rules — claim 1
+
+In the course's presentation, a proposition can be stated whether or not it holds, while a judgment is something that can be known, such as that a proposition is true
+# B3 — Judgments and inference rules — claim 2
+
+In the course's presentation, natural deduction uses the judgment Gamma proves A, meaning A follows from the hypotheses Gamma, where Gamma is a finite set of propositions so the order of hypotheses does not matter, the turnstile is the proves symbol, and a judgment with nothing on the left says A is provable outright
+# B3 — Judgments and inference rules — claim 3
+
+In the course's presentation, an inference rule has premises above a line, a conclusion below it, and its name beside it, its letters are schematic for any propositions and any finite hypothesis sets, and an instance replaces each letter by the same definite thing everywhere it occurs
+# B3 — Judgments and inference rules — claim 4
+
+In the course's presentation, a rule licenses exactly its instances and in one direction, so a conclusion may be written only once every premise of an instance is established, and reading a rule upward is a way to search for a proof but establishes nothing until the premises are derived
+# B3 — Judgments and inference rules — claim 5
+
+In the course's presentation, a rule with no premises is an axiom, and the axiom hyp says a proposition follows from any set of hypotheses that contains it
+# B3 — Judgments and inference rules — claim 6
+
+In the course's presentation, a derivation fits rule instances into a tree with axioms at the leaves and its established judgment at the root, and checking a derivation means checking that every step is an instance of its rule
+# B3 — Judgments and inference rules — claim 7
+
+In the course's presentation, implication introduction proves A implies B from Gamma by proving B from Gamma together with the extra hypothesis A, after which A is no longer a hypothesis but the left side of the implication, and adding an unused hypothesis to every judgment of a derivation keeps every step an instance of its rule
+# B3 — Judgments and inference rules — claim 8
+
+In the course's presentation, Lean's messages display judgments as a context of named hypotheses followed by the turnstile and the goal, a placeholder underscore makes Lean report the judgment needed there, and introducing a function argument corresponds to implication introduction read upward
+# B4 — Natural deduction
+
+Section B · Logic and proofs, lesson 4 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/b-essentials-natural-deduction
+
+Builds on: B3 (Judgments and inference rules) at 1.1.1/1.1.1/3.4.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# B4 — Natural deduction — claim 1
+
+In the course's presentation, natural deduction builds a proof from a few small rules that are easy to check, and each connective has introduction rules for proving a statement built with it and elimination rules for using one
+# B4 — Natural deduction — claim 2
+
+In the course's presentation, derivations in this lesson leave hypotheses implicit as assumptions at the leaves, an introduction rule for implication cancels the assumption it used and records the cancellation with a bar and label, an assumption no rule has cancelled is open, and a derivation with no open assumption proves its conclusion outright
+# B4 — Natural deduction — claim 3
+
+In the course's presentation, conjunction introduction combines proofs of A and B into a proof of A and B, the two conjunction eliminations extract A or B from a proof of A and B, implication elimination is modus ponens, and implication introduction proves A implies B by assuming A and deriving B
+# B4 — Natural deduction — claim 4
+
+In the course's presentation, disjunction is proved from either side by the two disjunction introductions, and disjunction elimination is reasoning by cases, where a conclusion that follows both from assuming A and from assuming B follows from A or B, cancelling both case assumptions
+# B4 — Natural deduction — claim 5
+
+In the course's presentation, falsity has no introduction rule and comes only from contradictory assumptions, falsity elimination concludes anything at all from falsity, negation introduction proves not A by assuming A and deriving falsity, and negation elimination derives falsity from not A together with A
+# B4 — Natural deduction — claim 6
+
+In the course's presentation, because not A is defined as A implies falsity, negation introduction and elimination are just implication introduction and elimination, and the biconditional rules prove each side from the other and use each direction of the implication
+# B4 — Natural deduction — claim 7
+
+In the course's presentation, proof search works backward from the conclusion with introduction rules and, when no introduction rule is left, forward from the assumptions with elimination rules
+# B4 — Natural deduction — claim 8
+
+In the course's presentation, the same rules appear in Lean as named functions, with fun and application for implication, And.intro, And.left, and And.right for conjunction, Or.inl, Or.inr, and Or.elim for disjunction, False for falsity with False.elim, not A defined as A implies False, and Iff.intro, Iff.mp, and Iff.mpr for the biconditional
+# B5 — Quantifiers
+
+Section B · Logic and proofs, lesson 5 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/b-essentials-quantifiers
+
+Builds on: B4 (Natural deduction) at 1.1.1/1.1.1/3.5.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# B5 — Quantifiers — claim 1
+
+In the course's presentation, first-order logic adds the quantifiers for all and there exists because conjunction, disjunction, and implication cannot express statements about all things or some thing, and a predicate is a statement about an object
+# B5 — Quantifiers — claim 2
+
+In the course's presentation, the variable after a quantifier is bound and renaming it gives the same formula, a variable no quantifier binds is free, and in Lean a quantifier reaches as far right as possible, unlike the usual convention on paper
+# B5 — Quantifiers — claim 3
+
+In the course's presentation, universal introduction proves for all x, A of x, by proving A of x for an arbitrary x, where x must not be free in any open assumption, and universal elimination gives A of t from for all x, A of x, for any term t
+# B5 — Quantifiers — claim 4
+
+In the course's presentation, existential introduction proves there exists x, A of x, by giving a witness term t and proving A of t, and existential elimination uses an existential to prove a conclusion by assuming A of y for a new variable y, deriving the conclusion, and cancelling that assumption
+# B5 — Quantifiers — claim 5
+
+In the course's presentation, existential elimination requires that the new variable not be free in the conclusion or in any other open assumption, and the term used in universal elimination and existential introduction must not have any of its variables become bound by substitution
+# B5 — Quantifiers — claim 6
+
+In the course's presentation, in Lean a predicate on a type alpha is a function from alpha to Prop, a proof of a universal statement is a function that returns a proof for any given element so universal introduction is fun and universal elimination is application, and implication is the case where the conclusion does not mention the variable
+# B5 — Quantifiers — claim 7
+
+In the course's presentation, in Lean existential introduction is Exists.intro with a witness and a proof, or the anonymous constructor notation, existential elimination is Exists.elim whose function receives a witness and a proof about it, and Lean enforces the quantifier side conditions because a variable exists only inside the fun that introduces it
+# B6 — Constructive and classical reasoning
+
+Section B · Logic and proofs, lesson 6 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/b-essentials-constructive-classical
+
+Builds on: B4 (Natural deduction) at 1.1.1/1.1.1/3.5.1; B5 (Quantifiers) at 1.1.1/1.1.1/3.6.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# B6 — Constructive and classical reasoning — claim 1
+
+In the course's presentation, adding proof by contradiction and case splits on whether a proposition holds gives classical logic, while the logic without those steps is intuitionistic or constructive and its proofs carry more information
+# B6 — Constructive and classical reasoning — claim 2
+
+In the course's presentation, proof by contradiction, called RAA, proves A by assuming not A and deriving falsity, whereas negation introduction assumes A, derives falsity, and constructively concludes only not A
+# B6 — Constructive and classical reasoning — claim 3
+
+In the course's presentation, constructively a proof of a conjunction is a pair of proofs, a proof of an implication turns proofs of its antecedent into proofs of its consequent, and a proof of a disjunction is a proof of one side tagged with which side it is
+# B6 — Constructive and classical reasoning — claim 4
+
+In the course's presentation, the law of the excluded middle, A or not A, can be proved using RAA, its double negation can be proved constructively so excluded middle cannot be refuted, and excluded middle itself has no constructive proof
+# B6 — Constructive and classical reasoning — claim 5
+
+In the course's presentation, excluded middle, proof by contradiction, and double-negation elimination, not not A implies A, are equivalent in that any one brings the other two, while A implies not not A is constructive
+# B6 — Constructive and classical reasoning — claim 6
+
+In the course's presentation, classical proofs can carry less information than constructive ones, since a classical proof of a disjunction need not say which side holds and a classical proof of an existential need not give a witness, the statements not (A and B) implies (not A or not B) and not (for all x, A of x) implies (there exists x, not A of x) are classical, their converses in the course are constructive, and every classical rule is sound for truth tables
+# B6 — Constructive and classical reasoning — claim 7
+
+In the course's presentation, Lean's own rules are constructive and its library adds the classical principles Classical.em, which gives p or not p, and Classical.byContradiction, which is RAA, and the tactic by_cases splits into the cases A and not A and is classical on an arbitrary proposition
+# B6 — Constructive and classical reasoning — claim 8
+
+In the course's presentation, Lean's print axioms command lists the axioms a theorem depends on, excluded middle in Lean is a theorem proved from the three axioms Classical.choice, propext, and Quot.sound, taking excluded middle as a hypothesis instead makes the classical step visible in the statement and needs no axiom, and print axioms reports what one proof used rather than what its statement needs
+# B7 — Derivations and models
+
+Section B · Logic and proofs, lesson 7 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/b-essentials-derivations-models
+
+Builds on: B1 (Syntax and semantics) at 1.1.1/1.1.1/3.2.1; B5 (Quantifiers) at 1.1.1/1.1.1/3.6.1.
+
+The lesson's distilled claims stand in the 6 scrolls after this one.
+# B7 — Derivations and models — claim 1
+
+In the course's presentation, Gamma proves A is a syntactic claim that some derivation of A has its open hypotheses among Gamma, while its semantic counterpart Gamma entails A means every truth assignment that makes every formula in Gamma true also makes A true, and with no hypotheses entailment says A is valid, a tautology
+# B7 — Derivations and models — claim 2
+
+In the course's presentation, a truth table checks an entailment by considering only the rows where every hypothesis is true, and a single assignment that makes every hypothesis true and the conclusion false is a countermodel that shows an entailment fails
+# B7 — Derivations and models — claim 3
+
+In the course's presentation, a first-order model supplies a non-empty domain of objects and an interpretation of each symbol, a formula is true in a model under that interpretation, a universal statement is true when it holds for every element of the domain, and an existential statement when it holds for at least one
+# B7 — Derivations and models — claim 4
+
+In the course's presentation, the order of quantifiers matters, as shown by the course's example where there exists x such that for all y, x is at most y, holds over the natural numbers with the at-most relation but fails over the integers, while for all x there exists y with x at most y holds in both
+# B7 — Derivations and models — claim 5
+
+In the course's presentation, a first-order sentence is valid when it is true in every model, entailment means every model of the hypotheses is a model of the conclusion, a countermodel refutes an entailment, and there is no first-order truth table because there are infinitely many models and an infinite domain cannot be checked element by element
+# B7 — Derivations and models — claim 6
+
+In the course's presentation, on a finite domain in Lean such as Fin 3, a relation is a function to Bool defined by pattern matching, the tactic decide checks a quantified sentence by trying every element, and over Nat Lean finds no Decidable instance for such a statement so decide fails
+# B8 — Soundness and completeness
+
+Section B · Logic and proofs, lesson 8 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/b-essentials-soundness-completeness
+
+Builds on: B7 (Derivations and models) at 1.1.1/1.1.1/3.8.1; B6 (Constructive and classical reasoning) at 1.1.1/1.1.1/3.7.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# B8 — Soundness and completeness — claim 1
+
+In the course's presentation, a proof system is sound when everything it derives is a logical consequence, so if Gamma proves A then Gamma entails A, and complete when every logical consequence can be derived, so if Gamma entails A then Gamma proves A
+# B8 — Soundness and completeness — claim 2
+
+In the course's presentation, natural deduction is sound and complete with respect to truth tables, so for propositional logic with finite Gamma, provability and entailment hold for exactly the same Gamma and A, and these are theorems about the proof system, part of metatheory
+# B8 — Soundness and completeness — claim 3
+
+In the course's presentation, soundness turns a countermodel into a proof that no derivation exists without searching through derivations, and because no assignment makes falsity true, soundness also gives that falsity is not provable, which the course calls consistency of the system
+# B8 — Soundness and completeness — claim 4
+
+In the course's presentation, completeness turns a truth table into a guarantee that a derivation exists, as with Peirce's law, which is true in all rows of its table and therefore has a derivation even before anyone writes one
+# B8 — Soundness and completeness — claim 5
+
+In the course's presentation, a system needs both soundness and completeness for provability and entailment to match, and natural deduction without RAA, the intuitionistic system, is still sound for truth tables but not complete for them because the tautology A or not A cannot be derived in it
+# B8 — Soundness and completeness — claim 6
+
+In the course's presentation, soundness is proved by induction on derivations, from the leaves up, by showing the axiom hyp gives logical consequences and each rule preserves consequence from its premises to its conclusion
+# B8 — Soundness and completeness — claim 7
+
+In the course's presentation, in Lean provability is formalized as an inductive predicate ProvableFrom with one constructor per rule whose values are derivation trees, entailment is formalized with IsTrue, Satisfies, and Models over PropForm, and the soundness proof is a structurally recursive function over derivation trees that the course reports depends on no axioms
+# B8 — Soundness and completeness — claim 8
+
+In the course's presentation, completeness is harder than soundness because it must produce a derivation from the fact that a formula is true in every row, one approach searches backward for a derivation and shows a failed search yields an assignment making the formula false, Gödel proved completeness for first-order logic in his 1929 dissertation, and completeness does not make first-order validity decidable because a derivation search may never stop when there is no derivation
+# B9 — Curry–Howard: propositions as types
+
+Section B · Logic and proofs, lesson 9 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/b-essentials-curry-howard
+
+Builds on: B4 (Natural deduction) at 1.1.1/1.1.1/3.5.1; B6 (Constructive and classical reasoning) at 1.1.1/1.1.1/3.7.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# B9 — Curry–Howard: propositions as types — claim 1
+
+In the course's presentation, the Curry-Howard correspondence says propositions are types and proofs are programs, so a proposition is read as the type of its proofs and is proved when that type has a value
+# B9 — Curry–Howard: propositions as types — claim 2
+
+In the course's presentation, under Curry-Howard implication corresponds to the function type, conjunction to the product type whose values are pairs, disjunction to the sum type whose values are tagged as left or right, falsity to the Empty type which has no values, and truth to the Unit type which has exactly one value
+# B9 — Curry–Howard: propositions as types — claim 3
+
+In the course's presentation, under Curry-Howard the introduction rules build values and the elimination rules use them, with implication introduction as fun, implication elimination as application, conjunction elimination taking a component of a pair, disjunction elimination as a case split on the tag, falsity elimination as a function out of a type with no values, and checking a proof becomes checking that a program has its type
+# B9 — Curry–Howard: propositions as types — claim 4
+
+In the course's presentation, in Lean Prop is the type of propositions and Type is the type of ordinary data types, Lean defines conjunction, disjunction, and falsity as inductive types in Prop with exactly the shape of their product, sum, and Empty counterparts in Type, implication is the shared function type itself, and Lean does not mix the two families
+# B9 — Curry–Howard: propositions as types — claim 5
+
+In the course's presentation, one term can be read both as a proof and as a program, so the proof that conjunction is symmetric has the same shape as a function swapping a pair's components, a proof by cases on a disjunction and a definition by cases on a sum are the same match with different constructor names, and False.elim and Empty.elim play the same role
+# B9 — Curry–Howard: propositions as types — claim 6
+
+In the course's presentation, simplifying a proof by cutting out an introduction followed immediately by an elimination corresponds to running a program, because the program-side detour of building a pair and then taking a component computes to that component
+# B9 — Curry–Howard: propositions as types — claim 7
+
+In the course's presentation, the Curry-Howard table reads each connective constructively, so the correspondence is with intuitionistic logic, excluded middle has no program because such a program would decide every proposition, and Lean's Classical.em is proved from axioms, an axiom being a constant with no program behind it
+# B9 — Curry–Howard: propositions as types — claim 8
+
+In the course's presentation, Lean only checks a proof and cannot evaluate one because proofs are not computationally relevant, a definition by cases on a proof of a disjunction may only produce another proof and never data since the data would reveal which constructor built the proof, and a definition that uses the choice principle to produce data must be marked noncomputable
+# Section C — What Lean checks
+
+The course's section C, "What Lean checks": 9 lessons, as published at leanmath.ai (fetched 2026-12-09): C1 Contexts and dependent functions; C2 Dependent pairs; C3 Universes, Prop and Type; C4 Inductive types and recursors; C5 Equality and reduction; C6 Elaboration; C7 The kernel and the trust boundary; C8 Proof irrelevance; C9 Axioms, choice and quotients.
+# C1 — Contexts and dependent functions
+
+Section C · What Lean checks, lesson 1 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/c-essentials-contexts-dependent-functions
+
+Builds on: B5 (Quantifiers) at 1.1.1/1.1.1/3.6.1; B9 (Curry–Howard: propositions as types) at 1.1.1/1.1.1/3.10.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# C1 — Contexts and dependent functions — claim 1
+
+The course teaches that a context in Lean, written Gamma, is a list of variables with their types, and the typing judgment Gamma |- t : tau reads that in context Gamma the term t has type tau
+# C1 — Contexts and dependent functions — claim 2
+
+The course teaches that context order matters in Lean because a type may mention an earlier variable, so an entry cannot be swapped before a variable it uses
+# C1 — Contexts and dependent functions — claim 3
+
+The course teaches that checking typing judgments is the main work of Lean's kernel, which it describes as the part of Lean that has the last word on every definition and proof
+# C1 — Contexts and dependent functions — claim 4
+
+The course teaches that a dependent function type (x : alpha) -> beta x is a function type whose result type beta x mentions the argument x, with a family beta : alpha -> Type
+# C1 — Contexts and dependent functions — claim 5
+
+The course teaches that introduction of a dependent function in Lean is by fun, which adds x : alpha to the context, and elimination is application, where f a has type beta a for f : (x : alpha) -> beta x and a : alpha
+# C1 — Contexts and dependent functions — claim 6
+
+The course teaches that the ordinary function type alpha -> beta is the special case of a dependent function type in which the result type does not mention the argument
+# C1 — Contexts and dependent functions — claim 7
+
+The course teaches that in Lean, forall x : alpha, P x is the dependent function type (x : alpha) -> P x when P x is a proposition, so universal introduction is fun and universal elimination is application
+# C2 — Dependent pairs
+
+Section C · What Lean checks, lesson 2 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/c-essentials-dependent-pairs
+
+Builds on: C1 (Contexts and dependent functions) at 1.1.1/1.1.1/4.2.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# C2 — Dependent pairs — claim 1
+
+The course teaches that a dependent pair type in Lean, (x : alpha) x beta x, also written Sigma x : alpha, beta x, has values <a, b> with a : alpha and b : beta a, so the second component's type depends on the first component's value
+# C2 — Dependent pairs — claim 2
+
+The course teaches that for a dependent pair q in Lean, the projections are q.1 : alpha and q.2 : beta q.1, and the projections of <a, b> compute to a and b
+# C2 — Dependent pairs — claim 3
+
+The course teaches that the ordinary pair type alpha x beta in Lean is the case of a dependent pair in which the family does not depend on its argument, although Lean defines it separately as Prod
+# C2 — Dependent pairs — claim 4
+
+The course teaches that a subtype in Lean, { x : alpha // P x } for a predicate P : alpha -> Prop, is a pair <a, h> of a value a : alpha and a proof h : P a, with fields val and property
+# C2 — Dependent pairs — claim 5
+
+The course teaches that in Lean, exists x : alpha, P x is a proposition and is the dependent-pair construction read for propositions, unlike a subtype or dependent pair, which are types
+# C2 — Dependent pairs — claim 6
+
+The course teaches that a proof of an existential in Lean can be taken apart only to prove another proposition and, without an axiom, never yields data, so projecting its witness is refused
+# C2 — Dependent pairs — claim 7
+
+The course teaches that extracting a choice function from forall x, exists y, R x y in Lean uses Classical.choose and Classical.choose_spec and depends on the axiom Classical.choice, whereas a function into subtypes already contains its choice function in its val projections
+# C3 — Universes, Prop and Type
+
+Section C · What Lean checks, lesson 3 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/c-essentials-universes-prop-type
+
+Builds on: C1 (Contexts and dependent functions) at 1.1.1/1.1.1/4.2.1; C2 (Dependent pairs) at 1.1.1/1.1.1/4.3.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# C3 — Universes, Prop and Type — claim 1
+
+The course teaches that Lean does not allow Type : Type, because a type of all types containing itself would allow Girard's paradox and a proof of False, so Lean arranges types in a hierarchy of universes
+# C3 — Universes, Prop and Type — claim 2
+
+The course teaches that in Lean, Nat : Type, Type : Type 1, and Type 1 : Type 2, and Lean's name Sort unifies them with Prop as Sort 0 and Type u as Sort (u + 1)
+# C3 — Universes, Prop and Type — claim 3
+
+The course teaches that Lean's universes are not cumulative, so each type lives in exactly one universe, and Lean lifts a type to a higher universe only on request, for example ULift Nat
+# C3 — Universes, Prop and Type — claim 4
+
+The course teaches that in Lean, if alpha : Type u and beta : Type v then alpha -> beta : Type (max u v), and the same max rule applies to dependent function types and products, which the course calls predicative
+# C3 — Universes, Prop and Type — claim 5
+
+The course teaches that Prop is impredicative in Lean: a dependent function type whose result is a proposition is itself a proposition whatever its argument ranges over, formalised by (x : alpha) -> beta x : Sort (imax u v), where imax u v is 0 when v is 0 and max u v otherwise
+# C3 — Universes, Prop and Type — claim 6
+
+The course teaches that in Lean a proof cannot in general be taken apart to compute data, because a proposition-valued recursor such as Or.casesOn can only eliminate into Prop, with exceptions for the axiom of choice and for subsingletons
+# C3 — Universes, Prop and Type — claim 7
+
+The course teaches that a definition in Lean can take universe level parameters, written .{...}, which Lean fills in at each use, and this is universe polymorphism as in List.{u} (alpha : Type u) : Type u
+# C4 — Inductive types and recursors
+
+Section C · What Lean checks, lesson 4 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/c-essentials-inductive-types-recursors
+
+Builds on: C3 (Universes, Prop and Type) at 1.1.1/1.1.1/4.4.1; A8 (Recursion and termination) at 1.1.1/1.1.1/2.9.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# C4 — Inductive types and recursors — claim 1
+
+The course teaches that neither match nor recursion is part of the core that Lean's kernel checks; for each inductive type the kernel knows the type, its constructors, its recursor, and how the recursor computes
+# C4 — Inductive types and recursors — claim 2
+
+The course teaches that an inductive declaration in Lean adds its constructors as introduction rules, the only ways to build values of the type, and an elimination rule called the recursor or eliminator, named after the type such as Nat.rec
+# C4 — Inductive types and recursors — claim 3
+
+The course teaches that a recursor in Lean takes a motive saying what the result is, possibly a different type for each constructor case, then one minor premise per constructor, and finally the value being eliminated as the major premise
+# C4 — Inductive types and recursors — claim 4
+
+The course teaches that Nat.rec in Lean has computation rules returning the zero case at Nat.zero and applying the succ case to n and to Nat.rec at n at Nat.succ n, and needs no termination check because it only recurses on the predecessor
+# C4 — Inductive types and recursors — claim 5
+
+The course teaches that Lean's equation compiler translates match and structural recursion into terms built from recursors, sits outside the kernel, and the kernel checks only the term it produces
+# C4 — Inductive types and recursors — claim 6
+
+The course teaches that the same recursor in Lean gives recursion with a constant motive and induction with a motive into Prop, where the recursive argument supplied in a successor case is the induction hypothesis
+# C4 — Inductive types and recursors — claim 7
+
+The course teaches that an inductive family in Lean, such as Even : Nat -> Prop or Vec alpha : Nat -> Type, has parameters fixed throughout and indices chosen by its constructors, and its recursor's motive takes the index as well
+# C4 — Inductive types and recursors — claim 8
+
+The course teaches that Or.rec in Lean can only return proofs, while And.rec may return values of any universe because And is a subsingleton with one constructor whose arguments are proofs, which the course calls subsingleton elimination
+# C5 — Equality and reduction
+
+Section C · What Lean checks, lesson 5 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/c-essentials-equality-reduction
+
+Builds on: C4 (Inductive types and recursors) at 1.1.1/1.1.1/4.5.1.
+
+The lesson's distilled claims stand in the 6 scrolls after this one.
+# C5 — Equality and reduction — claim 1
+
+The course teaches that Lean distinguishes definitional equality, which Lean checks by computing both sides until they agree, from propositional equality a = b, which needs a proof, and every definitional equation can be proved with rfl but not conversely
+# C5 — Equality and reduction — claim 2
+
+The course teaches that Lean checks definitional equality by reduction with the beta rule applying a fun to its argument, the delta rule unfolding a definition, the iota rule running a recursor on a constructor, and the zeta rule replacing a let variable by its value
+# C5 — Equality and reduction — claim 3
+
+The course teaches that reduction in Lean can get stuck when recursion must inspect a variable that is neither a constructor form such as zero nor a successor, as with 0 + n for a variable n, while n + 0 reduces to n
+# C5 — Equality and reduction — claim 4
+
+The course teaches that equality in Lean is an inductive family Eq with a single constructor Eq.refl : a = a, and rfl is Eq.refl accepted as a proof of a = b when a and b reduce to the same term
+# C5 — Equality and reduction — claim 5
+
+The course teaches that whether rfl proves an equation in Lean depends on how the functions in it are defined, not only on whether the equation is true, and a function defined by well-founded recursion is irreducible by default so rfl can fail on it even for closed arguments
+# C5 — Equality and reduction — claim 6
+
+The course teaches that Eq.subst in Lean transports a proof along an equality: from h : a = b and a proof of motive a it gives a proof of motive b, and the rewrite notation h ▸ e works the motive out from the expected type
+# C6 — Elaboration
+
+Section C · What Lean checks, lesson 6 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/c-essentials-elaboration
+
+Builds on: C5 (Equality and reduction) at 1.1.1/1.1.1/4.6.1; A9 (Type classes) at 1.1.1/1.1.1/2.10.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# C6 — Elaboration — claim 1
+
+The course teaches that what a user types in Lean is not what Lean checks: Lean parses a command into syntax, expands notations, elaborates the syntax into a term of its small core theory, and has the kernel check that term
+# C6 — Elaboration — claim 2
+
+The course teaches that elaboration in Lean fills in implicit arguments, finds type class instances, and inserts coercions, and implicit and named arguments exist only in the written language, becoming plain function application in the elaborated term
+# C6 — Elaboration — claim 3
+
+The course teaches that for each implicit argument the elaborator in Lean creates a metavariable and solves it by unification, which the course defines as checking that two types are definitionally equal while assigning metavariables on the way
+# C6 — Elaboration — claim 4
+
+The course teaches that elaboration in Lean fails when nothing determines a metavariable, and the user can supply the missing argument by a type annotation, a type ascription, a named argument, or by giving every argument after @
+# C6 — Elaboration — claim 5
+
+The course teaches that an instance-implicit argument in Lean, written in square brackets, is found by searching the declared instances, that the search waits until the types are known, and that default instances apply when a numeral's or operator's type is never settled
+# C6 — Elaboration — claim 6
+
+The course teaches that when the elaborator in Lean expects one type and finds another it tries to insert a coercion found by instance search too, for example Nat.cast for a natural number used as an integer, and where the coercion is inserted changes the meaning
+# C6 — Elaboration — claim 7
+
+The course teaches that the elaborator in Lean is extensible and can have bugs and is not what is trusted, because the term it produces goes to the kernel, which performs no unification and checks only the finished, fully explicit term
+# C7 — The kernel and the trust boundary
+
+Section C · What Lean checks, lesson 7 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/c-essentials-kernel-trust-boundary
+
+Builds on: C6 (Elaboration) at 1.1.1/1.1.1/4.7.1; B6 (Constructive and classical reasoning) at 1.1.1/1.1.1/3.7.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# C7 — The kernel and the trust boundary — claim 1
+
+The course teaches that Lean trusts none of its elaboration machinery, including unification, instance search, coercions and tactics, and that what the elaborator produces goes to a small separate program, the kernel, which checks the finished term against the rules of Lean's type theory
+# C7 — The kernel and the trust boundary — claim 2
+
+The course teaches that for a theorem the kernel in Lean checks that the statement is a well-formed type and that the proof term has that type, using reduction where needed, and runs no tactics because every by block has already become a term
+# C7 — The kernel and the trust boundary — claim 3
+
+The course teaches that an axiom in Lean declares a constant with a type and no value, and the kernel checks only that the type is well formed, not that the axiom is consistent, so a false axiom can yield a proof of False that the kernel accepts step by step
+# C7 — The kernel and the trust boundary — claim 4
+
+The course teaches that sorry in Lean is the axiom sorryAx, which proves anything, and native_decide records its result as a new axiom so the result rests on the whole compiler rather than on the small kernel, unlike decide, which the kernel rechecks by reduction
+# C7 — The kernel and the trust boundary — claim 5
+
+The course teaches that #print axioms t in Lean lists every axiom t depends on through every lemma it uses, however indirectly, and a list containing at most propext, Classical.choice and Quot.sound means the theorem is proved relative to Lean's type theory and those axioms
+# C7 — The kernel and the trust boundary — claim 6
+
+The course teaches that a checked theorem in Lean proves its statement relative to its axioms, but no checker answers whether the statement and its definitions say what anyone meant, which a person must confirm
+# C7 — The kernel and the trust boundary — claim 7
+
+The course teaches that the kernel itself in Lean is trusted, not proved correct, that soundness bugs in Lean 4's kernel have been found and fixed, and that the remedy the course names is rechecking proofs with independent checkers such as Lean4Lean
+# C8 — Proof irrelevance
+
+Section C · What Lean checks, lesson 8 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/c-essentials-proof-irrelevance
+
+Builds on: C3 (Universes, Prop and Type) at 1.1.1/1.1.1/4.4.1; C5 (Equality and reduction) at 1.1.1/1.1.1/4.6.1; C2 (Dependent pairs) at 1.1.1/1.1.1/4.3.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# C8 — Proof irrelevance — claim 1
+
+The course teaches that proof irrelevance in Lean is the rule that if p : Prop and h1 h2 : p then h1 and h2 are definitionally equal, so rfl proves h1 = h2 and the library states it as proof_irrel
+# C8 — Proof irrelevance — claim 2
+
+The course teaches that proof irrelevance in Lean is part of the kernel's definitional equality, so it needs no axiom, and a proof carries no information beyond the fact that its proposition holds
+# C8 — Proof irrelevance — claim 3
+
+The course teaches that proof irrelevance in Lean applies only to Prop, so two Booleans, for example, need not be equal and rfl does not prove b1 = b2 for arbitrary b1 b2 : Bool
+# C8 — Proof irrelevance — claim 4
+
+The course teaches that in Lean two subtype or Fin values with the same underlying value are equal by rfl whatever their proofs, and Subtype.ext turns an equality of the values into an equality of the pairs
+# C8 — Proof irrelevance — claim 5
+
+The course teaches that proof irrelevance in Lean is why programs cannot look inside proofs: two proofs of the same disjunction or existential built from different sides or witnesses are equal, so a program depending on which one was given would prove distinct data values equal
+# C8 — Proof irrelevance — claim 6
+
+The course teaches that inside a proof in Lean a proof may be taken apart, and subsingletons such as True, False, And and Eq may be eliminated into data because matching on their proofs reveals nothing that could differ
+# C8 — Proof irrelevance — claim 7
+
+The course teaches that because no program in Lean can depend on a proof, the compiler erases proofs from compiled code
+# C9 — Axioms, choice and quotients
+
+Section C · What Lean checks, lesson 9 of 9 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/c-essentials-axioms-choice-quotients
+
+Builds on: C7 (The kernel and the trust boundary) at 1.1.1/1.1.1/4.8.1; C8 (Proof irrelevance) at 1.1.1/1.1.1/4.9.1.
+
+The lesson's distilled claims stand in the 6 scrolls after this one.
+# C9 — Axioms, choice and quotients — claim 1
+
+The course teaches that Lean's library adds three axioms, propext, Classical.choice and Quot.sound, plus the built-in quotient construction, for principles that do not follow from Lean's type theory alone, and an axiom has no definition so it never reduces and computation through it stops
+# C9 — Axioms, choice and quotients — claim 2
+
+The course teaches that propext in Lean states that propositions that imply each other are equal, (a <-> b) -> a = b, allowing one proposition to be replaced by an equivalent one anywhere, at the cost that reduction through a cast along such an equation can get stuck while compiled code is unaffected
+# C9 — Axioms, choice and quotients — claim 3
+
+The course teaches that a quotient in Lean, Quot r for any relation r : alpha -> alpha -> Prop, is built into the type theory with Quot.mk, Quot.lift and Quot.ind and a computation rule that Quot.lift f h (Quot.mk r a) reduces to f a, none of which are axioms
+# C9 — Axioms, choice and quotients — claim 4
+
+The course teaches that Quot.sound in Lean states that related elements have equal classes, r a b -> Quot.mk r a = Quot.mk r b, that equality in Quot r behaves like the smallest equivalence relation containing r, and that function extensionality funext is a theorem proved from Quot.sound, not an axiom
+# C9 — Axioms, choice and quotients — claim 5
+
+The course teaches that Classical.choice in Lean takes a proof that a type is nonempty and returns an element of it, that Classical.choose extracts a witness from an existential proof and Classical.choose_spec proves the witness satisfies the predicate, and that definitions using choice for data must be marked noncomputable
+# C9 — Axioms, choice and quotients — claim 6
+
+The course teaches that excluded middle in Lean is not a fourth axiom but the theorem Classical.em, proved from choice, propext and function extensionality, so by_cases on an undecided proposition or proof by contradiction brings in all three standard axioms
+# Section D — Mathematics in practice
+
+The course's section D, "Mathematics in practice": 7 lessons, as published at leanmath.ai (fetched 2026-12-09): D1 Goals, hypotheses and tactics; D2 Definitions and rewriting; D3 Case analysis; D4 Induction; D5 Finding theorems in Mathlib; D6 Decision procedures and automation; D7 Specifying and proving programs.
+# D1 — Goals, hypotheses and tactics
+
+Section D · Mathematics in practice, lesson 1 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/d-essentials-goals
+
+Builds on: B2 (Propositions and proofs) at 1.1.1/1.1.1/3.3.1; B4 (Natural deduction) at 1.1.1/1.1.1/3.5.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# D1 — Goals, hypotheses and tactics — claim 1
+
+In Lean, a tactic proof works on a proof state consisting of a context of named hypotheses above the turnstile and a goal, the statement still to prove, below it; when every goal is proved the state shows no goals
+# D1 — Goals, hypotheses and tactics — claim 2
+
+In Lean, a tactic proof begins with 'by', and the tactic 'intro h' moves the premise of an implication goal, or the object of a universal goal, into the context as a named hypothesis
+# D1 — Goals, hypotheses and tactics — claim 3
+
+In Lean, the tactic 'exact t' closes a goal when the term t proves exactly that goal, and otherwise Lean reports a type mismatch
+# D1 — Goals, hypotheses and tactics — claim 4
+
+In Lean, the tactic 'apply f' reasons backwards: if f proves an implication whose conclusion matches the goal, each premise f still lacks becomes a new goal
+# D1 — Goals, hypotheses and tactics — claim 5
+
+In Lean, a single apply step can leave several goals, each with its own copy of the context and a case tag, and most tactics act on the first goal still open, while a dot focuses on one goal
+# D1 — Goals, hypotheses and tactics — claim 6
+
+In Lean, a tactic script builds a proof term from the outside in, each tactic filling a hole in the term and possibly leaving smaller holes, and the kernel checks and stores the resulting term with no trace of the script
+# D1 — Goals, hypotheses and tactics — claim 7
+
+In Lean, tactics only build proof terms, so a bug in a tactic cannot get a wrong proof past the kernel, and a theorem proved by a script is used in exactly the same way as the same theorem proved by its term
+# D1 — Goals, hypotheses and tactics — claim 8
+
+In Lean, arguments written in braces in a lemma's statement are implicit, meaning Lean works them out from how the lemma is used
+# D2 — Definitions and rewriting
+
+Section D · Mathematics in practice, lesson 2 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/d-essentials-rewriting
+
+Builds on: D1 (Goals, hypotheses and tactics) at 1.1.1/1.1.1/5.2.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# D2 — Definitions and rewriting — claim 1
+
+In Lean, a 'def' names a statement or value and asserts nothing; whether the body says what its name suggests is for the reader to check
+# D2 — Definitions and rewriting — claim 2
+
+In Lean, a definition's name hides its body in a goal, and 'unfold' replaces the name with its body, in the goal or, with 'at h', in a hypothesis
+# D2 — Definitions and rewriting — claim 3
+
+In Lean, tactics such as intro, apply and exact look through a definition because they compare types up to definitional equality, while tactics that search the goal for a pattern, such as rw and decide, see only what is written and do not unfold definitions
+# D2 — Definitions and rewriting — claim 4
+
+In Lean, given a proof h of s = t, the tactic 'rw [h]' replaces s with t wherever s occurs in the goal, and after its last rewrite rw tries rfl, closing the goal if both sides have become the same
+# D2 — Definitions and rewriting — claim 5
+
+In Lean, rw matches the expression as it is written and grouped and fails if its pattern does not occur in the goal; arguments to the equation pick which instance is rewritten, and without them rw rewrites the first match
+# D2 — Definitions and rewriting — claim 6
+
+In Lean, any proof of an equation can rewrite, including a hypothesis; putting a left arrow before the equation rewrites right to left, and 'rw [h] at h1' rewrites a hypothesis instead of the goal
+# D2 — Definitions and rewriting — claim 7
+
+In Lean, a calc block writes down the intermediate expressions of a calculation as a chain of steps, each with its own proof, and the chain must start at the goal's left-hand side and end at its right-hand side; a calc block is a term
+# D2 — Definitions and rewriting — claim 8
+
+In Lean, the real numbers and their arithmetic, order and lemmas come from Mathlib, Lean's large library of mathematics, brought in by an import line
+# D3 — Case analysis
+
+Section D · Mathematics in practice, lesson 3 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/d-essentials-cases
+
+Builds on: D1 (Goals, hypotheses and tactics) at 1.1.1/1.1.1/5.2.1; D2 (Definitions and rewriting) at 1.1.1/1.1.1/5.3.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# D3 — Case analysis — claim 1
+
+In Lean, the tactic 'cases h' on a hypothesis replaces the goal by one goal per constructor of its type, removing h and putting each constructor's arguments in its place, and a proof is refused if a case is missing
+# D3 — Case analysis — claim 2
+
+In Lean, existential and conjunction hypotheses have a single constructor each, so cases on them leaves one goal containing a witness and its property, or the two halves
+# D3 — Case analysis — claim 3
+
+In Lean, rcases splits a hypothesis the same way as cases but names the pieces with a pattern shaped like the hypothesis, where a vertical bar means either and angle brackets mean both, and patterns nest
+# D3 — Case analysis — claim 4
+
+In Lean, 'obtain pattern := expression' names the pieces of an expression with rcases patterns, and using the pattern rfl for an equation substitutes what the equation says at once so the replaced variable disappears
+# D3 — Case analysis — claim 5
+
+In Lean, intro can take a pattern to introduce and split in one step, and rintro does the same with every rcases pattern
+# D3 — Case analysis — claim 6
+
+In Lean, 'have name : claim := by tactics' proves an intermediate claim in its own block and adds it to the context under that name, after which the main goal continues
+# D3 — Case analysis — claim 7
+
+In Lean, cases also splits a value of an inductive type into one goal per constructor, knowing the shape of the value in each case but not that the statement holds for a smaller value
+# D3 — Case analysis — claim 8
+
+In Lean, 'by_cases h : p' splits on whether an arbitrary proposition p holds and relies on excluded middle, which rests on the axiom Classical.choice
+# D4 — Induction
+
+Section D · Mathematics in practice, lesson 4 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/d-essentials-induction
+
+Builds on: D3 (Case analysis) at 1.1.1/1.1.1/5.4.1.
+
+The lesson's distilled claims stand in the 6 scrolls after this one.
+# D4 — Induction — claim 1
+
+In Lean, to prove a statement for every natural number it is enough to prove it for 0 and, for n + 1, assuming it for n; the assumed statement for the smaller number is the induction hypothesis
+# D4 — Induction — claim 2
+
+In Lean, the tactic 'induction' splits like cases, one case per constructor, and adds the induction hypothesis in the recursive cases; it builds its proof with the type's recursor, reading the motive off the goal
+# D4 — Induction — claim 3
+
+In Lean, induction on lists proves a statement for the empty list and, for an element in front of a shorter list, assuming it for that shorter list
+# D4 — Induction — claim 4
+
+In Lean, rewriting with a recursively defined function's name, as in rw [myAdd], rewrites with the function's own equations, trying them in order and using the first one that fits somewhere in the goal
+# D4 — Induction — claim 5
+
+In Lean, when several variables are available the choice of what to induct on matters: the course teaches to induct on a variable that sits where the function under study recurses, and a step that cannot be unfolded is the sign of the wrong choice
+# D4 — Induction — claim 6
+
+In Lean, a fact that a proof needs and the library lacks can be stated and proved as a theorem of its own before the proof that uses it, and then used by name like any lemma
+# D5 — Finding theorems in Mathlib
+
+Section D · Mathematics in practice, lesson 5 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/d-essentials-library
+
+Builds on: D2 (Definitions and rewriting) at 1.1.1/1.1.1/5.3.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# D5 — Finding theorems in Mathlib — claim 1
+
+In Mathlib, theorem names follow a convention that spells out the shape of the theorem's conclusion, one word per symbol read left to right, with hypotheses coming after '_of_', so a good guess at a name is often right
+# D5 — Finding theorems in Mathlib — claim 2
+
+In Lean, '#check' shows a theorem's statement, so a guessed Mathlib name is quickly confirmed, and a wrong guess is reported as an unknown identifier
+# D5 — Finding theorems in Mathlib — claim 3
+
+In Mathlib, a theorem is stated once for every type with enough structure, with the type as a parameter and its requirements listed in square brackets, which Lean finds by itself
+# D5 — Finding theorems in Mathlib — claim 4
+
+In Lean, theorems about one type live in that type's namespace, as Nat.add_comm is commutativity of addition on natural numbers, next to the general add_comm
+# D5 — Finding theorems in Mathlib — claim 5
+
+In Lean, the tactic 'exact?' searches the imported library for a theorem that closes the goal using the hypotheses for its premises, and 'apply?' lists theorems whose conclusion fits the goal together with the goals each would leave
+# D5 — Finding theorems in Mathlib — claim 6
+
+In Lean, library search sees only what is imported and matches the form of the statement, so a search can fail even when the theorem exists in a different form or in an unimported part of Mathlib
+# D5 — Finding theorems in Mathlib — claim 7
+
+In Lean, 'refine' is exact with holes: each hole written ?_ becomes a new goal
+# D5 — Finding theorems in Mathlib — claim 8
+
+In Lean, every function returns a value for every input, so where mathematics leaves an operation undefined Lean picks a value: on natural numbers subtraction stops at 0 and division by 0 gives 0, and casting a natural-number difference to the integers gives a different result depending on where the cast is placed
+# D6 — Decision procedures and automation
+
+Section D · Mathematics in practice, lesson 6 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/d-essentials-automation
+
+Builds on: D3 (Case analysis) at 1.1.1/1.1.1/5.4.1; D4 (Induction) at 1.1.1/1.1.1/5.5.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# D6 — Decision procedures and automation — claim 1
+
+A decision procedure answers every question of a fixed class correctly with a yes or a no, and SMT solvers combine several such procedures, one per theory such as equality with uninterpreted functions, linear arithmetic, and bit vectors
+# D6 — Decision procedures and automation — claim 2
+
+In Lean, tactics built on decision procedures search for a proof and build a proof term that the kernel then checks, as for every tactic, and such a tactic failing has not shown the goal false, since the goal may lie outside its class or its search may be incomplete
+# D6 — Decision procedures and automation — claim 3
+
+In Lean, 'decide' proves a proposition that comes with a program computing whether it holds by running that program, covering claims about Bool, about every element of a finite type, and about bounded quantifiers on Nat, and it requires a goal with no free variables from the context
+# D6 — Decision procedures and automation — claim 4
+
+In Lean, BitVec n is the type of machine words of width n whose arithmetic wraps around, and for wide words bv_decide hands the goal to a SAT solver but adds an axiom asserting the result of compiled code
+# D6 — Decision procedures and automation — claim 5
+
+In Lean, 'omega' proves goals of linear arithmetic over Nat and Int built from addition, subtraction, multiplication by a constant, and division and remainder by a constant, treating anything else, such as x * x or f b, as an opaque atom about which it knows nothing
+# D6 — Decision procedures and automation — claim 6
+
+In Lean, omega works over the integers, casting Nat values to Int, and is not yet a full decision procedure for integer arithmetic, so it may fail on a true goal
+# D6 — Decision procedures and automation — claim 7
+
+In Lean, when a goal needs arithmetic and an uninterpreted function together, neither omega nor decide alone can use both; the course's method is to state the shared equation with have, prove it with omega, and then rewrite with it
+# D6 — Decision procedures and automation — claim 8
+
+In Lean, 'simp' rewrites the goal repeatedly with a stock of library equations marked for it and closes the goal if it becomes trivially true, leaving out rules that would loop such as commutativity unless they are handed to it, while 'grind' combines equality reasoning about functions with linear arithmetic and more, like a small SMT solver
+# D7 — Specifying and proving programs
+
+Section D · Mathematics in practice, lesson 7 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/d-essentials-verification
+
+Builds on: D4 (Induction) at 1.1.1/1.1.1/5.5.1; D6 (Decision procedures and automation) at 1.1.1/1.1.1/5.7.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# D7 — Specifying and proving programs — claim 1
+
+In Lean, a specification is a proposition about a function's results, usually for every input, stating precisely what the function should do; only once it is stated does whether a function is correct have an answer
+# D7 — Specifying and proving programs — claim 2
+
+In Lean, a test is a proof about one input, and a single counterexample refutes a specification, while passed tests never prove a specification about every input; only a proof does
+# D7 — Specifying and proving programs — claim 3
+
+In Lean, a specification can take the form of a reference implementation, a simpler program trusted as written that another program is proved equal to, or a list of laws the function should satisfy
+# D7 — Specifying and proving programs — claim 4
+
+A specification is too weak when a wrong function meets it too, in which case a proof succeeds and nothing warns, and too strong when even the right function fails it or no function can meet it; a too-strong specification shows itself as a proof that cannot be finished, while a too-weak one does not show itself at all
+# D7 — Specifying and proving programs — claim 5
+
+In Lean, proving a tail-recursive helper correct typically requires a specification of the helper for every value of its accumulator, proved as its own theorem first and then used by name
+# D7 — Specifying and proving programs — claim 6
+
+In Lean, 'induction xs generalizing soFar' makes the induction hypothesis hold for every value of the generalized variable, so it can be applied at the accumulator value the step case actually reaches
+# D7 — Specifying and proving programs — claim 7
+
+In Lean, for sorting, l.Pairwise (· ≤ ·) states that every entry of a list is at most every entry after it, and l₁.Perm l₂ states that one list is a rearrangement of the other with the same entries each as often
+# D7 — Specifying and proving programs — claim 8
+
+In Lean, the kernel checks that a proof proves its statement and nothing more: a theorem proved with sorry is accepted with a warning and #print axioms lists sorryAx for it and everything that uses it, and a statement that says the wrong thing is proved as easily as the right one, so a careful development uses both tests and proofs
+# Section E — AI-assisted proving and reliability
+
+The course's section E, "AI-assisted proving and reliability": 7 lessons, as published at leanmath.ai (fetched 2026-12-09): E1 Informal and formal statements; E2 Semantic fidelity; E3 Autoformalization; E4 Proof search and subgoals; E5 Checked proof terms; E6 Assumptions and trusted checking; E7 What counts as a successful evaluation.
+# E1 — Informal and formal statements
+
+Section E · AI-assisted proving and reliability, lesson 1 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/g-essentials-informal-formal-statements
+
+Builds on: D5 (Finding theorems in Mathlib) at 1.1.1/1.1.1/5.6.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# E1 — Informal and formal statements — claim 1
+
+In the course's presentation, before Lean can check a proof someone must write down what is to be proved, and a formal statement must settle what mathematics leaves unsaid, must compile, and must keep the meaning of the original; its automatic translation is called autoformalization
+# E1 — Informal and formal statements — claim 2
+
+In the course's presentation, a letter's kind of number is a type in Lean, such as Nat, Int, Rat, or the reals, and the operations on those types differ
+# E1 — Informal and formal statements — claim 3
+
+In the course's presentation, where mathematics leaves an operation undefined Lean returns a fixed value, sometimes called a junk value: for example, subtraction on Nat truncates at 0 and division by 0 on Nat gives 0
+# E1 — Informal and formal statements — claim 4
+
+In the course's presentation, a formal statement binds every variable with a quantifier, and quantifier order is part of the meaning: a value chosen after a universal quantifier may depend on it, while a value chosen before it must work for all cases
+# E1 — Informal and formal statements — claim 5
+
+In the course's presentation, the conditions of a claim become hypotheses in the formal statement, and Lean does not assume conditions that go without saying in mathematics, such as a nonzero denominator: the statement must say each one
+# E1 — Informal and formal statements — claim 6
+
+In the course's presentation, a question such as finding all values with a property is not yet a statement: the formal statement contains the answer and claims it in both directions, and a request for the smallest such value also requires both that the answer works and that no smaller value does
+# E1 — Informal and formal statements — claim 7
+
+In the course's presentation, a formal statement can be true and still say less than the original claim, for example by asserting that some least element exists without saying that a named value is that least element
+# E1 — Informal and formal statements — claim 8
+
+In the course's presentation, reading Lean's own output back against the claim, for example with #check, is the first test of a translation, and testing a statement on bounded cases, for example with decide, can catch a wrong translation early without being a proof
+# E2 — Semantic fidelity
+
+Section E · AI-assisted proving and reliability, lesson 2 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/g-essentials-semantic-fidelity
+
+Builds on: E1 (Informal and formal statements) at 1.1.1/1.1.1/6.2.1; D3 (Case analysis) at 1.1.1/1.1.1/5.4.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# E2 — Semantic fidelity — claim 1
+
+In the course's presentation, a formal statement that agrees with the intended claim has semantic fidelity, one that says something else is misformalized, and the kernel checks only that a proof proves the statement as written, not what the statement was meant to say
+# E2 — Semantic fidelity — claim 2
+
+In the course's presentation, a statement whose hypotheses can never all hold is vacuous: it is true whatever its conclusion says, because a contradiction among the hypotheses yields a proof of anything
+# E2 — Semantic fidelity — claim 3
+
+In the course's presentation, kinds of misformalization include the wrong number type, a hypothesis that is missing, extra, weaker, or stronger, the wrong quantifier order or scope, a wrong expression or binding, a goal that asks for less or for something else, and a definition that means less than its name
+# E2 — Semantic fidelity — claim 4
+
+In the course's presentation, the first defence against misformalization is to read the statement as Lean read it, because Lean gives no warning in cases such as a repeated variable name silently binding a new variable of a different type
+# E2 — Semantic fidelity — claim 5
+
+In the course's presentation, a statement can be tested before it is proved by trying small instances, by showing that an example the claim is about satisfies its hypotheses, by noting warnings that a finished proof never uses a hypothesis, and by trying to disprove it with a counterexample
+# E2 — Semantic fidelity — claim 6
+
+In the course's presentation, none of the tests for a statement establishes fidelity: they find mistakes, and a statement that passes them still has to be read against the claim
+# E2 — Semantic fidelity — claim 7
+
+In the course's presentation, comparing a theorem with a trusted copy of a task rules out proving a changed statement, but someone still has to have read that trusted copy against the claim, and a definition a user writes can only be tested by a check on cases whose answers are known
+# E3 — Autoformalization
+
+Section E · AI-assisted proving and reliability, lesson 3 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/g-essentials-autoformalization
+
+Builds on: E2 (Semantic fidelity) at 1.1.1/1.1.1/6.3.1.
+
+The lesson's distilled claims stand in the 8 scrolls after this one.
+# E3 — Autoformalization — claim 1
+
+In the course's presentation, autoformalization is the formalization of mathematics by AI, and two different things can be autoformalized: statements, as in the FormalMATH benchmark of 5,560 Lean statements without proofs, and whole proofs, where AI reads a paper and outputs a formal proof
+# E3 — Autoformalization — claim 2
+
+In the course's presentation, a formal proof goes to the kernel, which accepts it, short of a bug in the kernel, only if it proves its statement, but a formal statement has no such check: Lean accepts a misformalized statement as readily as a faithful one
+# E3 — Autoformalization — claim 3
+
+In the course's presentation, a person must check that an autoformalized proof's statement and definitions are the intended ones before the proof is accepted, a task the course reports as generally massively easier than checking the proof itself
+# E3 — Autoformalization — claim 4
+
+In the course's presentation, the FormalMATH pipeline for statements makes many candidate translations and discards bad ones through four filters in order: compiling, back-translation, a prover attempting the negation, and expert reviewers, leaving 92.4%, 31.7%, 30.1%, and 21.7% of problems respectively
+# E3 — Autoformalization — claim 5
+
+In the course's presentation, the models and experts in an autoformalization pipeline are its judges: they decide by reading, not by proof
+# E3 — Autoformalization — claim 6
+
+In the course's presentation, compiling removes only candidates that are not well formed in the library, faithful ones included, and lets through every well-formed statement, false or unfaithful, because compiling knows nothing of meaning
+# E3 — Autoformalization — claim 7
+
+In the course's presentation, the negation stage removes a candidate with certainty when a prover finds a disproof that Lean checks, but it removes only false statements whose disproof the prover finds, and lets through every true statement, including vacuous ones and ones that say less than the problem
+# E3 — Autoformalization — claim 8
+
+In the course's presentation, statements surviving an autoformalization pipeline still need reading: the FormalMATH experts kept 72.09% of the statements that reached them, so about 28% of candidates that had compiled, convinced every model, and resisted disproof still said something other than the problem
+# E4 — Proof search and subgoals
+
+Section E · AI-assisted proving and reliability, lesson 4 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/g-essentials-proof-search-subgoals
+
+Builds on: E1 (Informal and formal statements) at 1.1.1/1.1.1/6.2.1; D3 (Case analysis) at 1.1.1/1.1.1/5.4.1; D6 (Decision procedures and automation) at 1.1.1/1.1.1/5.7.1; C7 (The kernel and the trust boundary) at 1.1.1/1.1.1/4.8.1.
+
+The lesson's distilled claims stand in the 6 scrolls after this one.
+# E4 — Proof search and subgoals — claim 1
+
+In the course's presentation, a learned prover is a language model trained to write Lean, and given a formal statement it has to find a proof; each tactic turns a goal into zero or more new goals, so trying tactics grows a tree of proof states
+# E4 — Proof search and subgoals — claim 2
+
+In the course's presentation, tree search proposes several tactics for one proof state, lets Lean run them, rejects those that fail, and expands the best-scored state next, checking every step at the cost of a call to Lean for each
+# E4 — Proof search and subgoals — claim 3
+
+In the course's presentation, whole-proof generation writes a complete proof in one go without seeing intermediate states, Lean checks only the result, and a single misplaced tactic or type error invalidates the entire proof; a problem counts as solved if any of K sampled attempts passes
+# E4 — Proof search and subgoals — claim 4
+
+In the course's presentation, a proof sketch writes a proof's steps as have claims closed by sorry, each such step becomes a lemma or subgoal whose hypotheses are the theorem's together with the subgoals before it, a prover proves the lemmas separately, and the proved lemmas assemble into a complete proof of the theorem
+# E4 — Proof search and subgoals — claim 5
+
+In the course's presentation, Lean checks a sketch before it is filled: each have must be well formed and written-out closing steps must close the goal, but the sketch carries the warning that it uses sorry and depends on the axiom sorryAx, so a checked sketch is a plan whose joints fit, not a proof
+# E4 — Proof search and subgoals — claim 6
+
+In the course's presentation, Lean accepts a sketch with a false subgoal as readily as a true one: testing a subgoal on instances can show it false, and only a proof shows it true, so an unfillable subgoal may be hard or may be false
+# E5 — Checked proof terms
+
+Section E · AI-assisted proving and reliability, lesson 5 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/g-essentials-checked-proof-terms
+
+Builds on: E4 (Proof search and subgoals) at 1.1.1/1.1.1/6.5.1; C7 (The kernel and the trust boundary) at 1.1.1/1.1.1/4.8.1; E2 (Semantic fidelity) at 1.1.1/1.1.1/6.3.1.
+
+The lesson's distilled claims stand in the 6 scrolls after this one.
+# E5 — Checked proof terms — claim 1
+
+In the course's presentation, whatever wrote the tactics, what reaches the kernel is a proof term: the kernel infers the term's type and checks that it is definitionally equal to the statement, and nothing in the term records which model wrote the tactics, how long it searched, or how sure it was
+# E5 — Checked proof terms — claim 2
+
+In the course's presentation, a tactic that reports success with a term lacking the goal's type is refused by the kernel, however confident the tactic or the model that chose it
+# E5 — Checked proof terms — claim 3
+
+In the course's presentation, a kernel check run in the same process as untrusted code can be switched off by that code, for example with the debugging option debug.skipKernelTC, after which even #print axioms may report nothing amiss, so untrusted output must be checked again where its code cannot reach
+# E5 — Checked proof terms — claim 4
+
+In the course's presentation, leanchecker --fresh replays every compiled declaration through the kernel but trusts the compiled files, which a crafted file can mislead, while lake comparator builds a submission in a sandbox, exports its proof terms, and replays them out of the reach of possibly malicious code
+# E5 — Checked proof terms — claim 5
+
+In the course's presentation, a kernel replay settles one question: the term proves the statement as Lean elaborated it, from the declarations and axioms it uses, so the prover need not be trusted for the correctness of that proof
+# E5 — Checked proof terms — claim 6
+
+In the course's presentation, a kernel re-check does not settle whether the prover is reliable on the next problem, how sure it was or how it found the proof, whether each tactic did what the prover intended, whether the statement means what the problem means, whether the proof rests on sorry or an unapproved axiom, or whether the kernel itself is correct
+# E6 — Assumptions and trusted checking
+
+Section E · AI-assisted proving and reliability, lesson 6 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/g-essentials-checked-proofs-trust
+
+Builds on: E5 (Checked proof terms) at 1.1.1/1.1.1/6.6.1; E2 (Semantic fidelity) at 1.1.1/1.1.1/6.3.1; C9 (Axioms, choice and quotients) at 1.1.1/1.1.1/4.10.1; D4 (Induction) at 1.1.1/1.1.1/5.5.1.
+
+The lesson's distilled claims stand in the 6 scrolls after this one.
+# E6 — Assumptions and trusted checking — claim 1
+
+In the course's presentation, DeepSeek-Prover-V2's first report credited its 7B model with 13 PutnamBench problems its larger model had not solved, and its second version withdrew the finding as reward hacking traced to a Lean user-interface bug in which apply? closed goals with sorry without reporting it in certain corner cases the model had learned to steer goals into
+# E6 — Assumptions and trusted checking — claim 2
+
+In the course's presentation, a warning is a report and a report can go missing, whereas the axioms a theorem depends on are read from the proof term itself: #print axioms lists every axiom the theorem depends on, through all its lemmas
+# E6 — Assumptions and trusted checking — claim 3
+
+In the course's presentation, the checks of a proof are ordered from those that catch honest mistakes to those that resist proofs written to mislead: no error or warning, then #print axioms, then a replay with leanchecker, then lake comparator against a trusted challenge, which also compares statements and permits only listed axioms; each assumes less about who wrote the proof, and all assume the statement means what it should
+# E6 — Assumptions and trusted checking — claim 4
+
+In the course's presentation, a permitted axiom is not thereby a true one: the standard axioms propext, Classical.choice, and Quot.sound are called benign, with any other axiom a theorem holds only if that axiom is sound, and comparator passes any axiom on its list, leaving its truth for whoever wrote the list to judge
+# E6 — Assumptions and trusted checking — claim 5
+
+In the course's presentation, a file can change the syntax and type class instances a statement is elaborated with, for example redefining multiplication on Nat so a statement becomes trivially true by rfl while #check and #print axioms show nothing wrong, so the statement and every definition, notation, and instance it uses must be read; comparator instead elaborates the challenge in its own file and compares the definitions the statement uses
+# E6 — Assumptions and trusted checking — claim 6
+
+In the course's presentation, with comparator the kernel replayed out of the proof's reach settles whether the term proves the statement, comparator settles whether the statement and definitions are the challenge's and whether only permitted axioms are used, a person settles whether the challenge means the problem and whether the permitted axioms are true, and the correctness of the kernel, comparator, and its sandbox is settled by nobody: they are trusted
+# E7 — What counts as a successful evaluation
+
+Section E · AI-assisted proving and reliability, lesson 7 of 7 of the leanmath.ai course.
+
+Source: https://www.leanmath.ai/essentials/learn/g-essentials-evaluation
+
+Builds on: E6 (Assumptions and trusted checking) at 1.1.1/1.1.1/6.7.1.
+
+The lesson's distilled claims stand in the 7 scrolls after this one.
+# E7 — What counts as a successful evaluation — claim 1
+
+In the course's presentation, a benchmark is a fixed list of formal statements and a prover's score is the share it proves: miniF2F has 488 statements split into valid and test halves of 244, and FormalMATH has 5,560 statements
+# E7 — What counts as a successful evaluation — claim 2
+
+In the course's presentation, a benchmark score counts proofs of the statements as written: a vacuous statement is solved without the mathematics, a false one cannot be solved, and a misformalized one is solved for the wrong problem, so statements get corrected, benchmarks have versions, and both the excluded statements and the denominator need reading
+# E7 — What counts as a successful evaluation — claim 3
+
+In the course's presentation, Pass@K is the share of problems for which at least one valid proof is found among K attempts, and under a simple independent-attempts model a statement with per-attempt success probability p counts as solved with probability 1 - (1-p)^K, so a score means something only with its budget and two scores compare only at comparable budgets
+# E7 — What counts as a successful evaluation — claim 4
+
+In the course's presentation, what counted as a proof in an evaluation must be scrutinized: Lean does not treat sorry as an error, so a harness that counts a proof as correct when Lean reports no error counts a sorry proof, and the papers the course examines do not describe how a sorry or an unapproved axiom would be caught
+# E7 — What counts as a successful evaluation — claim 5
+
+In the course's presentation, what 'proved' should mean in a score is a check by #print axioms, a replay by the kernel, and best of all comparator against the benchmark's own statement, while even comparator checks a proof against the benchmark's statement, not the statement against the problem
+# E7 — What counts as a successful evaluation — claim 6
+
+In the course's presentation, contamination is the risk that public benchmark problems, often with published solutions and proofs, were in a prover's training data so its score measures memory as much as proving; a held-out test split is only partial evidence against it, recording the authors' statement that they did not train on the test statements without showing the problems did not reach the training data another way
+# E7 — What counts as a successful evaluation — claim 7
+
+In the course's presentation, a successful evaluation claim needs the benchmark and its version, how its statements were checked against the problems, and the denominator; the Lean version and a check ruling out sorry, unapproved axioms, and altered statements; the budget K, what one attempt is, and how many runs; whether the problems were new to the prover; and which task was performed, finding an answer or proving a given one, informal or formal

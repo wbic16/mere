@@ -1,0 +1,134 @@
+{
+  "section": "D",
+  "section_title": "Mathematics in practice",
+  "lessons": [
+    {
+      "id": "D1",
+      "title": "Goals, hypotheses and tactics",
+      "url": "https://www.leanmath.ai/essentials/learn/d-essentials-goals",
+      "builds_on": [
+        "B2 · Propositions and proofs",
+        "B4 · Natural deduction"
+      ],
+      "claims": [
+        "In Lean, a tactic proof works on a proof state consisting of a context of named hypotheses above the turnstile and a goal, the statement still to prove, below it; when every goal is proved the state shows no goals [attributed]",
+        "In Lean, a tactic proof begins with 'by', and the tactic 'intro h' moves the premise of an implication goal, or the object of a universal goal, into the context as a named hypothesis [attributed]",
+        "In Lean, the tactic 'exact t' closes a goal when the term t proves exactly that goal, and otherwise Lean reports a type mismatch [attributed]",
+        "In Lean, the tactic 'apply f' reasons backwards: if f proves an implication whose conclusion matches the goal, each premise f still lacks becomes a new goal [attributed]",
+        "In Lean, a single apply step can leave several goals, each with its own copy of the context and a case tag, and most tactics act on the first goal still open, while a dot focuses on one goal [attributed]",
+        "In Lean, a tactic script builds a proof term from the outside in, each tactic filling a hole in the term and possibly leaving smaller holes, and the kernel checks and stores the resulting term with no trace of the script [attributed]",
+        "In Lean, tactics only build proof terms, so a bug in a tactic cannot get a wrong proof past the kernel, and a theorem proved by a script is used in exactly the same way as the same theorem proved by its term [attributed]",
+        "In Lean, arguments written in braces in a lemma's statement are implicit, meaning Lean works them out from how the lemma is used [attributed]"
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Definitions and rewriting",
+      "url": "https://www.leanmath.ai/essentials/learn/d-essentials-rewriting",
+      "builds_on": [
+        "D1 · Goals, hypotheses and tactics"
+      ],
+      "claims": [
+        "In Lean, a 'def' names a statement or value and asserts nothing; whether the body says what its name suggests is for the reader to check [attributed]",
+        "In Lean, a definition's name hides its body in a goal, and 'unfold' replaces the name with its body, in the goal or, with 'at h', in a hypothesis [attributed]",
+        "In Lean, tactics such as intro, apply and exact look through a definition because they compare types up to definitional equality, while tactics that search the goal for a pattern, such as rw and decide, see only what is written and do not unfold definitions [attributed]",
+        "In Lean, given a proof h of s = t, the tactic 'rw [h]' replaces s with t wherever s occurs in the goal, and after its last rewrite rw tries rfl, closing the goal if both sides have become the same [attributed]",
+        "In Lean, rw matches the expression as it is written and grouped and fails if its pattern does not occur in the goal; arguments to the equation pick which instance is rewritten, and without them rw rewrites the first match [attributed]",
+        "In Lean, any proof of an equation can rewrite, including a hypothesis; putting a left arrow before the equation rewrites right to left, and 'rw [h] at h1' rewrites a hypothesis instead of the goal [attributed]",
+        "In Lean, a calc block writes down the intermediate expressions of a calculation as a chain of steps, each with its own proof, and the chain must start at the goal's left-hand side and end at its right-hand side; a calc block is a term [attributed]",
+        "In Lean, the real numbers and their arithmetic, order and lemmas come from Mathlib, Lean's large library of mathematics, brought in by an import line [attributed]"
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "Case analysis",
+      "url": "https://www.leanmath.ai/essentials/learn/d-essentials-cases",
+      "builds_on": [
+        "D1 · Goals, hypotheses and tactics",
+        "D2 · Definitions and rewriting"
+      ],
+      "claims": [
+        "In Lean, the tactic 'cases h' on a hypothesis replaces the goal by one goal per constructor of its type, removing h and putting each constructor's arguments in its place, and a proof is refused if a case is missing [attributed]",
+        "In Lean, existential and conjunction hypotheses have a single constructor each, so cases on them leaves one goal containing a witness and its property, or the two halves [attributed]",
+        "In Lean, rcases splits a hypothesis the same way as cases but names the pieces with a pattern shaped like the hypothesis, where a vertical bar means either and angle brackets mean both, and patterns nest [attributed]",
+        "In Lean, 'obtain pattern := expression' names the pieces of an expression with rcases patterns, and using the pattern rfl for an equation substitutes what the equation says at once so the replaced variable disappears [attributed]",
+        "In Lean, intro can take a pattern to introduce and split in one step, and rintro does the same with every rcases pattern [attributed]",
+        "In Lean, 'have name : claim := by tactics' proves an intermediate claim in its own block and adds it to the context under that name, after which the main goal continues [attributed]",
+        "In Lean, cases also splits a value of an inductive type into one goal per constructor, knowing the shape of the value in each case but not that the statement holds for a smaller value [attributed]",
+        "In Lean, 'by_cases h : p' splits on whether an arbitrary proposition p holds and relies on excluded middle, which rests on the axiom Classical.choice [attributed]"
+      ]
+    },
+    {
+      "id": "D4",
+      "title": "Induction",
+      "url": "https://www.leanmath.ai/essentials/learn/d-essentials-induction",
+      "builds_on": [
+        "D3 · Case analysis"
+      ],
+      "claims": [
+        "In Lean, to prove a statement for every natural number it is enough to prove it for 0 and, for n + 1, assuming it for n; the assumed statement for the smaller number is the induction hypothesis [attributed]",
+        "In Lean, the tactic 'induction' splits like cases, one case per constructor, and adds the induction hypothesis in the recursive cases; it builds its proof with the type's recursor, reading the motive off the goal [attributed]",
+        "In Lean, induction on lists proves a statement for the empty list and, for an element in front of a shorter list, assuming it for that shorter list [attributed]",
+        "In Lean, rewriting with a recursively defined function's name, as in rw [myAdd], rewrites with the function's own equations, trying them in order and using the first one that fits somewhere in the goal [attributed]",
+        "In Lean, when several variables are available the choice of what to induct on matters: the course teaches to induct on a variable that sits where the function under study recurses, and a step that cannot be unfolded is the sign of the wrong choice [attributed]",
+        "In Lean, a fact that a proof needs and the library lacks can be stated and proved as a theorem of its own before the proof that uses it, and then used by name like any lemma [attributed]"
+      ]
+    },
+    {
+      "id": "D5",
+      "title": "Finding theorems in Mathlib",
+      "url": "https://www.leanmath.ai/essentials/learn/d-essentials-library",
+      "builds_on": [
+        "D2 · Definitions and rewriting"
+      ],
+      "claims": [
+        "In Mathlib, theorem names follow a convention that spells out the shape of the theorem's conclusion, one word per symbol read left to right, with hypotheses coming after '_of_', so a good guess at a name is often right [attributed]",
+        "In Lean, '#check' shows a theorem's statement, so a guessed Mathlib name is quickly confirmed, and a wrong guess is reported as an unknown identifier [attributed]",
+        "In Mathlib, a theorem is stated once for every type with enough structure, with the type as a parameter and its requirements listed in square brackets, which Lean finds by itself [attributed]",
+        "In Lean, theorems about one type live in that type's namespace, as Nat.add_comm is commutativity of addition on natural numbers, next to the general add_comm [attributed]",
+        "In Lean, the tactic 'exact?' searches the imported library for a theorem that closes the goal using the hypotheses for its premises, and 'apply?' lists theorems whose conclusion fits the goal together with the goals each would leave [attributed]",
+        "In Lean, library search sees only what is imported and matches the form of the statement, so a search can fail even when the theorem exists in a different form or in an unimported part of Mathlib [attributed]",
+        "In Lean, 'refine' is exact with holes: each hole written ?_ becomes a new goal [attributed]",
+        "In Lean, every function returns a value for every input, so where mathematics leaves an operation undefined Lean picks a value: on natural numbers subtraction stops at 0 and division by 0 gives 0, and casting a natural-number difference to the integers gives a different result depending on where the cast is placed [attributed]"
+      ]
+    },
+    {
+      "id": "D6",
+      "title": "Decision procedures and automation",
+      "url": "https://www.leanmath.ai/essentials/learn/d-essentials-automation",
+      "builds_on": [
+        "D3 · Case analysis",
+        "D4 · Induction"
+      ],
+      "claims": [
+        "A decision procedure answers every question of a fixed class correctly with a yes or a no, and SMT solvers combine several such procedures, one per theory such as equality with uninterpreted functions, linear arithmetic, and bit vectors [attributed]",
+        "In Lean, tactics built on decision procedures search for a proof and build a proof term that the kernel then checks, as for every tactic, and such a tactic failing has not shown the goal false, since the goal may lie outside its class or its search may be incomplete [attributed]",
+        "In Lean, 'decide' proves a proposition that comes with a program computing whether it holds by running that program, covering claims about Bool, about every element of a finite type, and about bounded quantifiers on Nat, and it requires a goal with no free variables from the context [attributed]",
+        "In Lean, BitVec n is the type of machine words of width n whose arithmetic wraps around, and for wide words bv_decide hands the goal to a SAT solver but adds an axiom asserting the result of compiled code [attributed]",
+        "In Lean, 'omega' proves goals of linear arithmetic over Nat and Int built from addition, subtraction, multiplication by a constant, and division and remainder by a constant, treating anything else, such as x * x or f b, as an opaque atom about which it knows nothing [attributed]",
+        "In Lean, omega works over the integers, casting Nat values to Int, and is not yet a full decision procedure for integer arithmetic, so it may fail on a true goal [attributed]",
+        "In Lean, when a goal needs arithmetic and an uninterpreted function together, neither omega nor decide alone can use both; the course's method is to state the shared equation with have, prove it with omega, and then rewrite with it [attributed]",
+        "In Lean, 'simp' rewrites the goal repeatedly with a stock of library equations marked for it and closes the goal if it becomes trivially true, leaving out rules that would loop such as commutativity unless they are handed to it, while 'grind' combines equality reasoning about functions with linear arithmetic and more, like a small SMT solver [attributed]"
+      ]
+    },
+    {
+      "id": "D7",
+      "title": "Specifying and proving programs",
+      "url": "https://www.leanmath.ai/essentials/learn/d-essentials-verification",
+      "builds_on": [
+        "D4 · Induction",
+        "D6 · Decision procedures and automation"
+      ],
+      "claims": [
+        "In Lean, a specification is a proposition about a function's results, usually for every input, stating precisely what the function should do; only once it is stated does whether a function is correct have an answer [attributed]",
+        "In Lean, a test is a proof about one input, and a single counterexample refutes a specification, while passed tests never prove a specification about every input; only a proof does [attributed]",
+        "In Lean, a specification can take the form of a reference implementation, a simpler program trusted as written that another program is proved equal to, or a list of laws the function should satisfy [attributed]",
+        "A specification is too weak when a wrong function meets it too, in which case a proof succeeds and nothing warns, and too strong when even the right function fails it or no function can meet it; a too-strong specification shows itself as a proof that cannot be finished, while a too-weak one does not show itself at all [attributed]",
+        "In Lean, proving a tail-recursive helper correct typically requires a specification of the helper for every value of its accumulator, proved as its own theorem first and then used by name [attributed]",
+        "In Lean, 'induction xs generalizing soFar' makes the induction hypothesis hold for every value of the generalized variable, so it can be applied at the accumulator value the step case actually reaches [attributed]",
+        "In Lean, for sorting, l.Pairwise (· ≤ ·) states that every entry of a list is at most every entry after it, and l₁.Perm l₂ states that one list is a rearrangement of the other with the same entries each as often [attributed]",
+        "In Lean, the kernel checks that a proof proves its statement and nothing more: a theorem proved with sorry is accepted with a warning and #print axioms lists sorryAx for it and everything that uses it, and a statement that says the wrong thing is proved as easily as the right one, so a careful development uses both tests and proofs [attributed]"
+      ]
+    }
+  ]
+}

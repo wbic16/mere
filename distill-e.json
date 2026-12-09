@@ -1,0 +1,133 @@
+{
+  "section": "E",
+  "section_title": "AI-assisted proving and reliability",
+  "lessons": [
+    {
+      "id": "E1",
+      "title": "Informal and formal statements",
+      "url": "https://www.leanmath.ai/essentials/learn/g-essentials-informal-formal-statements",
+      "builds_on": [
+        "D5"
+      ],
+      "claims": [
+        "In the course's presentation, before Lean can check a proof someone must write down what is to be proved, and a formal statement must settle what mathematics leaves unsaid, must compile, and must keep the meaning of the original; its automatic translation is called autoformalization [attributed]",
+        "In the course's presentation, a letter's kind of number is a type in Lean, such as Nat, Int, Rat, or the reals, and the operations on those types differ [attributed]",
+        "In the course's presentation, where mathematics leaves an operation undefined Lean returns a fixed value, sometimes called a junk value: for example, subtraction on Nat truncates at 0 and division by 0 on Nat gives 0 [attributed]",
+        "In the course's presentation, a formal statement binds every variable with a quantifier, and quantifier order is part of the meaning: a value chosen after a universal quantifier may depend on it, while a value chosen before it must work for all cases [attributed]",
+        "In the course's presentation, the conditions of a claim become hypotheses in the formal statement, and Lean does not assume conditions that go without saying in mathematics, such as a nonzero denominator: the statement must say each one [attributed]",
+        "In the course's presentation, a question such as finding all values with a property is not yet a statement: the formal statement contains the answer and claims it in both directions, and a request for the smallest such value also requires both that the answer works and that no smaller value does [attributed]",
+        "In the course's presentation, a formal statement can be true and still say less than the original claim, for example by asserting that some least element exists without saying that a named value is that least element [attributed]",
+        "In the course's presentation, reading Lean's own output back against the claim, for example with #check, is the first test of a translation, and testing a statement on bounded cases, for example with decide, can catch a wrong translation early without being a proof [attributed]"
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Semantic fidelity",
+      "url": "https://www.leanmath.ai/essentials/learn/g-essentials-semantic-fidelity",
+      "builds_on": [
+        "E1",
+        "D3"
+      ],
+      "claims": [
+        "In the course's presentation, a formal statement that agrees with the intended claim has semantic fidelity, one that says something else is misformalized, and the kernel checks only that a proof proves the statement as written, not what the statement was meant to say [attributed]",
+        "In the course's presentation, a statement whose hypotheses can never all hold is vacuous: it is true whatever its conclusion says, because a contradiction among the hypotheses yields a proof of anything [attributed]",
+        "In the course's presentation, kinds of misformalization include the wrong number type, a hypothesis that is missing, extra, weaker, or stronger, the wrong quantifier order or scope, a wrong expression or binding, a goal that asks for less or for something else, and a definition that means less than its name [attributed]",
+        "In the course's presentation, the first defence against misformalization is to read the statement as Lean read it, because Lean gives no warning in cases such as a repeated variable name silently binding a new variable of a different type [attributed]",
+        "In the course's presentation, a statement can be tested before it is proved by trying small instances, by showing that an example the claim is about satisfies its hypotheses, by noting warnings that a finished proof never uses a hypothesis, and by trying to disprove it with a counterexample [attributed]",
+        "In the course's presentation, none of the tests for a statement establishes fidelity: they find mistakes, and a statement that passes them still has to be read against the claim [attributed]",
+        "In the course's presentation, comparing a theorem with a trusted copy of a task rules out proving a changed statement, but someone still has to have read that trusted copy against the claim, and a definition a user writes can only be tested by a check on cases whose answers are known [attributed]"
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Autoformalization",
+      "url": "https://www.leanmath.ai/essentials/learn/g-essentials-autoformalization",
+      "builds_on": [
+        "E2"
+      ],
+      "claims": [
+        "In the course's presentation, autoformalization is the formalization of mathematics by AI, and two different things can be autoformalized: statements, as in the FormalMATH benchmark of 5,560 Lean statements without proofs, and whole proofs, where AI reads a paper and outputs a formal proof [attributed]",
+        "In the course's presentation, a formal proof goes to the kernel, which accepts it, short of a bug in the kernel, only if it proves its statement, but a formal statement has no such check: Lean accepts a misformalized statement as readily as a faithful one [attributed]",
+        "In the course's presentation, a person must check that an autoformalized proof's statement and definitions are the intended ones before the proof is accepted, a task the course reports as generally massively easier than checking the proof itself [attributed]",
+        "In the course's presentation, the FormalMATH pipeline for statements makes many candidate translations and discards bad ones through four filters in order: compiling, back-translation, a prover attempting the negation, and expert reviewers, leaving 92.4%, 31.7%, 30.1%, and 21.7% of problems respectively [attributed]",
+        "In the course's presentation, the models and experts in an autoformalization pipeline are its judges: they decide by reading, not by proof [attributed]",
+        "In the course's presentation, compiling removes only candidates that are not well formed in the library, faithful ones included, and lets through every well-formed statement, false or unfaithful, because compiling knows nothing of meaning [attributed]",
+        "In the course's presentation, the negation stage removes a candidate with certainty when a prover finds a disproof that Lean checks, but it removes only false statements whose disproof the prover finds, and lets through every true statement, including vacuous ones and ones that say less than the problem [attributed]",
+        "In the course's presentation, statements surviving an autoformalization pipeline still need reading: the FormalMATH experts kept 72.09% of the statements that reached them, so about 28% of candidates that had compiled, convinced every model, and resisted disproof still said something other than the problem [attributed]"
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Proof search and subgoals",
+      "url": "https://www.leanmath.ai/essentials/learn/g-essentials-proof-search-subgoals",
+      "builds_on": [
+        "E1",
+        "D3",
+        "D6",
+        "C7"
+      ],
+      "claims": [
+        "In the course's presentation, a learned prover is a language model trained to write Lean, and given a formal statement it has to find a proof; each tactic turns a goal into zero or more new goals, so trying tactics grows a tree of proof states [attributed]",
+        "In the course's presentation, tree search proposes several tactics for one proof state, lets Lean run them, rejects those that fail, and expands the best-scored state next, checking every step at the cost of a call to Lean for each [attributed]",
+        "In the course's presentation, whole-proof generation writes a complete proof in one go without seeing intermediate states, Lean checks only the result, and a single misplaced tactic or type error invalidates the entire proof; a problem counts as solved if any of K sampled attempts passes [attributed]",
+        "In the course's presentation, a proof sketch writes a proof's steps as have claims closed by sorry, each such step becomes a lemma or subgoal whose hypotheses are the theorem's together with the subgoals before it, a prover proves the lemmas separately, and the proved lemmas assemble into a complete proof of the theorem [attributed]",
+        "In the course's presentation, Lean checks a sketch before it is filled: each have must be well formed and written-out closing steps must close the goal, but the sketch carries the warning that it uses sorry and depends on the axiom sorryAx, so a checked sketch is a plan whose joints fit, not a proof [attributed]",
+        "In the course's presentation, Lean accepts a sketch with a false subgoal as readily as a true one: testing a subgoal on instances can show it false, and only a proof shows it true, so an unfillable subgoal may be hard or may be false [attributed]"
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "Checked proof terms",
+      "url": "https://www.leanmath.ai/essentials/learn/g-essentials-checked-proof-terms",
+      "builds_on": [
+        "E4",
+        "C7",
+        "E2"
+      ],
+      "claims": [
+        "In the course's presentation, whatever wrote the tactics, what reaches the kernel is a proof term: the kernel infers the term's type and checks that it is definitionally equal to the statement, and nothing in the term records which model wrote the tactics, how long it searched, or how sure it was [attributed]",
+        "In the course's presentation, a tactic that reports success with a term lacking the goal's type is refused by the kernel, however confident the tactic or the model that chose it [attributed]",
+        "In the course's presentation, a kernel check run in the same process as untrusted code can be switched off by that code, for example with the debugging option debug.skipKernelTC, after which even #print axioms may report nothing amiss, so untrusted output must be checked again where its code cannot reach [attributed]",
+        "In the course's presentation, leanchecker --fresh replays every compiled declaration through the kernel but trusts the compiled files, which a crafted file can mislead, while lake comparator builds a submission in a sandbox, exports its proof terms, and replays them out of the reach of possibly malicious code [attributed]",
+        "In the course's presentation, a kernel replay settles one question: the term proves the statement as Lean elaborated it, from the declarations and axioms it uses, so the prover need not be trusted for the correctness of that proof [attributed]",
+        "In the course's presentation, a kernel re-check does not settle whether the prover is reliable on the next problem, how sure it was or how it found the proof, whether each tactic did what the prover intended, whether the statement means what the problem means, whether the proof rests on sorry or an unapproved axiom, or whether the kernel itself is correct [attributed]"
+      ]
+    },
+    {
+      "id": "E6",
+      "title": "Assumptions and trusted checking",
+      "url": "https://www.leanmath.ai/essentials/learn/g-essentials-checked-proofs-trust",
+      "builds_on": [
+        "E5",
+        "E2",
+        "C9",
+        "D4"
+      ],
+      "claims": [
+        "In the course's presentation, DeepSeek-Prover-V2's first report credited its 7B model with 13 PutnamBench problems its larger model had not solved, and its second version withdrew the finding as reward hacking traced to a Lean user-interface bug in which apply? closed goals with sorry without reporting it in certain corner cases the model had learned to steer goals into [attributed]",
+        "In the course's presentation, a warning is a report and a report can go missing, whereas the axioms a theorem depends on are read from the proof term itself: #print axioms lists every axiom the theorem depends on, through all its lemmas [attributed]",
+        "In the course's presentation, the checks of a proof are ordered from those that catch honest mistakes to those that resist proofs written to mislead: no error or warning, then #print axioms, then a replay with leanchecker, then lake comparator against a trusted challenge, which also compares statements and permits only listed axioms; each assumes less about who wrote the proof, and all assume the statement means what it should [attributed]",
+        "In the course's presentation, a permitted axiom is not thereby a true one: the standard axioms propext, Classical.choice, and Quot.sound are called benign, with any other axiom a theorem holds only if that axiom is sound, and comparator passes any axiom on its list, leaving its truth for whoever wrote the list to judge [attributed]",
+        "In the course's presentation, a file can change the syntax and type class instances a statement is elaborated with, for example redefining multiplication on Nat so a statement becomes trivially true by rfl while #check and #print axioms show nothing wrong, so the statement and every definition, notation, and instance it uses must be read; comparator instead elaborates the challenge in its own file and compares the definitions the statement uses [attributed]",
+        "In the course's presentation, with comparator the kernel replayed out of the proof's reach settles whether the term proves the statement, comparator settles whether the statement and definitions are the challenge's and whether only permitted axioms are used, a person settles whether the challenge means the problem and whether the permitted axioms are true, and the correctness of the kernel, comparator, and its sandbox is settled by nobody: they are trusted [attributed]"
+      ]
+    },
+    {
+      "id": "E7",
+      "title": "What counts as a successful evaluation",
+      "url": "https://www.leanmath.ai/essentials/learn/g-essentials-evaluation",
+      "builds_on": [
+        "E6"
+      ],
+      "claims": [
+        "In the course's presentation, a benchmark is a fixed list of formal statements and a prover's score is the share it proves: miniF2F has 488 statements split into valid and test halves of 244, and FormalMATH has 5,560 statements [attributed]",
+        "In the course's presentation, a benchmark score counts proofs of the statements as written: a vacuous statement is solved without the mathematics, a false one cannot be solved, and a misformalized one is solved for the wrong problem, so statements get corrected, benchmarks have versions, and both the excluded statements and the denominator need reading [attributed]",
+        "In the course's presentation, Pass@K is the share of problems for which at least one valid proof is found among K attempts, and under a simple independent-attempts model a statement with per-attempt success probability p counts as solved with probability 1 - (1-p)^K, so a score means something only with its budget and two scores compare only at comparable budgets [attributed]",
+        "In the course's presentation, what counted as a proof in an evaluation must be scrutinized: Lean does not treat sorry as an error, so a harness that counts a proof as correct when Lean reports no error counts a sorry proof, and the papers the course examines do not describe how a sorry or an unapproved axiom would be caught [attributed]",
+        "In the course's presentation, what 'proved' should mean in a score is a check by #print axioms, a replay by the kernel, and best of all comparator against the benchmark's own statement, while even comparator checks a proof against the benchmark's statement, not the statement against the problem [attributed]",
+        "In the course's presentation, contamination is the risk that public benchmark problems, often with published solutions and proofs, were in a prover's training data so its score measures memory as much as proving; a held-out test split is only partial evidence against it, recording the authors' statement that they did not train on the test statements without showing the problems did not reach the training data another way [attributed]",
+        "In the course's presentation, a successful evaluation claim needs the benchmark and its version, how its statements were checked against the problems, and the denominator; the Lean version and a check ruling out sorry, unapproved axioms, and altered statements; the budget K, what one attempt is, and how many runs; whether the problems were new to the prover; and which task was performed, finding an answer or proving a given one, informal or formal [attributed]"
+      ]
+    }
+  ]
+}

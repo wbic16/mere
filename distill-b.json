@@ -1,0 +1,166 @@
+{
+  "section": "B",
+  "section_title": "Logic and proofs",
+  "lessons": [
+    {
+      "id": "B1",
+      "title": "Syntax and semantics",
+      "url": "https://www.leanmath.ai/essentials/learn/b-essentials-syntax-semantics",
+      "builds_on": [],
+      "claims": [
+        "In the course's presentation, logic asks two separate questions about a formula: its syntax, how it is built from symbols, and its semantics, when it is true [attributed]",
+        "In the course's presentation, a formula is built from variables that may be true or false and falsity, using the connectives and, or, and implies, so every formula is a variable, falsity, or a connective applied to two smaller formulas, forming a tree [attributed]",
+        "In the course's presentation, and and or bind more tightly than implies, implies groups to the right, and negation of A is defined as A implies falsity [attributed]",
+        "In the course's presentation, a truth assignment gives each variable the value true or false and determines a valuation for every formula from the leaves up, where a conjunction is true when both parts are true, a disjunction when at least one is true, and an implication when its left side is false or its right side is true [attributed]",
+        "In the course's presentation, an implication is false only when its left side is true and its right side is false, and a truth table lists a formula's value under each assignment, with 2 to the power n rows for n variables [attributed]",
+        "In the course's presentation, a formula true under every assignment is a tautology, written with the semantic turnstile-like symbol for models, while the later syntactic notion of provability is written with the turnstile symbol for derivation, and different formulas can share the same truth table [attributed]",
+        "In the course's presentation, Lean represents formulas as data with an inductive type PropForm whose constructors are var, fls, conj, disj, and impl, and represents a truth assignment as a function from Nat to Bool [attributed]",
+        "In the course's presentation, Lean's eval function computes a formula's Bool value under an assignment by pattern matching on its constructors and recursing on smaller subformulas, which the course calls structural recursion [attributed]"
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "Propositions and proofs",
+      "url": "https://www.leanmath.ai/essentials/learn/b-essentials-propositions-and-proofs",
+      "builds_on": [
+        "B1"
+      ],
+      "claims": [
+        "In the course's presentation, Prop is Lean's type of propositions, and connectives build new propositions from propositions, as in p and q and p implies q [attributed]",
+        "In the course's presentation, a proposition is a statement, not a claim that it is true, so a false proposition such as 2 + 2 = 5 is still a proposition and has no proof [attributed]",
+        "In the course's presentation, a Prop such as p implies q differs from a PropForm formula, which is a tree that eval turns into a Bool, whereas a proposition is accepted only with a proof [attributed]",
+        "In the course's presentation, a proof is an expression whose type is what it proves, so hp of type p reads as hp proves p, and checking a proof is checking a type [attributed]",
+        "In the course's presentation, a proof of p implies q is a function from proofs of p to proofs of q, written with fun, and it is used by application, so applying a proof of p implies q to a proof of p gives a proof of q [attributed]",
+        "In the course's presentation, a Lean theorem names a proof, its arguments before the colon are the propositions and hypotheses assumed, and those arguments become part of the theorem's full type as universal quantifiers [attributed]",
+        "In the course's presentation, sorry stands in for an unfinished part of a proof, Lean warns that the declaration uses sorry, and the course's check refuses such a proof [attributed]"
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "Judgments and inference rules",
+      "url": "https://www.leanmath.ai/essentials/learn/b-essentials-judgments-inference-rules",
+      "builds_on": [
+        "B2"
+      ],
+      "claims": [
+        "In the course's presentation, a proposition can be stated whether or not it holds, while a judgment is something that can be known, such as that a proposition is true [attributed]",
+        "In the course's presentation, natural deduction uses the judgment Gamma proves A, meaning A follows from the hypotheses Gamma, where Gamma is a finite set of propositions so the order of hypotheses does not matter, the turnstile is the proves symbol, and a judgment with nothing on the left says A is provable outright [attributed]",
+        "In the course's presentation, an inference rule has premises above a line, a conclusion below it, and its name beside it, its letters are schematic for any propositions and any finite hypothesis sets, and an instance replaces each letter by the same definite thing everywhere it occurs [attributed]",
+        "In the course's presentation, a rule licenses exactly its instances and in one direction, so a conclusion may be written only once every premise of an instance is established, and reading a rule upward is a way to search for a proof but establishes nothing until the premises are derived [attributed]",
+        "In the course's presentation, a rule with no premises is an axiom, and the axiom hyp says a proposition follows from any set of hypotheses that contains it [attributed]",
+        "In the course's presentation, a derivation fits rule instances into a tree with axioms at the leaves and its established judgment at the root, and checking a derivation means checking that every step is an instance of its rule [attributed]",
+        "In the course's presentation, implication introduction proves A implies B from Gamma by proving B from Gamma together with the extra hypothesis A, after which A is no longer a hypothesis but the left side of the implication, and adding an unused hypothesis to every judgment of a derivation keeps every step an instance of its rule [attributed]",
+        "In the course's presentation, Lean's messages display judgments as a context of named hypotheses followed by the turnstile and the goal, a placeholder underscore makes Lean report the judgment needed there, and introducing a function argument corresponds to implication introduction read upward [attributed]"
+      ]
+    },
+    {
+      "id": "B4",
+      "title": "Natural deduction",
+      "url": "https://www.leanmath.ai/essentials/learn/b-essentials-natural-deduction",
+      "builds_on": [
+        "B3"
+      ],
+      "claims": [
+        "In the course's presentation, natural deduction builds a proof from a few small rules that are easy to check, and each connective has introduction rules for proving a statement built with it and elimination rules for using one [attributed]",
+        "In the course's presentation, derivations in this lesson leave hypotheses implicit as assumptions at the leaves, an introduction rule for implication cancels the assumption it used and records the cancellation with a bar and label, an assumption no rule has cancelled is open, and a derivation with no open assumption proves its conclusion outright [attributed]",
+        "In the course's presentation, conjunction introduction combines proofs of A and B into a proof of A and B, the two conjunction eliminations extract A or B from a proof of A and B, implication elimination is modus ponens, and implication introduction proves A implies B by assuming A and deriving B [attributed]",
+        "In the course's presentation, disjunction is proved from either side by the two disjunction introductions, and disjunction elimination is reasoning by cases, where a conclusion that follows both from assuming A and from assuming B follows from A or B, cancelling both case assumptions [attributed]",
+        "In the course's presentation, falsity has no introduction rule and comes only from contradictory assumptions, falsity elimination concludes anything at all from falsity, negation introduction proves not A by assuming A and deriving falsity, and negation elimination derives falsity from not A together with A [attributed]",
+        "In the course's presentation, because not A is defined as A implies falsity, negation introduction and elimination are just implication introduction and elimination, and the biconditional rules prove each side from the other and use each direction of the implication [attributed]",
+        "In the course's presentation, proof search works backward from the conclusion with introduction rules and, when no introduction rule is left, forward from the assumptions with elimination rules [attributed]",
+        "In the course's presentation, the same rules appear in Lean as named functions, with fun and application for implication, And.intro, And.left, and And.right for conjunction, Or.inl, Or.inr, and Or.elim for disjunction, False for falsity with False.elim, not A defined as A implies False, and Iff.intro, Iff.mp, and Iff.mpr for the biconditional [attributed]"
+      ]
+    },
+    {
+      "id": "B5",
+      "title": "Quantifiers",
+      "url": "https://www.leanmath.ai/essentials/learn/b-essentials-quantifiers",
+      "builds_on": [
+        "B4"
+      ],
+      "claims": [
+        "In the course's presentation, first-order logic adds the quantifiers for all and there exists because conjunction, disjunction, and implication cannot express statements about all things or some thing, and a predicate is a statement about an object [attributed]",
+        "In the course's presentation, the variable after a quantifier is bound and renaming it gives the same formula, a variable no quantifier binds is free, and in Lean a quantifier reaches as far right as possible, unlike the usual convention on paper [attributed]",
+        "In the course's presentation, universal introduction proves for all x, A of x, by proving A of x for an arbitrary x, where x must not be free in any open assumption, and universal elimination gives A of t from for all x, A of x, for any term t [attributed]",
+        "In the course's presentation, existential introduction proves there exists x, A of x, by giving a witness term t and proving A of t, and existential elimination uses an existential to prove a conclusion by assuming A of y for a new variable y, deriving the conclusion, and cancelling that assumption [attributed]",
+        "In the course's presentation, existential elimination requires that the new variable not be free in the conclusion or in any other open assumption, and the term used in universal elimination and existential introduction must not have any of its variables become bound by substitution [attributed]",
+        "In the course's presentation, in Lean a predicate on a type alpha is a function from alpha to Prop, a proof of a universal statement is a function that returns a proof for any given element so universal introduction is fun and universal elimination is application, and implication is the case where the conclusion does not mention the variable [attributed]",
+        "In the course's presentation, in Lean existential introduction is Exists.intro with a witness and a proof, or the anonymous constructor notation, existential elimination is Exists.elim whose function receives a witness and a proof about it, and Lean enforces the quantifier side conditions because a variable exists only inside the fun that introduces it [attributed]"
+      ]
+    },
+    {
+      "id": "B6",
+      "title": "Constructive and classical reasoning",
+      "url": "https://www.leanmath.ai/essentials/learn/b-essentials-constructive-classical",
+      "builds_on": [
+        "B4",
+        "B5"
+      ],
+      "claims": [
+        "In the course's presentation, adding proof by contradiction and case splits on whether a proposition holds gives classical logic, while the logic without those steps is intuitionistic or constructive and its proofs carry more information [attributed]",
+        "In the course's presentation, proof by contradiction, called RAA, proves A by assuming not A and deriving falsity, whereas negation introduction assumes A, derives falsity, and constructively concludes only not A [attributed]",
+        "In the course's presentation, constructively a proof of a conjunction is a pair of proofs, a proof of an implication turns proofs of its antecedent into proofs of its consequent, and a proof of a disjunction is a proof of one side tagged with which side it is [attributed]",
+        "In the course's presentation, the law of the excluded middle, A or not A, can be proved using RAA, its double negation can be proved constructively so excluded middle cannot be refuted, and excluded middle itself has no constructive proof [attributed]",
+        "In the course's presentation, excluded middle, proof by contradiction, and double-negation elimination, not not A implies A, are equivalent in that any one brings the other two, while A implies not not A is constructive [attributed]",
+        "In the course's presentation, classical proofs can carry less information than constructive ones, since a classical proof of a disjunction need not say which side holds and a classical proof of an existential need not give a witness, the statements not (A and B) implies (not A or not B) and not (for all x, A of x) implies (there exists x, not A of x) are classical, their converses in the course are constructive, and every classical rule is sound for truth tables [attributed]",
+        "In the course's presentation, Lean's own rules are constructive and its library adds the classical principles Classical.em, which gives p or not p, and Classical.byContradiction, which is RAA, and the tactic by_cases splits into the cases A and not A and is classical on an arbitrary proposition [attributed]",
+        "In the course's presentation, Lean's print axioms command lists the axioms a theorem depends on, excluded middle in Lean is a theorem proved from the three axioms Classical.choice, propext, and Quot.sound, taking excluded middle as a hypothesis instead makes the classical step visible in the statement and needs no axiom, and print axioms reports what one proof used rather than what its statement needs [attributed]"
+      ]
+    },
+    {
+      "id": "B7",
+      "title": "Derivations and models",
+      "url": "https://www.leanmath.ai/essentials/learn/b-essentials-derivations-models",
+      "builds_on": [
+        "B1",
+        "B5"
+      ],
+      "claims": [
+        "In the course's presentation, Gamma proves A is a syntactic claim that some derivation of A has its open hypotheses among Gamma, while its semantic counterpart Gamma entails A means every truth assignment that makes every formula in Gamma true also makes A true, and with no hypotheses entailment says A is valid, a tautology [attributed]",
+        "In the course's presentation, a truth table checks an entailment by considering only the rows where every hypothesis is true, and a single assignment that makes every hypothesis true and the conclusion false is a countermodel that shows an entailment fails [attributed]",
+        "In the course's presentation, a first-order model supplies a non-empty domain of objects and an interpretation of each symbol, a formula is true in a model under that interpretation, a universal statement is true when it holds for every element of the domain, and an existential statement when it holds for at least one [attributed]",
+        "In the course's presentation, the order of quantifiers matters, as shown by the course's example where there exists x such that for all y, x is at most y, holds over the natural numbers with the at-most relation but fails over the integers, while for all x there exists y with x at most y holds in both [attributed]",
+        "In the course's presentation, a first-order sentence is valid when it is true in every model, entailment means every model of the hypotheses is a model of the conclusion, a countermodel refutes an entailment, and there is no first-order truth table because there are infinitely many models and an infinite domain cannot be checked element by element [attributed]",
+        "In the course's presentation, on a finite domain in Lean such as Fin 3, a relation is a function to Bool defined by pattern matching, the tactic decide checks a quantified sentence by trying every element, and over Nat Lean finds no Decidable instance for such a statement so decide fails [attributed]"
+      ]
+    },
+    {
+      "id": "B8",
+      "title": "Soundness and completeness",
+      "url": "https://www.leanmath.ai/essentials/learn/b-essentials-soundness-completeness",
+      "builds_on": [
+        "B7",
+        "B6"
+      ],
+      "claims": [
+        "In the course's presentation, a proof system is sound when everything it derives is a logical consequence, so if Gamma proves A then Gamma entails A, and complete when every logical consequence can be derived, so if Gamma entails A then Gamma proves A [attributed]",
+        "In the course's presentation, natural deduction is sound and complete with respect to truth tables, so for propositional logic with finite Gamma, provability and entailment hold for exactly the same Gamma and A, and these are theorems about the proof system, part of metatheory [attributed]",
+        "In the course's presentation, soundness turns a countermodel into a proof that no derivation exists without searching through derivations, and because no assignment makes falsity true, soundness also gives that falsity is not provable, which the course calls consistency of the system [attributed]",
+        "In the course's presentation, completeness turns a truth table into a guarantee that a derivation exists, as with Peirce's law, which is true in all rows of its table and therefore has a derivation even before anyone writes one [attributed]",
+        "In the course's presentation, a system needs both soundness and completeness for provability and entailment to match, and natural deduction without RAA, the intuitionistic system, is still sound for truth tables but not complete for them because the tautology A or not A cannot be derived in it [attributed]",
+        "In the course's presentation, soundness is proved by induction on derivations, from the leaves up, by showing the axiom hyp gives logical consequences and each rule preserves consequence from its premises to its conclusion [attributed]",
+        "In the course's presentation, in Lean provability is formalized as an inductive predicate ProvableFrom with one constructor per rule whose values are derivation trees, entailment is formalized with IsTrue, Satisfies, and Models over PropForm, and the soundness proof is a structurally recursive function over derivation trees that the course reports depends on no axioms [attributed]",
+        "In the course's presentation, completeness is harder than soundness because it must produce a derivation from the fact that a formula is true in every row, one approach searches backward for a derivation and shows a failed search yields an assignment making the formula false, Gödel proved completeness for first-order logic in his 1929 dissertation, and completeness does not make first-order validity decidable because a derivation search may never stop when there is no derivation [attributed]"
+      ]
+    },
+    {
+      "id": "B9",
+      "title": "Curry–Howard: propositions as types",
+      "url": "https://www.leanmath.ai/essentials/learn/b-essentials-curry-howard",
+      "builds_on": [
+        "B4",
+        "B6"
+      ],
+      "claims": [
+        "In the course's presentation, the Curry-Howard correspondence says propositions are types and proofs are programs, so a proposition is read as the type of its proofs and is proved when that type has a value [attributed]",
+        "In the course's presentation, under Curry-Howard implication corresponds to the function type, conjunction to the product type whose values are pairs, disjunction to the sum type whose values are tagged as left or right, falsity to the Empty type which has no values, and truth to the Unit type which has exactly one value [attributed]",
+        "In the course's presentation, under Curry-Howard the introduction rules build values and the elimination rules use them, with implication introduction as fun, implication elimination as application, conjunction elimination taking a component of a pair, disjunction elimination as a case split on the tag, falsity elimination as a function out of a type with no values, and checking a proof becomes checking that a program has its type [attributed]",
+        "In the course's presentation, in Lean Prop is the type of propositions and Type is the type of ordinary data types, Lean defines conjunction, disjunction, and falsity as inductive types in Prop with exactly the shape of their product, sum, and Empty counterparts in Type, implication is the shared function type itself, and Lean does not mix the two families [attributed]",
+        "In the course's presentation, one term can be read both as a proof and as a program, so the proof that conjunction is symmetric has the same shape as a function swapping a pair's components, a proof by cases on a disjunction and a definition by cases on a sum are the same match with different constructor names, and False.elim and Empty.elim play the same role [attributed]",
+        "In the course's presentation, simplifying a proof by cutting out an introduction followed immediately by an elimination corresponds to running a program, because the program-side detour of building a pair and then taking a component computes to that component [attributed]",
+        "In the course's presentation, the Curry-Howard table reads each connective constructively, so the correspondence is with intuitionistic logic, excluded middle has no program because such a program would decide every proposition, and Lean's Classical.em is proved from axioms, an axiom being a constant with no program behind it [attributed]",
+        "In the course's presentation, Lean only checks a proof and cannot evaluate one because proofs are not computationally relevant, a definition by cases on a proof of a disjunction may only produce another proof and never data since the data would reveal which constructor built the proof, and a definition that uses the choice principle to produce data must be marked noncomputable [attributed]"
+      ]
+    }
+  ]
+}

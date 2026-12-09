@@ -1,0 +1,179 @@
+{
+  "section": "A",
+  "section_title": "Programming in Lean",
+  "lessons": [
+    {
+      "id": "A1",
+      "title": "Expressions and evaluation",
+      "url": "https://www.leanmath.ai/essentials/learn/a-essentials-expressions-evaluation",
+      "builds_on": [],
+      "claims": [
+        "A Lean program is an expression, and running it means evaluating it: replacing parts by their values until only a value is left [attributed]",
+        "A name in Lean, once given a value, keeps it, and evaluating changes nothing else [attributed]",
+        "In Lean, `#eval` before an expression asks Lean for its value [attributed]",
+        "Function application in Lean is written without brackets or commas: the function followed by its arguments separated by spaces, and an argument that is itself a call needs brackets and is evaluated first [attributed]",
+        "In Lean, `if c then a else b` is an expression whose value is a when the condition c is true and b when it is false [attributed]",
+        "In Lean, text after `--` is a comment, which Lean ignores [attributed]",
+        "In Lean, a partially applied function such as `String.append` given only one of its two arguments cannot be displayed by `#eval`, because Lean cannot display a function [attributed]"
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Types",
+      "url": "https://www.leanmath.ai/essentials/learn/a-essentials-types",
+      "builds_on": [
+        "A1"
+      ],
+      "claims": [
+        "Before Lean evaluates an expression, it works out its type, and Lean refuses an expression that has no type [attributed]",
+        "In Lean, `#check` reports an expression's type without evaluating it, written `e : T`, which is a typing judgment [attributed]",
+        "In Lean, `Nat` is the type of the natural numbers, `Int` the integers including negative ones, `String` text in double quotes, and `Bool` the values true and false [attributed]",
+        "A type ascription `(e : T)` in Lean chooses the type, which decides what operations do: subtraction on Nat stops at zero, so `(1 - 2 : Nat)` is 0 while `(1 - 2 : Int)` is -1 [attributed]",
+        "In Lean, both branches of an `if` must have one type, which is the type of the whole `if` [attributed]",
+        "When an argument has the wrong type, Lean reports an application type mismatch naming the argument, its type, and the expected type, and it checks the rest of the expression with a placeholder `sorry` in place of the bad argument [attributed]"
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Functions as values",
+      "url": "https://www.leanmath.ai/essentials/learn/a-essentials-functions-as-values",
+      "builds_on": [
+        "A2"
+      ],
+      "claims": [
+        "In Lean, a function is a value: it has a type, it can be named, and it can be the argument of another function [attributed]",
+        "`def` in Lean names a value; a function definition lists its parameters each with its type, then its result type, then its body after `:=`, and a name can be used only after its definition [attributed]",
+        "To evaluate a call, Lean evaluates the arguments, puts each in place of its parameter in the body, and evaluates the body [attributed]",
+        "Function types in Lean use the arrow, which groups to the right: `Nat → Nat → Nat` means `Nat → (Nat → Nat)` [attributed]",
+        "Every Lean function takes exactly one argument: a function with several parameters returns a function expecting the next argument, which is currying, and giving a function only some of its arguments is partial application [attributed]",
+        "A higher-order function in Lean is a function that takes or returns a function [attributed]"
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Lambda, binding and substitution",
+      "url": "https://www.leanmath.ai/essentials/learn/a-essentials-lambda-binding-substitution",
+      "builds_on": [
+        "A3"
+      ],
+      "claims": [
+        "A lambda expression in Lean is written with `fun`: the keyword, a parameter, `=>`, and the body; Lean also accepts `λ` for `fun`, and `(· + 1)` is shorthand for `fun x => x + 1` [attributed]",
+        "In `fun y => x + y`, the variable y is bound by the `fun` and stands for the argument, while x is free and gets its value from outside [attributed]",
+        "Renaming a bound variable in Lean does not change the function: such renamings are α-equivalent, provided the new name is not already used, while a free variable's name does matter [attributed]",
+        "Applying `fun x => b` to `a` is β-reduction: Lean puts `a` in place of each free occurrence of `x` in `b`, then evaluates the result [attributed]",
+        "Substitution in Lean replaces only free occurrences of the variable, and the replacement goes in as a whole, keeping its brackets [attributed]",
+        "Capture is the error where a substituted value's free variable is caught by an inner binder of the same name; the fix is to rename the bound variable to a fresh name before substituting [attributed]",
+        "Inside Lean, a bound variable is represented as a de Bruijn index, a number counting the binders up to its own `fun`, so there are no names to capture [attributed]"
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Structures and immutable data",
+      "url": "https://www.leanmath.ai/essentials/learn/a-essentials-immutable-data-structures",
+      "builds_on": [
+        "A3"
+      ],
+      "claims": [
+        "A structure in Lean packages several values into one value of a new type, and each line under `where` declares a field with a name and a type [attributed]",
+        "A structure type in Lean is new in a strong sense: another structure with the same fields is a different type, and a function expecting one rejects the other's values [attributed]",
+        "A structure instance in Lean gives each field a value between braces, and Lean must know which structure the braces build, from the expected type or written inside the braces [attributed]",
+        "Declaring a structure in Lean introduces a constructor, by default named with `.mk`, that takes the fields in declaration order, and one accessor function per field; a constructor only gathers the data and cannot run code [attributed]",
+        "Dot notation in Lean is a function call: when `e` has type `T`, `e.f` calls `T.f` with `e` as its argument of type `T` [attributed]",
+        "A structure update such as `{ p with x := 0 }` in Lean builds a new value whose listed fields change and whose other fields come from `p`; it does not modify the existing value [attributed]",
+        "Every value in Lean is immutable: once built it never changes, so an unchanged field of a new value can refer to the old value's field instead of copying it [attributed]"
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Algebraic data types and pattern matching",
+      "url": "https://www.leanmath.ai/essentials/learn/a-essentials-algebraic-data-types-pattern-matching",
+      "builds_on": [
+        "A5"
+      ],
+      "claims": [
+        "An inductive datatype in Lean declares a choice between alternatives: each line starting with `|` declares a constructor, one way to build a value of the type, and every value is built by exactly one of them [attributed]",
+        "Constructors in Lean can carry data declared like a function's parameters; Lean's library defines Nat with constructors `zero` and `succ`, where `succ n` is the successor n + 1 [attributed]",
+        "A structure is a product type and a datatype with alternatives is a sum type; such types are called algebraic datatypes, and a structure is a datatype with a single constructor [attributed]",
+        "Pattern matching in Lean with `match ... with` takes the branch whose pattern fits the constructor that built the argument; a branch can name the data a constructor carries, or write `_` to match anything and name nothing [attributed]",
+        "Lean checks that a `match` covers every constructor and lists the missing cases otherwise; this check is exhaustiveness, and branches are tried in order with the first that fits taken [attributed]",
+        "In Lean, `Option Nat` has two constructors, `none` for a missing answer and `some n` for the number n, and a caller that matches on an Option must also say what to do for `none` [attributed]",
+        "By convention in Lean, a function name ending in `?` returns an `Option` [attributed]"
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "Polymorphism",
+      "url": "https://www.leanmath.ai/essentials/learn/a-essentials-polymorphism",
+      "builds_on": [
+        "A6"
+      ],
+      "claims": [
+        "Polymorphism in Lean lets a datatype or a function take a type as an argument, so that one definition works for every type [attributed]",
+        "A type parameter such as `(α : Type)` is written after a structure's or function's name, and `Type` is the type of types [attributed]",
+        "A parameter in curly braces in Lean is implicit: callers leave it out and Lean infers it from the other arguments, and `@` before a name makes the implicit parameters explicit again [attributed]",
+        "Lean's library defines `List α` inductively with constructors `nil`, the empty list, and `cons`, an entry followed by a shorter list, written `[]` and `x :: xs` [attributed]",
+        "In Lean, a pair `(a, b)` has type `Prod α β`, written `α × β`, and `Prod` is a structure with fields `fst` and `snd` [attributed]",
+        "In Lean, `Sum α β`, written `α ⊕ β`, holds either a value of type α built by `Sum.inl` or a value of type β built by `Sum.inr` [attributed]",
+        "Patterns in Lean nest: a constructor pattern can appear inside another pattern [attributed]"
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "Recursion and termination",
+      "url": "https://www.leanmath.ai/essentials/learn/a-essentials-recursion-termination",
+      "builds_on": [
+        "A7"
+      ],
+      "claims": [
+        "Lean accepts a recursive definition only if it stops, because definitions take part in proofs: a non-terminating definition would let a false equation such as 0 = 1 be proved [attributed]",
+        "Structural recursion in Lean is a recursive call on a piece of the argument exposed by a pattern, such as the rest of a list; each call gets a smaller argument, so the calls reach the base case, and Lean accepts it unaided [attributed]",
+        "When structural recursion fails, Lean tries well-founded recursion: it looks for a measure, a natural number computed from the arguments that gets smaller at every call [attributed]",
+        "A `termination_by` line after a Lean definition states the measure explicitly, and Lean checks that the measure decreases at every call [attributed]",
+        "A definition by well-founded recursion in Lean is irreducible: `#eval` computes it, but `rfl` does not unfold it, unless it is unsealed with `unseal` [attributed]",
+        "An accumulator in Lean is an extra argument that carries the result so far, so no work is left waiting for the recursive calls to return [attributed]",
+        "A recursive call in tail position in Lean is compiled into a loop, which runs in constant stack space [attributed]",
+        "In Lean, an `if` condition can be a proposition such as `k = 0` when Lean can decide it, as it can for equality and comparisons of natural numbers [attributed]"
+      ]
+    },
+    {
+      "id": "A9",
+      "title": "Type classes",
+      "url": "https://www.leanmath.ai/essentials/learn/a-essentials-type-classes",
+      "builds_on": [
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "claims": [
+        "A type class in Lean names some operations, called its methods; an instance gives their code for one type, and when an operation is used Lean finds the instance that fits [attributed]",
+        "A class in Lean is declared like a structure, with `class` in place of `structure`, and an instance is a value of the class type for a given type [attributed]",
+        "Class methods in Lean take an instance-implicit argument, written with square brackets such as `[self : Plus α]`, which the caller does not pass: Lean searches the declared instances for one of the needed type, which is instance search [attributed]",
+        "The Lean error 'failed to synthesize instance of type class' always means instance search found no instance, and the error names the class and type that need one [attributed]",
+        "In Lean, `x + y` means `HAdd.hAdd x y`, and the library turns any instance of the simpler `Add α` into an `HAdd α α α`, so one instance is enough to overload `+` for a type; the other operators work the same way through their own classes [attributed]",
+        "Numerals in Lean are overloaded through the `OfNat` class, which takes a type and a number as arguments, so an instance can say which numbers make sense for that type [attributed]",
+        "Instance search in Lean runs during elaboration and its result becomes part of the elaborated term; search goes by the instance's type, never by its name, and it is recursive, because an instance can itself ask for instances [attributed]",
+        "When several instances of a class for one type fit in Lean, Lean tries the most recently declared first, unless they were given priorities [attributed]"
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "Effects and monads",
+      "url": "https://www.leanmath.ai/essentials/learn/a-essentials-effects-monads",
+      "builds_on": [
+        "A9",
+        "A8",
+        "A6"
+      ],
+      "claims": [
+        "A Lean function only computes its result from its arguments: it cannot change an outside variable, and Lean has no built-in exceptions, so effects such as failure are encoded as ordinary values of types such as `Option`, and even input and output go through a type, `IO` [attributed]",
+        "Chaining Option computations by hand adds a level of `match` at every step whose `none` branch propagates the failure; the library's `bind`, written `>>=`, factors that repeated check out [attributed]",
+        "For `Option`, `opt >>= next` returns `none` at once if opt is `none` and otherwise passes the value inside `some` to next; `pure n` is a value with no failure, which for `Option` means `some n` [attributed]",
+        "Lean's `Except ε α` carries either an error of type ε, built by `Except.error`, or a result, built by `Except.ok`, and `>>=` stops at the first error and passes it on unchanged [attributed]",
+        "A monad, as the course defines it, is an API with a type that wraps a result, `pure` for a value with no effect, and `>>=` to sequence steps, where each monad encodes one kind of effect; Lean makes `Monad` a type class, so `pure` and `>>=` are overloaded [attributed]",
+        "In Lean's `do` notation, `let v ← e` runs `e` and names its value `v`, while `let v := e` only names the value of `e` with no effect; Lean translates a `do` block back into the `>>=` version line by line [attributed]",
+        "In Lean, `(← e)` runs `e` where a value is needed, inside a larger expression [attributed]",
+        "Lean's `StateM σ α` simulates a variable of type σ as a function from its current value to a result and the new value, with `get` to read it and `set` to replace it; nothing is mutated, because `>>=` passes each step's new value to the next [attributed]"
+      ]
+    }
+  ]
+}
