@@ -1,0 +1,73 @@
+# Lean vs Mere — the comparison book
+
+This book files the Lean–Mere comparison of record (COMPARISON.md in wbic16/mere) as Mere claims: every comparative claim the table makes stands here with one status and one basis, and the kernel validates the book that carries them. The comparison's checked form is its legible form — which is one of its own claims.
+
+Figures measured fresh are filed verified, with the measurement named in the scroll. Figures from the record are filed attributed, with the source named. Nothing here was measured by installing Lean: it is exiled, and no claim in this book required resurrecting it.
+# The checked form is the book
+
+Mere's checked form is the book itself: plain phext text. The bytes the kernel validates are the bytes the reader reads — there is no second, binary artifact standing between the claim and its check. Verified by construction and by every run: the kernel's input line names the same file a human opens.
+# Time to validate, measured fresh
+
+Measured 2026-12-08 with the release kernel built from wbic16/mere at HEAD 9c2a208 (binary 606,352 bytes), on the hatch VM: genesis.phext (10,955 bytes, 9 claims) validated in 0.152 ms; variants.phext (42,453 bytes, 27 claims) in 0.372 ms; research.phext (6,860,576 bytes, 2,940 claims) in 48.358 ms. Repeat runs: genesis 0.14–0.81 ms, research.phext 58–80 ms.
+# The kernel is small enough to read
+
+The Mere kernel is 1,441 lines of Rust (src/main.rs, 54,519 bytes) with exactly two external dependencies — libphext and xxhash-rust; Cargo.lock resolves three packages total, the third being mere itself. Counted fresh on 2026-12-08 from the repository at HEAD 9c2a208. A competent reader can read the whole validator entire, which is the point: the checker is itself checkable.
+# Bytes per claim, production book
+
+Mere's production book, research.phext, carried 2,940 entered claims in 6,860,576 bytes at measurement on 2026-12-08 (sha256 1e0f67fd…): 2,334 bytes per claim, all-in — bookkeeping, prose, and receipts included, no shadow artifact.
+# The legibility budget, enforced
+
+The kernel prints a legibility line on every validation: largest claim scroll, and the count over the 4,096-byte page budget. Measured fresh 2026-12-08: genesis.phext's largest claim scroll is 1,710 bytes, with 0 of 9 claim scrolls over budget. The same line indicts the parent corpus first — research.phext's largest claim scroll is 433,610 bytes, 129 over budget — and the indictment stands in the open, in the run output.
+# Drift detection is a standing gate
+
+TLUF EV-1 check + preserve is the standing filing gate on Mere's parent corpus, and it catches silent rewrites in real filings: 26 silent-rewrite violations at Paper 125 (2026-12-06) and 15 at Paper 127 (2026-12-07), each restored and re-run to ACCURATE. The attestations stand in ~/workspace/tluf-solver/ATTESTATIONS.md; a failed run is kept on the record, never deleted.
+# What Mere does not do
+
+Mere does not check derivations. The kernel checks bookkeeping — one status per claim, basis legality, receipt binding, preservation across edits — and the reader checks the argument. Lean does check derivations, and that is its real strength; this book records the strength and the scope line side by side, because the honesty is the contrast.
+# A standing, not a bit
+
+Mere's verdict on a claim is a standing: exactly one of True, False, Unknown, Fiction, carried on one of eight basis codes that constrain which status an entry may hold. Unknown is a first-class state — recorded, not settled — where Lean's one-bit verdict has no honest place to put a claim it cannot yet judge.
+# Lean's checked form is binary
+
+Lean's checked form is the olean: a binary object file no human can read. The legible source is not the checked form — what you read is not what was checked. Attributed: the EE 2124 comparison of record (MOAT workstream, 2026-12-06).
+# Bytes per declaration, the record comparison
+
+The EE 2124 comparison of record (MOAT workstream, 2026-12-06): Lean/Mathlib all-in at 96,102 bytes per declaration — Mathlib at 97 MB of source, 2,293,877 lines, roughly 6 GiB of oleans — against Mere at 610 bytes per claim on the minimal test book (2,440 bytes, 4 claims): 158x. Attributed to that record; Mere's production figure stands separately at 1.2.4, measured fresh.
+# Lean's kernel has accepted false proofs
+
+The binary kernel has accepted false proofs: Lean issues #14806, #14807, and #14838; CVE-2026-72711; CVE-2026-72844. Attributed: the exile record — the same findings stand in genesis.phext at 1.1.1/1.1.1/1.2.5 and in MEMORY.md. A one-bit verdict is only as sound as the kernel behind the bit.
+# No preserve for oleans
+
+No check/preserve equivalent exists for oleans: the artifact is opaque to any such pass, so a drifted statement or an added sorry is invisible to the accept/reject bit. An axiom audit exists, but it is opt-in tooling around the verdict, not the verdict's default surface. Our synthesis, from the artifact's form and the workflow's record.
+# The frame
+
+Lean is binary and Mere is non-binary in three senses. Verdict: one bit against four standings on eight bases. Artifact: a binary checked form against a book that is its own checked form. Trust: all-or-nothing in kernel, toolchain, and axioms against trust distributed across standings, bases, and receipts, with the reader checking the argument. Our synthesis — the organizing claim of COMPARISON.md, held as synthesis, open to a counterexample on any of the three senses.
+# The registry
+
+This section is Mere's registry for comparison.phext: one entry per claim-bearing scroll, rendered as four lists — True, False, Unknown, Fiction — each entry naming its scroll's coordinate, its one-line claim, and its basis.
+
+The section's own pages are not listed in their own lists; a registry cannot list itself without regress. By the standing rule inherited from MOAT, the section's pages are entered by self-entry as True on a stipulation basis: this section is the record rendered, and this scroll is its stipulation. Every scroll outside this section is listed exactly once.
+# Registry: True
+
+- 1.1.1/1.1.1/1.1.1 — This book files the Lean–Mere comparison of record as Mere claims, each with one status and one basis [stipulation]
+- 1.1.1/1.1.1/1.2.1 — Mere's checked form is the book itself: plain phext text; the bytes the kernel validates are the bytes the reader reads [verified]
+- 1.1.1/1.1.1/1.2.2 — Time to validate, measured fresh 2026-12-08: genesis 0.152 ms (9 claims), variants 0.372 ms (27 claims), research.phext 48.358 ms (2,940 claims) [verified]
+- 1.1.1/1.1.1/1.2.3 — The Mere kernel is 1,441 lines of Rust with exactly two external dependencies (libphext, xxhash-rust) [verified]
+- 1.1.1/1.1.1/1.2.4 — Mere's production book carries 2,940 claims in 6,860,576 bytes: 2,334 bytes per claim all-in, measured fresh [verified]
+- 1.1.1/1.1.1/1.2.5 — The kernel enforces a legibility budget: genesis's largest claim scroll is 1,710 bytes, none over the 4,096-byte budget [verified]
+- 1.1.1/1.1.1/1.2.6 — TLUF check + preserve gates the parent corpus and caught silent rewrites in real filings: 26 violations at Paper 125, 15 at Paper 127, both restored and re-run ACCURATE [verified]
+- 1.1.1/1.1.1/1.2.7 — Mere does not check derivations: the kernel checks bookkeeping only, and the reader checks the argument [stipulation]
+- 1.1.1/1.1.1/1.2.8 — Mere's verdict is a standing, not a bit: four statuses constrained by eight basis codes, Unknown first-class [stipulation]
+# Registry: False
+
+The False list stands empty at this book's founding. Nothing filed here has yet been refuted. When a refutation receipt arrives, the claim falls here along a legal edge, with its history kept.
+# Registry: Unknown
+
+- 1.1.1/1.1.1/1.2.9 — Lean's checked form is the olean, a binary object file; the legible source is not the checked form [attributed]
+- 1.1.1/1.1.1/1.2.10 — Lean/Mathlib all-in: 96,102 bytes per declaration against Mere's 610 bytes per claim on the minimal test book (EE 2124 record) [attributed]
+- 1.1.1/1.1.1/1.2.11 — Lean's kernel has accepted false proofs: issues #14806, #14807, #14838; CVE-2026-72711; CVE-2026-72844 [attributed]
+- 1.1.1/1.1.1/1.2.12 — No check/preserve equivalent exists for oleans: statement drift or an added sorry is invisible to the accept/reject bit [synthesis]
+- 1.1.1/1.1.1/1.2.13 — Lean is binary and Mere is non-binary in verdict, artifact, and trust — the frame of this comparison [synthesis]
+# Registry: Fiction
+
+The Fiction list stands empty at this book's founding. No constructions are held here. When exposition needs an invented entity, it will stand here, labeled as what it is.
