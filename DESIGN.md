@@ -94,7 +94,7 @@ from day one: the kernel grows into its laws, never around them.
    dependency is xxhash-rust, for the input fingerprint and receipt
    hashes).
 2. Enumerates the claim scrolls and the registry section.
-3. Runs three checks:
+3. Runs four checks:
    - **one-status** — every scroll outside the registry section is
      entered exactly once; no duplicates, no phantom entries, no
      section page listed in its own lists, and no coordinate
@@ -111,6 +111,14 @@ from day one: the kernel grows into its laws, never around them.
      X, unbound Y`, and the unbound count is the reframing loop's
      work list. (MOAT's corpus carries no pointers yet; hardening
      that invalidated the corpus by fiat would defeat the loop.)
+   - **derivation ledgers** — every ledger scroll (§2.7) is audited:
+     its conclusion stands True [verified] and binds the ledger by
+     receipt; its steps are numbered consecutively from 1; every
+     step names a rule and at least one premise; every claim premise
+     stands True; no step cites forward, itself, the ledger, or its
+     own conclusion. The run prints `derivations: N ledger(s)
+     checked`. The kernel audits the ledger's bookkeeping — never
+     an inference.
 4. Prints a **legibility line**: the largest claim scroll's byte
    size, and how many claim scrolls exceed the house page budget of
    4,096 bytes. A report, not a verdict (§9, class G).
@@ -150,6 +158,80 @@ The output keeps validate mode's shape: TIME TO VALIDATE first, the
 transitions listed, the three laws' verdicts, the verdict last.
 Identity is legal: `mere preserve book.phext book.phext` reads VALID
 with zero transitions.
+
+### 2.7 Derivation ledgers
+
+The comparison of record (COMPARISON.md) concedes Lean its real
+strength: its kernel type-checks derivations. Mere's answer is not a
+type-checker — §6 fixes the honesty boundary: the kernel decides
+bookkeeping, the reader decides arguments. The ledger is the form
+that boundary takes when a proof is filed for audit. The census
+that called for it — every advantage Lean genuinely has, each with
+its native answer or its named gap — is ADVANTAGES.md.
+
+A **derivation ledger** is a scroll carrying one marker line,
+`derivation-for: <coordinate>`, naming the claim it grounds,
+followed by step lines:
+
+```
+step 1 [unfold]: 2 + 2 = 2 + S(S(0)) — from 1.1.1/1.1.1/1.2.1
+step 2 [add-succ]: 2 + S(S(0)) = S(2 + S(0)) — from 1.1.1/1.1.1/1.2.2, step 1
+```
+
+Each step names its rule (a bracketed tag) and its premises: claim
+coordinates, or earlier steps of the same ledger (`step k`, with k
+strictly less than the citing step's number). The premise tail is
+reserved grammar — a step line's last ` — from ` introduces its
+premises, so a statement may carry its own em-dashes.
+
+The kernel's fourth check audits every ledger in the book:
+
+- the conclusion is an entered claim standing True on a verified
+  basis, and its entry's receipt pointer names this ledger scroll
+  (the pointer's hash is receipt binding's verdict, as always);
+- steps are numbered consecutively from 1, and there is at least
+  one;
+- every step names a rule and at least one premise — a step citing
+  nothing is a stipulation in disguise, and stipulations belong in
+  claims, not steps;
+- every claim premise names an entered claim standing True — a step
+  may not consume an Unknown, a False, or a Fiction, and may not
+  cite the ledger itself or its own conclusion;
+- no step cites forward.
+
+What this buys, stated exactly: a derivation filed as a ledger is
+**fully auditable at validation prices**. Every premise the
+argument uses stands in the open, at a coordinate, with a standing
+the kernel has checked; the chain bottoms out at claims the book
+itself holds — stipulations and receipt-grounded claims — because
+nothing else may be cited; and the whole structure re-checks on
+every validation run, in the same milliseconds as the rest of the
+book. An edited ledger breaks its conclusion's receipt; a deleted
+premise scroll breaks totality; a premise whose standing falls
+breaks the ledger on the next run.
+
+What it does not buy, stated as exactly: the kernel never judges an
+inference. A ledger whose steps are bookkeeping-perfect and
+mathematically wrong validates — the wrongness is the reader's to
+catch, and the ledger's service is that the reader's work is small,
+named, and complete: a handful of short steps, each with its rule
+and its grounds in the open, instead of a proof term no human can
+read. Whether the final step's statement matches the conclusion
+claim's statement is likewise the reader's check; the two texts
+stand adjacent in the book, and both are short. This is §9 class
+G's territory — a readable artifact that is still not a proof — and
+the ledger narrows it without closing it: bulk is now per-step and
+addressable, but no mechanical test distinguishes a sound step from
+a confident one.
+
+House style, beyond the kernel's reach: cite conclusions, not
+ledgers. A later derivation consumes the claim a ledger grounded,
+by its coordinate — never the ledger scroll itself. The ledger is
+evidence, and evidence is what receipts are for.
+
+The worked form lives in `advantages.phext`: two ledgers — the
+second consuming the first's conclusion — and a computation
+receipt, exercised end to end and validated by the kernel above.
 
 ## 3. Time to validate
 
@@ -284,6 +366,14 @@ was built around the state they cannot represent.
 - **2026-12-06** — the hardening leg: preserve mode (laws 5–7),
   receipt binding, the legibility budget report, and the red book —
   the adversarial fixture corpus of §9.
+- **2026-12-08** — the comparison of record (COMPARISON.md,
+  comparison.phext): Lean binary in verdict, artifact, and trust;
+  Mere non-binary in the same three senses — with derivation
+  checking conceded to Lean, plainly.
+- **2026-12-08** — the advantages leg: the census of Lean's genuine
+  advantages (ADVANTAGES.md), each answered by a phext-native
+  replacement or named unanswered; the derivation ledger (§2.7)
+  added as the kernel's fourth check, exercised in advantages.phext.
 
 ## 9. Hardening — the threat model
 
@@ -385,7 +475,10 @@ receipt whose re-check costs more than the validation budget is a
 claim nobody holds) are future work, named here. The gate of §4
 says an unreadable artifact is not a proof; class G is the attack
 that is readable and still not a proof, and Mere does not yet
-decide it.
+decide it. The derivation ledger (§2.7) gives step structure a
+mechanical skeleton — every step enumerable, every premise named
+and standing-checked — which makes bulk visible per step; it does
+not judge the steps, and class G stands open over it.
 
 The red book (`tests/red-book.phext`, built from
 `tests/red-source.json`) carries one attack per single-book class,

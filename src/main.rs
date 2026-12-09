@@ -7,7 +7,7 @@
 //!   mere <phext>                     validate one book
 //!   mere preserve <before> <after>   decide a pair of books (laws 5–7)
 //!
-//! Validate mode runs three checks:
+//! Validate mode runs four checks:
 //!
 //!   1. one-status      — every scroll outside the registry section is
 //!                        entered exactly once across the four lists
@@ -29,6 +29,19 @@
 //!                        counted (receipts: bound X, unbound Y), not
 //!                        failed: the parent corpus carries no pointers
 //!                        yet, and it must still validate.
+//!   4. derivation        — a scroll carrying a `derivation-for:
+//!      ledgers              <coordinate>` line is a ledger: a proof
+//!                        filed as a step list, each step naming its
+//!                        rule and its premises. The kernel checks the
+//!                        ledger's bookkeeping — the conclusion stands
+//!                        True [verified] and binds the ledger by
+//!                        receipt; steps are numbered consecutively;
+//!                        every claim premise stands True; no step
+//!                        cites forward, itself, the ledger, or its
+//!                        own conclusion. Whether a step's inference
+//!                        is sound is the reader's work, as with any
+//!                        receipt's contents; the ledger's service is
+//!                        that the work is small, named, and complete.
 //!
 //! Preserve mode decides laws 5–7 on a pair of individually valid
 //! books: no deletions (a claim scroll or entry present before and
@@ -139,6 +152,7 @@ struct Report {
     counts: [(Status, usize); 4],
     receipts_bound: usize,
     receipts_unbound: usize,
+    derivations: usize,
     legibility_largest: usize,
     legibility_oversized: usize,
     violations: Vec<Violation>,
@@ -513,6 +527,228 @@ fn receipt_defect_kind(entry: &Entry, book: &Book) -> &'static str {
 }
 
 // ---------------------------------------------------------------------------
+// Derivation ledgers (check 4). A scroll outside the registry section
+// whose text carries a `derivation-for: <coordinate>` line is a ledger:
+// a proof filed as an auditable step list. The step grammar:
+//
+//   derivation-for: <coordinate of the conclusion claim>
+//
+//   step 1 [rule]: <statement> — from <premise>, <premise>, ...
+//   step 2 [rule]: <statement> — from <premise>, step 1
+//
+// A premise is a claim coordinate or an earlier step of the same
+// ledger. The kernel checks the ledger's bookkeeping only — never an
+// inference. See the header comment and DESIGN.md §2.7.
+// ---------------------------------------------------------------------------
+
+/// Parse one step line: "step <n> [<rule>]: <statement> — from
+/// <premises>". Returns (n, premises); the rule and the statement are
+/// the reader's — the kernel needs the number and the premise list.
+fn parse_step_line(line: &str) -> Option<(usize, Vec<String>)> {
+    let rest = line.strip_prefix("step ")?;
+    let (num, rest) = rest.split_once(' ')?;
+    let n: usize = num.parse().ok()?;
+    if n == 0 {
+        return None;
+    }
+    let rest = rest.strip_prefix('[')?;
+    let (rule, rest) = rest.split_once("]: ")?;
+    if rule.is_empty()
+        || !rule
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+    {
+        return None;
+    }
+    // The premise tail is reserved grammar: the statement may carry
+    // its own em-dashes, so the split takes the last " — from ".
+    let (statement, tail) = rest.rsplit_once(" — from ")?;
+    if statement.trim().is_empty() {
+        return None;
+    }
+    let premises: Vec<String> = tail.split(", ").map(|p| p.trim().to_string()).collect();
+    if premises.iter().any(|p| p.is_empty()) {
+        return None;
+    }
+    Some((n, premises))
+}
+
+/// The ledger check: every ledger in the book, audited. Returns the
+/// number of ledgers found and their violations.
+fn check_ledgers(book: &Book, section_prefix: &str) -> (usize, Vec<Violation>) {
+    let mut ledgers = 0usize;
+    let mut violations: Vec<Violation> = Vec::new();
+    for coord in &book.order {
+        if coord.starts_with(section_prefix) {
+            continue;
+        }
+        let text = &book.texts[coord];
+        let markers: Vec<&str> = text
+            .lines()
+            .filter(|l| l.starts_with("derivation-for:"))
+            .collect();
+        if markers.is_empty() {
+            continue;
+        }
+        let mut push = |kind: &'static str, detail: String| {
+            violations.push(Violation {
+                coord: coord.clone(),
+                check: "derivation-ledgers",
+                kind,
+                detail,
+            });
+        };
+        if markers.len() > 1 {
+            push(
+                "ledger-malformed",
+                "the scroll carries more than one derivation-for line; \
+                 a ledger grounds exactly one conclusion"
+                    .to_string(),
+            );
+            continue;
+        }
+        let target = markers[0]
+            .strip_prefix("derivation-for:")
+            .unwrap_or("")
+            .trim();
+        if !is_coordinate_token(target) {
+            push(
+                "ledger-malformed",
+                format!("the derivation-for line names '{target}', which is not a coordinate"),
+            );
+            continue;
+        }
+        ledgers += 1;
+
+        // The conclusion: an entered claim standing True on a verified
+        // basis, binding this ledger by its receipt pointer. (Whether
+        // the pointer's hash binds is receipt binding's verdict.)
+        match book.entries.get(target) {
+            None => push(
+                "ledger-missing-conclusion",
+                format!("the ledger grounds {target}, which carries no registry entry"),
+            ),
+            Some(entry) => {
+                if entry.status != Status::True || entry.basis.as_deref() != Some("verified") {
+                    push(
+                        "ledger-conclusion-not-verified",
+                        format!(
+                            "the ledger grounds {target}, which stands {} on basis {}; \
+                             a ledger grounds a claim standing True [verified]",
+                            entry.status.name(),
+                            entry.basis.as_deref().unwrap_or("none")
+                        ),
+                    );
+                }
+                match &entry.receipt {
+                    Some(r) if r.coord == *coord => {}
+                    Some(r) => push(
+                        "ledger-unbound-conclusion",
+                        format!(
+                            "the ledger grounds {target}, whose receipt names {}, not this ledger",
+                            r.coord
+                        ),
+                    ),
+                    None => push(
+                        "ledger-unbound-conclusion",
+                        format!(
+                            "the ledger grounds {target}, whose entry carries no \
+                             receipt pointer naming this ledger"
+                        ),
+                    ),
+                }
+            }
+        }
+
+        // The steps: consecutive numbering, every premise consumable.
+        let mut expected = 1usize;
+        let mut saw_step = false;
+        for line in text.lines() {
+            if !line.starts_with("step ") {
+                continue;
+            }
+            saw_step = true;
+            let Some((n, premises)) = parse_step_line(line) else {
+                push(
+                    "ledger-malformed",
+                    format!("a step line does not parse: '{line}'"),
+                );
+                continue;
+            };
+            if n != expected {
+                push(
+                    "ledger-step-numbering",
+                    format!(
+                        "step {n} stands where step {expected} belongs; \
+                         steps are numbered consecutively from 1"
+                    ),
+                );
+            }
+            expected = n + 1;
+            for premise in &premises {
+                if is_coordinate_token(premise) {
+                    if premise == coord || premise == target {
+                        push(
+                            "ledger-forward-citation",
+                            format!(
+                                "step {n} cites {premise}, the ledger itself or its own \
+                                 conclusion; a derivation may not rest on what it proves"
+                            ),
+                        );
+                    } else {
+                        match book.entries.get(premise) {
+                            None => push(
+                                "ledger-premise-missing",
+                                format!(
+                                    "step {n} cites {premise}, which is not an entered claim of this book"
+                                ),
+                            ),
+                            Some(pe) if pe.status != Status::True => push(
+                                "ledger-premise-not-consumable",
+                                format!(
+                                    "step {n} cites {premise}, which stands {}; \
+                                     a step may consume only premises standing True",
+                                    pe.status.name()
+                                ),
+                            ),
+                            _ => {}
+                        }
+                    }
+                } else if let Some(k) = premise
+                    .strip_prefix("step ")
+                    .and_then(|s| s.parse::<usize>().ok())
+                {
+                    if k == 0 || k >= n {
+                        push(
+                            "ledger-forward-citation",
+                            format!(
+                                "step {n} cites step {k}; a step may cite only strictly earlier steps"
+                            ),
+                        );
+                    }
+                } else {
+                    push(
+                        "ledger-malformed",
+                        format!(
+                            "step {n} names a premise '{premise}' that is neither \
+                             a coordinate nor an earlier step"
+                        ),
+                    );
+                }
+            }
+        }
+        if !saw_step {
+            push(
+                "ledger-malformed",
+                "the ledger carries no steps; a derivation with no steps grounds nothing"
+                    .to_string(),
+            );
+        }
+    }
+    (ledgers, violations)
+}
+
+// ---------------------------------------------------------------------------
 // Validate mode: the full single-book discipline.
 // ---------------------------------------------------------------------------
 
@@ -578,6 +814,10 @@ fn validate(doc: &str, section_prefix: &str) -> Report {
         }
     }
 
+    // Check 4 (derivation ledgers): every ledger's bookkeeping.
+    let (derivations, ledger_violations) = check_ledgers(&book, section_prefix);
+    violations.extend(ledger_violations);
+
     // The legibility report: claim scrolls only, bytes as they stand.
     let mut legibility_largest = 0usize;
     let mut legibility_oversized = 0usize;
@@ -609,6 +849,7 @@ fn validate(doc: &str, section_prefix: &str) -> Report {
         counts,
         receipts_bound,
         receipts_unbound,
+        derivations,
         legibility_largest,
         legibility_oversized,
         violations,
@@ -813,15 +1054,17 @@ fn run_validate(path: &str, section_prefix: &str) -> std::process::ExitCode {
         "receipts: bound {}, unbound {}",
         report.receipts_bound, report.receipts_unbound
     );
+    println!("derivations: {} ledger(s) checked", report.derivations);
     println!(
         "legibility: largest claim scroll {} bytes; {} claim scroll(s) over {} bytes",
         report.legibility_largest, report.legibility_oversized, PAGE_BUDGET
     );
     println!(
-        "checks: one-status {}; basis-legality {}; receipt-binding {}",
+        "checks: one-status {}; basis-legality {}; receipt-binding {}; derivation-ledgers {}",
         if report.check_failed("one-status") { "FAIL" } else { "PASS" },
         if report.check_failed("basis-legality") { "FAIL" } else { "PASS" },
         if report.check_failed("receipt-binding") { "FAIL" } else { "PASS" },
+        if report.check_failed("derivation-ledgers") { "FAIL" } else { "PASS" },
     );
     if report.valid() {
         println!("verdict: VALID");
@@ -1437,5 +1680,144 @@ mod tests {
             "violations: {:?}",
             p.violations
         );
+    }
+
+    // -- Derivation ledgers ----------------------------------------------
+
+    /// A book whose claim C (1.1.1/1.1.1/1.1.3) is grounded by a ledger
+    /// scroll (1.1.1/1.1.1/1.1.4) consuming two stipulated premises, A
+    /// and B. The token LEDGERHASH in the True list is replaced by the
+    /// ledger text's hash, the way a real filing binds the receipt.
+    fn ledger_book(ledger: &str, true_list: &str, unknown_list: &str) -> String {
+        let hash = format!("{:016x}", xxh64(ledger.as_bytes(), 0));
+        let true_list = true_list.replace("LEDGERHASH", &hash);
+        let mut s = String::new();
+        s.push_str("# Claim A\n\nThe numerals stand as defined.\n");
+        s.push(SCROLL);
+        s.push_str("# Claim B\n\nThe addition laws stand as stipulated.\n");
+        s.push(SCROLL);
+        s.push_str("# Claim C\n\n2 + 2 = 4.\n");
+        s.push(SCROLL);
+        s.push_str(ledger);
+        s.push(SECTION);
+        s.push(SECTION);
+        s.push(SECTION);
+        s.push_str("# The registry\n\nDefined here.\n");
+        s.push(SCROLL);
+        s.push_str(&true_list);
+        s.push(SCROLL);
+        s.push_str("# Registry: False\n\nNone.\n");
+        s.push(SCROLL);
+        s.push_str(unknown_list);
+        s.push(SCROLL);
+        s.push_str("# Registry: Fiction\n\nNone.\n");
+        s
+    }
+
+    const GOOD_LEDGER: &str = "# Derivation: claim C\n\nderivation-for: 1.1.1/1.1.1/1.1.3\n\nstep 1 [unfold]: 2 + 2 = 2 + S(S(0)) — from 1.1.1/1.1.1/1.1.1\nstep 2 [add-succ]: 2 + S(S(0)) = S(2 + S(0)) — from 1.1.1/1.1.1/1.1.2, step 1\nstep 3 [add-succ]: S(2 + S(0)) = S(S(2 + 0)) — from 1.1.1/1.1.1/1.1.2, step 2\nstep 4 [add-zero]: S(S(2 + 0)) = S(S(2)) — from 1.1.1/1.1.1/1.1.2, step 3\nstep 5 [fold]: S(S(2)) = 4 — from 1.1.1/1.1.1/1.1.1, step 4\n";
+
+    const NO_UNKNOWN: &str = "# Registry: Unknown\n\nNone entered.\n";
+
+    fn bound_true_list() -> String {
+        "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n- 1.1.1/1.1.1/1.1.2 — Claim B stands [stipulation]\n- 1.1.1/1.1.1/1.1.3 — Claim C stands [verified] [receipt 1.1.1/1.1.1/1.1.4 xxh64:LEDGERHASH]\n- 1.1.1/1.1.1/1.1.4 — The derivation ledger for claim C [verified]\n".to_string()
+    }
+
+    #[test]
+    fn valid_ledger_validates() {
+        let r = validate(&ledger_book(GOOD_LEDGER, &bound_true_list(), NO_UNKNOWN), PREFIX);
+        assert!(r.valid(), "violations: {:?}", r.violations);
+        assert_eq!(r.derivations, 1);
+        assert_eq!(r.receipts_bound, 1);
+        assert!(!r.check_failed("derivation-ledgers"));
+    }
+
+    #[test]
+    fn ledger_premise_not_consumable_fails() {
+        // Claim B stands Unknown [attributed]; the ledger's steps cite
+        // it as a premise, and a step may consume only True premises.
+        let true_list = "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n- 1.1.1/1.1.1/1.1.3 — Claim C stands [verified] [receipt 1.1.1/1.1.1/1.1.4 xxh64:LEDGERHASH]\n- 1.1.1/1.1.1/1.1.4 — The derivation ledger for claim C [verified]\n";
+        let unknown_list = "# Registry: Unknown\n\n- 1.1.1/1.1.1/1.1.2 — Claim B is asserted [attributed]\n";
+        let r = validate(&ledger_book(GOOD_LEDGER, true_list, unknown_list), PREFIX);
+        assert!(!r.valid());
+        assert!(r.check_failed("derivation-ledgers"));
+        assert!(r
+            .violations
+            .iter()
+            .any(|v| v.kind == "ledger-premise-not-consumable" && v.coord == "1.1.1/1.1.1/1.1.4"));
+    }
+
+    #[test]
+    fn ledger_premise_missing_fails() {
+        let ledger = GOOD_LEDGER.replace(
+            "step 1 [unfold]: 2 + 2 = 2 + S(S(0)) — from 1.1.1/1.1.1/1.1.1",
+            "step 1 [unfold]: 2 + 2 = 2 + S(S(0)) — from 1.1.1/1.1.1/1.9.9",
+        );
+        let r = validate(&ledger_book(&ledger, &bound_true_list(), NO_UNKNOWN), PREFIX);
+        assert!(!r.valid());
+        assert!(r
+            .violations
+            .iter()
+            .any(|v| v.kind == "ledger-premise-missing"));
+    }
+
+    #[test]
+    fn ledger_forward_citation_fails() {
+        // Step 1 rests on step 2: the chain cites forward.
+        let ledger = "# Derivation: claim C\n\nderivation-for: 1.1.1/1.1.1/1.1.3\n\nstep 1 [unfold]: 2 + 2 = 2 + S(S(0)) — from step 2\nstep 2 [fold]: S(S(2)) = 4 — from 1.1.1/1.1.1/1.1.1, step 1\n";
+        let r = validate(&ledger_book(ledger, &bound_true_list(), NO_UNKNOWN), PREFIX);
+        assert!(!r.valid());
+        assert!(r
+            .violations
+            .iter()
+            .any(|v| v.kind == "ledger-forward-citation"));
+    }
+
+    #[test]
+    fn ledger_step_numbering_fails() {
+        // Steps numbered 1, 3: the gap is a bookkeeping break — a
+        // reader cannot tell whether a step was lost or invented.
+        let ledger = "# Derivation: claim C\n\nderivation-for: 1.1.1/1.1.1/1.1.3\n\nstep 1 [unfold]: 2 + 2 = 2 + S(S(0)) — from 1.1.1/1.1.1/1.1.1\nstep 3 [fold]: S(S(2)) = 4 — from 1.1.1/1.1.1/1.1.1, step 1\n";
+        let r = validate(&ledger_book(ledger, &bound_true_list(), NO_UNKNOWN), PREFIX);
+        assert!(!r.valid());
+        assert!(r
+            .violations
+            .iter()
+            .any(|v| v.kind == "ledger-step-numbering"));
+    }
+
+    #[test]
+    fn ledger_unbound_conclusion_fails() {
+        // Claim C stands [verified] but its entry names no receipt:
+        // the ledger is present and nothing binds the claim to it.
+        let true_list = "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n- 1.1.1/1.1.1/1.1.2 — Claim B stands [stipulation]\n- 1.1.1/1.1.1/1.1.3 — Claim C stands [verified]\n- 1.1.1/1.1.1/1.1.4 — The derivation ledger for claim C [verified]\n";
+        let r = validate(&ledger_book(GOOD_LEDGER, true_list, NO_UNKNOWN), PREFIX);
+        assert!(!r.valid());
+        assert!(r
+            .violations
+            .iter()
+            .any(|v| v.kind == "ledger-unbound-conclusion"));
+    }
+
+    #[test]
+    fn ledger_step_without_premises_fails() {
+        // A step citing nothing is a stipulation in disguise; in a
+        // ledger it is malformed grammar.
+        let ledger = "# Derivation: claim C\n\nderivation-for: 1.1.1/1.1.1/1.1.3\n\nstep 1 [unfold]: 2 + 2 = 4\n";
+        let r = validate(&ledger_book(ledger, &bound_true_list(), NO_UNKNOWN), PREFIX);
+        assert!(!r.valid());
+        assert!(r.violations.iter().any(|v| v.kind == "ledger-malformed"));
+    }
+
+    #[test]
+    fn ledger_conclusion_not_verified_fails() {
+        // Claim C stands True [stipulation]: a ledger cannot ground
+        // what was never offered for verification.
+        let true_list = "# Registry: True\n\n- 1.1.1/1.1.1/1.1.1 — Claim A stands [stipulation]\n- 1.1.1/1.1.1/1.1.2 — Claim B stands [stipulation]\n- 1.1.1/1.1.1/1.1.3 — Claim C stands [stipulation] [receipt 1.1.1/1.1.1/1.1.4 xxh64:LEDGERHASH]\n- 1.1.1/1.1.1/1.1.4 — The derivation ledger for claim C [verified]\n";
+        let r = validate(&ledger_book(GOOD_LEDGER, true_list, NO_UNKNOWN), PREFIX);
+        assert!(!r.valid());
+        assert!(r
+            .violations
+            .iter()
+            .any(|v| v.kind == "ledger-conclusion-not-verified"));
     }
 }
