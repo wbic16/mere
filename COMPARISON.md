@@ -7,6 +7,11 @@ fresh on the day named, with the instrument named, or labelled as a
 record figure with its source. Where Lean is genuinely strong, the
 table says so — the honesty is the contrast._
 
+_The census of Lean's genuine advantages — every one we could find,
+each with its phext-native replacement or its named gap — is
+ADVANTAGES.md in this repository; its worked exercises are filed as
+advantages.phext._
+
 ## The frame
 
 In bits: Lean spends one bit per claim — the kernel's accept or

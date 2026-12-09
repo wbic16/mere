@@ -1,0 +1,75 @@
+# Advantages — the exercise book
+
+This book exercises the phext-native replacements built for the census in ADVANTAGES.md, end to end, in the smallest form that is real: two derivation ledgers and one computation receipt, each grounding a claim in this book, each checked by the kernel on every validation run.
+
+The first ledger derives 2 + 2 = 4 from two stipulated scrolls. The second derives S(S(2 + 2)) = 6 by consuming the first ledger's conclusion as a premise — certainty transfer, exercised rather than asserted. The computation record grounds e^(i*pi) = -1 the way this house grounds computations: a named instrument, a named precision, a re-runnable receipt.
+
+The kernel checks the ledgers' bookkeeping — premises, standings, numbering, binding — and never an inference. The steps are short enough to check by reading. That division is the design, and this book is its demonstration.
+# Stipulation: the numerals
+
+1 = S(0). 2 = S(S(0)). 3 = S(S(S(0))). 4 = S(S(S(S(0)))). 5 = S(S(S(S(S(0))))). 6 = S(S(S(S(S(S(0)))))).
+
+These are definitions, stipulated by us: the ledger steps [unfold] and [fold] trade between a numeral and its successor form under exactly this scroll's authority, and no other.
+# Stipulation: the addition laws
+
+For all n and m: n + 0 = n, and n + S(m) = S(n + m).
+
+Stipulated, as the rules of the successor arithmetic this book's ledgers work in. A reader who grants these two lines and the numerals at 1.1.1/1.1.1/1.2.1 can check every step of both ledgers by hand; a reader who does not grant them knows exactly which scroll to argue with.
+# Claim: 2 + 2 = 4
+
+Grounded by the derivation ledger at 1.1.1/1.1.1/1.3.1: five steps from the stipulated numerals (1.1.1/1.1.1/1.2.1) and addition laws (1.1.1/1.1.1/1.2.2). This entry's receipt binds that ledger; the kernel checks the binding and the ledger's bookkeeping on every run.
+# Claim: S(S(2 + 2)) = 6
+
+Grounded by the derivation ledger at 1.1.1/1.1.1/1.3.2, whose first step consumes the claim at 1.1.1/1.1.1/1.2.3 — itself ledger-grounded — as a premise. This is certainty transfer in Mere's form: a grounded claim is citable by coordinate, and the citing derivation's bookkeeping is checked the same way.
+# Claim: e^(i*pi) = -1
+
+Grounded by the computation record at 1.1.1/1.1.1/1.3.3: a named instrument (mpmath), a named precision (50 digits), an input, and an output, filed as a receipt this entry binds. The analytic argument is Euler's formula, as in the test book; the receipt is the computation, re-runnable by any reader with the instrument.
+# Derivation ledger: 2 + 2 = 4
+
+derivation-for: 1.1.1/1.1.1/1.2.3
+
+step 1 [unfold]: 2 + 2 = 2 + S(S(0)) — from 1.1.1/1.1.1/1.2.1
+step 2 [add-succ]: 2 + S(S(0)) = S(2 + S(0)) — from 1.1.1/1.1.1/1.2.2, step 1
+step 3 [add-succ]: S(2 + S(0)) = S(S(2 + 0)) — from 1.1.1/1.1.1/1.2.2, step 2
+step 4 [add-zero]: S(S(2 + 0)) = S(S(2)) — from 1.1.1/1.1.1/1.2.2, step 3
+step 5 [fold]: S(S(2)) = 4 — from 1.1.1/1.1.1/1.2.1, step 4
+
+The kernel has checked this ledger's bookkeeping: every premise stands True, no step cites forward, the steps are consecutive, and the conclusion at 1.1.1/1.1.1/1.2.3 binds this scroll by receipt. Whether each step's inference is sound is the reader's check — the steps are five, and short.
+# Derivation ledger: S(S(2 + 2)) = 6
+
+derivation-for: 1.1.1/1.1.1/1.2.4
+
+step 1 [congruence]: S(S(2 + 2)) = S(S(4)) — from 1.1.1/1.1.1/1.2.3
+step 2 [fold]: S(S(4)) = 6 — from 1.1.1/1.1.1/1.2.1, step 1
+
+Step 1 consumes the conclusion of the ledger at 1.1.1/1.1.1/1.3.1 as a premise, by its claim coordinate: certainty transfer is citation, and citation is checked like everything else in the book.
+# Computation record: e^(i*pi) at 50 digits
+
+Instrument: mpmath 1.2.1, arbitrary-precision arithmetic, precision set to 50 significant digits (mp.dps = 50). Input: exp(i*pi), evaluated directly. Output, measured 2026-12-08 on the hatch VM: real part -1.0, exactly, at this precision; imaginary part -1.0106957375356833112e-51.
+
+The imaginary residue is the instrument's rounding floor — zero to 50 digits — not a deviation: the same evaluation at 60 digits returns a residue at the 1e-61 scale, shrinking with the precision exactly as a rounding floor does. Any reader with mpmath re-runs this receipt in one line; the claim at 1.1.1/1.1.1/1.2.5 binds this scroll by receipt, and this scroll's own entry binds it again, the way the genesis binds its exile record: the record is its own receipt.
+# The registry
+
+This section is Mere's registry for advantages.phext: one entry per claim-bearing scroll, rendered as four lists — True, False, Unknown, Fiction — each entry naming its scroll's coordinate, its one-line claim, and its basis.
+
+The section's own pages are not listed in their own lists; a registry cannot list itself without regress. By the standing rule inherited from MOAT, the section's pages are entered by self-entry as True on a stipulation basis: this section is the record rendered, and this scroll is its stipulation. Every scroll outside this section is listed exactly once.
+# Registry: True
+
+- 1.1.1/1.1.1/1.1.1 — The exercise book for the advantages census: two derivation ledgers and one computation receipt, each grounding a claim, exercised end to end [stipulation]
+- 1.1.1/1.1.1/1.2.1 — Numerals: 1 = S(0), 2 = S(S(0)), 3 = S(S(S(0))), 4 = S(S(S(S(0)))), 5 = S(S(S(S(S(0))))), 6 = S(S(S(S(S(S(0)))))) [stipulation]
+- 1.1.1/1.1.1/1.2.2 — Addition laws: n + 0 = n and n + S(m) = S(n + m), for all n and m [stipulation]
+- 1.1.1/1.1.1/1.2.3 — 2 + 2 = 4 [verified] [receipt 1.1.1/1.1.1/1.3.1 xxh64:1c5f91143149407f]
+- 1.1.1/1.1.1/1.2.4 — S(S(2 + 2)) = 6 [verified] [receipt 1.1.1/1.1.1/1.3.2 xxh64:5ef295f5a8edd9ff]
+- 1.1.1/1.1.1/1.2.5 — e^(i*pi) = -1 [verified] [receipt 1.1.1/1.1.1/1.3.3 xxh64:a556fb21934b2d23]
+- 1.1.1/1.1.1/1.3.1 — Derivation ledger for 2 + 2 = 4: five steps, each naming its rule and its premises [verified]
+- 1.1.1/1.1.1/1.3.2 — Derivation ledger for S(S(2 + 2)) = 6: two steps, the first consuming the ledger-grounded 2 + 2 = 4 as a premise [verified]
+- 1.1.1/1.1.1/1.3.3 — Computation record: mpmath at 50-digit precision evaluates e^(i*pi) with real part -1.0 and imaginary residue at the instrument's rounding floor [verified] [receipt 1.1.1/1.1.1/1.3.3 xxh64:a556fb21934b2d23]
+# Registry: False
+
+None.
+# Registry: Unknown
+
+None.
+# Registry: Fiction
+
+None.
