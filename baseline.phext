@@ -1,0 +1,3067 @@
+# The Baseline Oracle — Charter
+
+Copyright (c) 2026 Phext, Inc.
+
+This book is the baseline Oracle of Mere: the undergraduate mathematics curriculum, distilled into claims, that both oracles balance against — oracle.phext (organic) and moat.phext (constructed). It lives in wbic16/mere beside genesis, variants, comparison, advantages, and mvt.
+
+## Direction
+
+Will's direction (2026-12-09, verbatim): "Let's start small with Mere - run it through every math textbook from Kindergarten to college-level - everything you can find on Khan Academy, in essence. Distill every math lesson an undergrad is expected to know into the baseline Oracle. We'll rebuild our paper understanding from there."
+
+Scope emphasis (Will, 2026-12-09, verbatim): "Be sure to include these: Calc I, II, III / Linear Algebra / Differential Equations" — Calculus I, Calculus II, Calculus III (multivariable), Linear Algebra, and Differential Equations are required inclusions, carried by name in the census and the tranche plan.
+
+## The statistics hold-out
+
+Ruling (Will, 2026-12-09, verbatim): "Statistics is held out as an anomaly. We do not trust it."
+
+Statistics and probability course material is HELD OUT of this baseline, in every tranche. The census records it as enumerated-but-held-out under this ruling; no statistics claim is distilled into this book, and the tranche plan carries statistics as a held-out line, never a scheduled tranche.
+
+## Distillation discipline
+
+Every lesson becomes atomic claims, one per scroll, each standing at exactly one status on exactly one basis. Definitions and conventions stand [stipulation]. Computable facts stand [verified], bound by receipt to a computation record that names its instrument, its precision, its inputs, and its outputs. Derived theorems carry derivation ledgers where the derivation is short, else stand [attributed] to the curriculum source. Nothing stands True on the curriculum's say-so alone where a receipt or a ledger is feasible. Common false claims stand [refuted], bound to the computation that refutes them.
+
+## Census summary
+
+The census (scroll 1.1.1/1.1.1/1.2.1 of this book; full data in census-baseline.md in this repository) enumerates the Khan Academy mathematics listing at khanacademy.org/math as fetched 2026-12-09: 91 listed course entries. Of these, 24 canonical courses rendered with their unit structure (at least 234 units; more than 3,200 lessons in rendered counts); the remaining entries are standards-aligned variants of the canonical courses, recorded at course level in the census file. Four statistics courses are enumerated-but-held-out under the ruling above. The tranches follow the census order, kindergarten upward; tranche 1 is landed in this book.
+# Census: the Khan Academy mathematics curriculum
+
+Source: khanacademy.org/math and its course pages, public pages only, fetched 2026-12-09. Full per-course data: census-baseline.md in this repository.
+
+The listing carries 91 course entries. The canonical line — the courses the tranches distill — is: Early math review; Kindergarten math; 1st grade; 2nd grade; 3rd grade; 4th grade; 5th grade; 6th grade; 7th grade; 8th grade; Arithmetic; Arithmetic (all content, legacy superset, census only); Basic geometry and measurement; Pre-algebra; Algebra basics; Algebra 1; Integrated math 1, 2, 3; High school geometry; Algebra 2; Trigonometry; Precalculus; AP/College Precalculus; Differential Calculus; Integral Calculus; Multivariable calculus; Linear algebra; Differential equations; AP/College Calculus AB; AP/College Calculus BC. The remaining listing entries are standards-aligned variants of these courses (IM v.360, Eureka Math/EngageNY, Eureka Math Squared, FL B.E.S.T., TX TEKS, NY Next Gen, 'essentials' and 'Get ready for' lines), recorded at course level in the census file.
+
+24 canonical courses rendered with unit structure: at least 234 units and more than 3,200 lessons in rendered counts. Pages that did not render (Kindergarten math, 7th grade, Algebra 1, Algebra basics, Integrated math 3, Differential equations) are enumerated from the listing only; the gap is named in the census file and carried as an open item of this book.
+
+## The five required inclusions, mapped
+
+- Calculus I -> Khan Academy 'Differential Calculus' (6 units), with the first half of AP/College Calculus AB.
+- Calculus II -> Khan Academy 'Integral Calculus' (5 units), with the rest of the AB/BC core.
+- Calculus III -> Khan Academy 'Multivariable calculus' (5 units). Exact counterpart.
+- Linear Algebra -> Khan Academy 'Linear algebra' (3 units). Exact counterpart.
+- Differential Equations -> Khan Academy 'Differential equations'. Exact counterpart exists; its course page did not render for the census, so its units are known from the listing description only.
+
+All five have Khan Academy counterparts; there is no gap in the mapping.
+
+## Held out (enumerated, never distilled)
+
+Under Will's ruling ("Statistics is held out as an anomaly. We do not trust it."): Statistics essentials; Statistics and probability (152 skills, 14 units); AP/College Statistics (130 skills); Statistics (TX TEKS). Enumerated here and in the census file; no tranche distills them.
+# Tranche plan
+
+The tranches follow the census order, kindergarten upward. Whole units only: a tranche never lands a half-distilled unit.
+
+- Tranche 1 — LANDED in this book: Early math review (Book 2), Arithmetic (Book 3), Pre-algebra (Book 4), every unit whole.
+- Tranche 2 — the grade line: Kindergarten math, 1st grade, 2nd grade, 3rd grade, 4th grade, 5th grade, 6th grade, 7th grade, 8th grade.
+- Tranche 3 — Basic geometry and measurement; Algebra basics.
+- Tranche 4 — Algebra 1; Integrated math 1, 2, 3.
+- Tranche 5 — High school geometry.
+- Tranche 6 — Algebra 2.
+- Tranche 7 — Trigonometry; Precalculus; AP/College Precalculus.
+- Tranche 8 — Calculus I (Differential Calculus + AP/College Calculus AB core); Calculus II (Integral Calculus + AP/College Calculus BC core).
+- Tranche 9 — Calculus III (Multivariable calculus).
+- Tranche 10 — Linear Algebra (Linear algebra).
+- Tranche 11 — Differential Equations (Differential equations; begins with a fresh census pass on that course's page, which did not render in leg 1).
+- HELD OUT — never scheduled: Statistics essentials; Statistics and probability; AP/College Statistics; Statistics (TX TEKS). Held out as an anomaly under Will's ruling of 2026-12-09: "Statistics is held out as an anomaly. We do not trust it."
+# Registry: True
+
+- 1.1.1/1.1.1/1.1.1 — Charter of the baseline Oracle: Will's direction, the distillation discipline, the census summary, and the statistics hold-out [stipulation]
+- 1.1.1/1.1.1/1.3.1 — Tranche plan of the baseline Oracle: tranches follow census order; tranche 1 landed in this book; statistics carried as a held-out line, never a scheduled tranche [stipulation]
+- 1.1.1/1.1.2/1.1.1 — Early math review (Khan Academy): course organization and unit map of the baseline distillation [stipulation]
+- 1.1.1/1.1.2/2.1.1 — Early math review, Unit 1 (Counting): unit organization and span [stipulation]
+- 1.1.1/1.1.2/2.1.2 — Computation record for Early math review, Unit 1 (Counting): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.2/2.1.2 xxh64:d6c3dd95d60f4497]
+- 1.1.1/1.1.2/2.2.1 — Counting a set of objects means saying the number words in order, one word for each object, and the last word said is the number of objects in the set. [stipulation]
+- 1.1.1/1.1.2/2.2.2 — A set of 8 objects counted in any order still counts to 8. [verified] [receipt 1.1.1/1.1.2/2.1.2 xxh64:d6c3dd95d60f4497]
+- 1.1.1/1.1.2/2.2.3 — Counting 5 objects and then 3 more objects gives 8 objects in all. [verified] [receipt 1.1.1/1.1.2/2.1.2 xxh64:d6c3dd95d60f4497]
+- 1.1.1/1.1.2/2.3.1 — The whole numbers count in order 0, 1, 2, 3, 4, 5, and so on; each next number is one more than the number before it. [stipulation]
+- 1.1.1/1.1.2/2.3.2 — The number that comes just after 17 when counting is 18. [verified] [receipt 1.1.1/1.1.2/2.1.2 xxh64:d6c3dd95d60f4497]
+- 1.1.1/1.1.2/2.3.3 — The number that comes just before 20 when counting is 19. [verified] [receipt 1.1.1/1.1.2/2.1.2 xxh64:d6c3dd95d60f4497]
+- 1.1.1/1.1.2/2.4.1 — Skip counting by tens runs 10, 20, 30, 40, 50, and so on; each step adds ten. [stipulation]
+- 1.1.1/1.1.2/2.4.2 — Counting by tens, the number after 40 is 50. [verified] [receipt 1.1.1/1.1.2/2.1.2 xxh64:d6c3dd95d60f4497]
+- 1.1.1/1.1.2/2.4.3 — There are 10 tens in 100. [verified] [receipt 1.1.1/1.1.2/2.1.2 xxh64:d6c3dd95d60f4497]
+- 1.1.1/1.1.2/3.1.1 — Early math review, Unit 2 (Addition and subtraction intro): unit organization and span [stipulation]
+- 1.1.1/1.1.2/3.1.2 — Computation record for Early math review, Unit 2 (Addition and subtraction intro): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.2/3.1.2 xxh64:2e27739482035a87]
+- 1.1.1/1.1.2/3.2.1 — Addition joins two quantities into one total: the numbers joined are the addends and the total is the sum. [stipulation]
+- 1.1.1/1.1.2/3.2.2 — Putting 4 objects with 3 objects gives 7 objects in all. [verified] [receipt 1.1.1/1.1.2/3.1.2 xxh64:2e27739482035a87]
+- 1.1.1/1.1.2/3.3.1 — Subtraction takes one quantity away from another; the result is the difference. [stipulation]
+- 1.1.1/1.1.2/3.3.2 — Taking 2 objects away from 6 objects leaves 4 objects. [verified] [receipt 1.1.1/1.1.2/3.1.2 xxh64:2e27739482035a87]
+- 1.1.1/1.1.2/3.4.1 — A number can be made by adding two smaller numbers in several ways; these are the number's addition pairs. [stipulation]
+- 1.1.1/1.1.2/3.4.2 — 5 can be made as 2 + 3. [verified] [receipt 1.1.1/1.1.2/3.1.2 xxh64:2e27739482035a87]
+- 1.1.1/1.1.2/3.4.3 — 10 can be made as 6 + 4. [verified] [receipt 1.1.1/1.1.2/3.1.2 xxh64:2e27739482035a87]
+- 1.1.1/1.1.2/3.5.1 — Subtraction is the inverse of addition: a - b = c holds exactly when c + b = a. [stipulation]
+- 1.1.1/1.1.2/3.5.2 — Because 6 + 4 = 10, it follows that 10 - 4 = 6. [verified] [receipt 1.1.1/1.1.2/3.1.2 xxh64:2e27739482035a87]
+- 1.1.1/1.1.2/3.5.3 — Because 9 - 5 = 4, it follows that 4 + 5 = 9. [verified] [receipt 1.1.1/1.1.2/3.1.2 xxh64:2e27739482035a87]
+- 1.1.1/1.1.2/4.1.1 — Early math review, Unit 3 (Place value (tens and hundreds)): unit organization and span [stipulation]
+- 1.1.1/1.1.2/4.1.2 — Computation record for Early math review, Unit 3 (Place value (tens and hundreds)): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.2/4.1.2 xxh64:b3f5fbf7d763128e]
+- 1.1.1/1.1.2/4.2.1 — In a three-digit number the leftmost digit counts hundreds, the next counts tens, and the rightmost counts ones; 10 tens make 100 and 10 ones make 10. [stipulation]
+- 1.1.1/1.1.2/4.2.2 — The number 347 is 3 hundreds + 4 tens + 7 ones. [verified] [receipt 1.1.1/1.1.2/4.1.2 xxh64:b3f5fbf7d763128e]
+- 1.1.1/1.1.2/4.2.3 — 2 hundreds + 5 tens + 9 ones is the number 259. [verified] [receipt 1.1.1/1.1.2/4.1.2 xxh64:b3f5fbf7d763128e]
+- 1.1.1/1.1.2/4.3.1 — To compare two three-digit numbers, compare the hundreds digits first; if they tie, compare the tens, then the ones. The symbols <, =, > record less than, equal to, greater than. [stipulation]
+- 1.1.1/1.1.2/4.3.2 — 512 compared with 489: 512 is the greater number, since 5 hundreds exceed 4 hundreds. [verified] [receipt 1.1.1/1.1.2/4.1.2 xxh64:b3f5fbf7d763128e]
+- 1.1.1/1.1.2/4.3.3 — 305 and 350: 350 is greater, because the tens digits compare as 5 > 0. [verified] [receipt 1.1.1/1.1.2/4.1.2 xxh64:b3f5fbf7d763128e]
+- 1.1.1/1.1.2/5.1.1 — Early math review, Unit 4 (Addition and subtraction within 20): unit organization and span [stipulation]
+- 1.1.1/1.1.2/5.1.2 — Computation record for Early math review, Unit 4 (Addition and subtraction within 20): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.2/5.1.2 xxh64:82474003b198b9be]
+- 1.1.1/1.1.2/5.2.1 — A sum of two one-digit numbers can be found by making a ten first: 7 + 6 = 7 + 3 + 3, filling the ten and adding what is left. [stipulation]
+- 1.1.1/1.1.2/5.2.2 — 7 + 6 = 13. [verified] [receipt 1.1.1/1.1.2/5.1.2 xxh64:82474003b198b9be]
+- 1.1.1/1.1.2/5.2.3 — 8 + 7 = 15. [verified] [receipt 1.1.1/1.1.2/5.1.2 xxh64:82474003b198b9be]
+- 1.1.1/1.1.2/5.2.4 — 5 + 3 + 6 = 14. [verified] [receipt 1.1.1/1.1.2/5.1.2 xxh64:82474003b198b9be]
+- 1.1.1/1.1.2/5.3.1 — Subtraction within 20 can be done by counting back, or by thinking of the missing addend: 13 - 5 asks what added to 5 makes 13. [stipulation]
+- 1.1.1/1.1.2/5.3.2 — 13 - 5 = 8. [verified] [receipt 1.1.1/1.1.2/5.1.2 xxh64:82474003b198b9be]
+- 1.1.1/1.1.2/5.3.3 — 17 - 9 = 8. [verified] [receipt 1.1.1/1.1.2/5.1.2 xxh64:82474003b198b9be]
+- 1.1.1/1.1.2/5.4.1 — The equal sign means the expressions on its two sides have the same value; it does not mean 'the answer comes next'. [stipulation]
+- 1.1.1/1.1.2/5.4.2 — 5 + 4 and 9 have the same value, so 5 + 4 = 9 is a true sentence, and 9 = 9 is the same fact written the other way. [verified] [receipt 1.1.1/1.1.2/5.1.2 xxh64:82474003b198b9be]
+- 1.1.1/1.1.2/5.5.1 — A missing addend is found by subtracting the known addend from the sum; a missing number in a subtraction sentence is found by adding or subtracting the two known numbers, as its place requires. [stipulation]
+- 1.1.1/1.1.2/5.5.2 — In the sentence ? + 6 = 14, the missing number is 8. [verified] [receipt 1.1.1/1.1.2/5.1.2 xxh64:82474003b198b9be]
+- 1.1.1/1.1.2/5.5.3 — In the sentence 15 - ? = 9, the missing number is 6. [verified] [receipt 1.1.1/1.1.2/5.1.2 xxh64:82474003b198b9be]
+- 1.1.1/1.1.2/6.1.1 — Early math review, Unit 5 (Addition and subtraction within 100): unit organization and span [stipulation]
+- 1.1.1/1.1.2/6.1.2 — Computation record for Early math review, Unit 5 (Addition and subtraction within 100): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.2/6.1.2 xxh64:a148811cb1182eea]
+- 1.1.1/1.1.2/6.2.1 — Adding 10 to a two-digit number raises the tens digit by one and leaves the ones digit unchanged. [stipulation]
+- 1.1.1/1.1.2/6.2.2 — 46 + 10 = 56. [verified] [receipt 1.1.1/1.1.2/6.1.2 xxh64:a148811cb1182eea]
+- 1.1.1/1.1.2/6.2.3 — 46 + 1 = 47. [verified] [receipt 1.1.1/1.1.2/6.1.2 xxh64:a148811cb1182eea]
+- 1.1.1/1.1.2/6.3.1 — Two-digit numbers add place by place: ones with ones, tens with tens; when the ones reach ten, ten ones regroup as one ten. [stipulation]
+- 1.1.1/1.1.2/6.3.2 — 35 + 24 = 59. [verified] [receipt 1.1.1/1.1.2/6.1.2 xxh64:a148811cb1182eea]
+- 1.1.1/1.1.2/6.3.3 — 47 + 38 = 85. [verified] [receipt 1.1.1/1.1.2/6.1.2 xxh64:a148811cb1182eea]
+- 1.1.1/1.1.2/6.3.4 — 53 + 17, making a ten from 53 + 7 and adding the remaining 10, gives 70. [verified] [receipt 1.1.1/1.1.2/6.1.2 xxh64:a148811cb1182eea]
+- 1.1.1/1.1.2/6.4.1 — Two-digit numbers subtract place by place; when the ones are not enough, one ten regroups as ten ones. [stipulation]
+- 1.1.1/1.1.2/6.4.2 — 68 - 25 = 43. [verified] [receipt 1.1.1/1.1.2/6.1.2 xxh64:a148811cb1182eea]
+- 1.1.1/1.1.2/6.4.3 — 82 - 37 = 45. [verified] [receipt 1.1.1/1.1.2/6.1.2 xxh64:a148811cb1182eea]
+- 1.1.1/1.1.2/6.5.1 — A word problem within 100 is solved by choosing the operation its story describes: joining or separating quantities is addition or subtraction, and comparing two quantities is subtraction. [stipulation]
+- 1.1.1/1.1.2/6.5.2 — A class with 28 students gains 14 more; the class then has 42 students. [verified] [receipt 1.1.1/1.1.2/6.1.2 xxh64:a148811cb1182eea]
+- 1.1.1/1.1.2/6.5.3 — Of 73 crayons, 29 are used up; 44 crayons remain. [verified] [receipt 1.1.1/1.1.2/6.1.2 xxh64:a148811cb1182eea]
+- 1.1.1/1.1.2/6.6.1 — In a + b = c with one number missing, the missing number is found from the other two: a missing addend by subtracting, a missing starting number by adding. [stipulation]
+- 1.1.1/1.1.2/6.6.2 — In the sentence ? - 18 = 45, the missing number is 63. [verified] [receipt 1.1.1/1.1.2/6.1.2 xxh64:a148811cb1182eea]
+- 1.1.1/1.1.2/7.1.1 — Early math review, Unit 6 (Addition and subtraction within 1000): unit organization and span [stipulation]
+- 1.1.1/1.1.2/7.1.2 — Computation record for Early math review, Unit 6 (Addition and subtraction within 1000): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.2/7.1.2 xxh64:f0cf8579a4d1c8a4]
+- 1.1.1/1.1.2/7.2.1 — Skip counting by hundreds runs 100, 200, 300, and so on; each step adds one hundred. [stipulation]
+- 1.1.1/1.1.2/7.2.2 — Skip counting by hundreds from 300, the next number is 400. [verified] [receipt 1.1.1/1.1.2/7.1.2 xxh64:f0cf8579a4d1c8a4]
+- 1.1.1/1.1.2/7.3.1 — Three-digit addition breaks apart by place value: hundreds with hundreds, tens with tens, ones with ones, regrouping whenever a place reaches ten. [stipulation]
+- 1.1.1/1.1.2/7.3.2 — 356 + 247 = 603. [verified] [receipt 1.1.1/1.1.2/7.1.2 xxh64:f0cf8579a4d1c8a4]
+- 1.1.1/1.1.2/7.3.3 — 499 + 1, by regrouping through every place, gives 500. [verified] [receipt 1.1.1/1.1.2/7.1.2 xxh64:f0cf8579a4d1c8a4]
+- 1.1.1/1.1.2/7.4.1 — Three-digit subtraction breaks apart by place value and regroups a hundred as ten tens, or a ten as ten ones, when a place is not enough. [stipulation]
+- 1.1.1/1.1.2/7.4.2 — 705 - 268 = 437. [verified] [receipt 1.1.1/1.1.2/7.1.2 xxh64:f0cf8579a4d1c8a4]
+- 1.1.1/1.1.2/7.4.3 — 1000 - 1 = 999. [verified] [receipt 1.1.1/1.1.2/7.1.2 xxh64:f0cf8579a4d1c8a4]
+- 1.1.1/1.1.2/8.1.1 — Early math review, Unit 7 (Measurement and data): unit organization and span [stipulation]
+- 1.1.1/1.1.2/8.1.2 — Computation record for Early math review, Unit 7 (Measurement and data): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.2/8.1.2 xxh64:8c1cc7c93d84cbcf]
+- 1.1.1/1.1.2/8.2.1 — Length is measured by counting how many unit lengths fit along an object, with no gaps or overlaps; the same object measures to a larger number in a smaller unit. [stipulation]
+- 1.1.1/1.1.2/8.2.2 — A length of 3 meters is 300 centimeters. [verified] [receipt 1.1.1/1.1.2/8.1.2 xxh64:8c1cc7c93d84cbcf]
+- 1.1.1/1.1.2/8.2.3 — A length of 2 feet is 24 inches. [verified] [receipt 1.1.1/1.1.2/8.1.2 xxh64:8c1cc7c93d84cbcf]
+- 1.1.1/1.1.2/8.3.1 — Estimating a length means comparing the object with a known benchmark length, such as a centimeter (about a fingernail's width) or a meter (about a doorway's width). [stipulation]
+- 1.1.1/1.1.2/8.3.2 — A pencil of about 18 cm is closer to 18 cm than to 180 cm. [verified] [receipt 1.1.1/1.1.2/8.1.2 xxh64:8c1cc7c93d84cbcf]
+- 1.1.1/1.1.2/8.4.1 — A picture graph uses one symbol per counted object (or per fixed group); a bar graph uses bar lengths; both are read by counting symbols or reading the bar against its scale. [stipulation]
+- 1.1.1/1.1.2/8.4.2 — A picture graph with 4 rows of 3 symbols, one symbol per object, shows 12 objects. [verified] [receipt 1.1.1/1.1.2/8.1.2 xxh64:8c1cc7c93d84cbcf]
+- 1.1.1/1.1.2/8.5.1 — A line plot marks each measurement with an X above its place on a number line; the most crowded place is the most common measurement. [stipulation]
+- 1.1.1/1.1.2/8.5.2 — A line plot with X marks of counts 2, 5, and 3 records 10 measurements in all. [verified] [receipt 1.1.1/1.1.2/8.1.2 xxh64:8c1cc7c93d84cbcf]
+- 1.1.1/1.1.2/9.1.1 — Early math review, Unit 8 (Geometry): unit organization and span [stipulation]
+- 1.1.1/1.1.2/9.1.2 — Computation record for Early math review, Unit 8 (Geometry): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.2/9.1.2 xxh64:7a9c99e623237091]
+- 1.1.1/1.1.2/9.2.1 — A shape is named by its sides and corners: a triangle has 3 sides, a quadrilateral 4, a pentagon 5, and a hexagon 6; a circle has no straight sides. [stipulation]
+- 1.1.1/1.1.2/9.2.2 — A hexagon and a triangle together have 9 sides. [verified] [receipt 1.1.1/1.1.2/9.1.2 xxh64:7a9c99e623237091]
+- 1.1.1/1.1.2/9.3.1 — Small shapes compose into larger ones: two right triangles can make a rectangle, and tangram pieces rearrange into many figures without changing total area. [stipulation]
+- 1.1.1/1.1.2/9.3.2 — Two triangles, each half of the same square, compose to 1 whole square. [verified] [receipt 1.1.1/1.1.2/9.1.2 xxh64:7a9c99e623237091]
+- 1.1.1/1.1.2/9.4.1 — Cutting a shape into 2 equal parts makes halves, into 3 equal parts thirds, and into 4 equal parts fourths (quarters); the parts are equal shares of the whole. [stipulation]
+- 1.1.1/1.1.2/9.4.2 — One fourth plus one fourth of the same whole is 1/2 of the whole. [verified] [receipt 1.1.1/1.1.2/9.1.2 xxh64:7a9c99e623237091]
+- 1.1.1/1.1.3/1.1.1 — Arithmetic (Khan Academy): course organization and unit map of the baseline distillation [stipulation]
+- 1.1.1/1.1.3/10.1.1 — Arithmetic, Unit 9 (Add and subtract fractions (like denominators)): unit organization and span [stipulation]
+- 1.1.1/1.1.3/10.1.2 — Computation record for Arithmetic, Unit 9 (Add and subtract fractions (like denominators)): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/10.1.2 xxh64:692eb2e4c34471c9]
+- 1.1.1/1.1.3/10.2.1 — A fraction decomposes into unit fractions: a/b is a copies of 1/b added together, and equally into any split of the numerator, such as 5/8 = 2/8 + 3/8. [stipulation]
+- 1.1.1/1.1.3/10.2.2 — 5/8 written as 2/8 + 3/8 checks out: 2/8 + 3/8 = 5/8. [verified] [receipt 1.1.1/1.1.3/10.1.2 xxh64:692eb2e4c34471c9]
+- 1.1.1/1.1.3/10.3.1 — Fractions with the same denominator add and subtract by their numerators alone: a/c + b/c = (a + b)/c and a/c - b/c = (a - b)/c. [stipulation]
+- 1.1.1/1.1.3/10.3.2 — 3/7 + 2/7 = 5/7. [verified] [receipt 1.1.1/1.1.3/10.1.2 xxh64:692eb2e4c34471c9]
+- 1.1.1/1.1.3/10.3.3 — 9/10 - 4/10 = 1/2. [verified] [receipt 1.1.1/1.1.3/10.1.2 xxh64:692eb2e4c34471c9]
+- 1.1.1/1.1.3/10.4.1 — A mixed number is a whole number plus a fraction; mixed numbers with like denominators add whole parts and fraction parts separately, regrouping when the fraction part passes 1. [stipulation]
+- 1.1.1/1.1.3/10.4.2 — 2 1/5 + 3 2/5 = 28/5 as a mixed number's value. [verified] [receipt 1.1.1/1.1.3/10.1.2 xxh64:692eb2e4c34471c9]
+- 1.1.1/1.1.3/10.4.3 — 5 3/4 - 2 1/4 = 7/2 as a mixed number's value. [verified] [receipt 1.1.1/1.1.3/10.1.2 xxh64:692eb2e4c34471c9]
+- 1.1.1/1.1.3/11.1.1 — Arithmetic, Unit 10 (Multiply fractions): unit organization and span [stipulation]
+- 1.1.1/1.1.3/11.1.2 — Computation record for Arithmetic, Unit 10 (Multiply fractions): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/11.1.2 xxh64:935c7019b7eea65a]
+- 1.1.1/1.1.3/11.2.1 — A whole number times a fraction multiplies the numerator: n x (a/b) = (n x a)/b, which the number line shows as n jumps of a/b. [stipulation]
+- 1.1.1/1.1.3/11.2.2 — 3 x 2/5 = 6/5. [verified] [receipt 1.1.1/1.1.3/11.1.2 xxh64:935c7019b7eea65a]
+- 1.1.1/1.1.3/11.2.3 — 4 x 1/3 = 4/3. [verified] [receipt 1.1.1/1.1.3/11.1.2 xxh64:935c7019b7eea65a]
+- 1.1.1/1.1.3/11.3.1 — Fraction times fraction multiplies numerators and multiplies denominators: (a/b) x (c/d) = (a x c)/(b x d). [stipulation]
+- 1.1.1/1.1.3/11.3.2 — 2/3 x 3/5 = 2/5. [verified] [receipt 1.1.1/1.1.3/11.1.2 xxh64:935c7019b7eea65a]
+- 1.1.1/1.1.3/11.3.3 — 1/2 x 1/2 = 1/4. [verified] [receipt 1.1.1/1.1.3/11.1.2 xxh64:935c7019b7eea65a]
+- 1.1.1/1.1.3/11.4.1 — Mixed numbers multiply by first rewriting each as a single fraction, then multiplying numerators and denominators. [stipulation]
+- 1.1.1/1.1.3/11.4.2 — 1 1/2 x 2 1/3 = 7/2. [verified] [receipt 1.1.1/1.1.3/11.1.2 xxh64:935c7019b7eea65a]
+- 1.1.1/1.1.3/11.5.1 — The area of a rectangle is length times width, fractional sides included; a fractional side tiles the rectangle with fractional unit squares. [stipulation]
+- 1.1.1/1.1.3/11.5.2 — A rectangle 3/4 by 2/3 has area 1/2 square units. [verified] [receipt 1.1.1/1.1.3/11.1.2 xxh64:935c7019b7eea65a]
+- 1.1.1/1.1.3/12.1.1 — Arithmetic, Unit 11 (Decimals and place value): unit organization and span [stipulation]
+- 1.1.1/1.1.3/12.1.2 — Computation record for Arithmetic, Unit 11 (Decimals and place value): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/12.1.2 xxh64:80e6900620fa2276]
+- 1.1.1/1.1.3/12.2.1 — A decimal is a fraction whose denominator is a power of ten, written by place value: 0.1 is 1/10, 0.01 is 1/100, 0.001 is 1/1000. [stipulation]
+- 1.1.1/1.1.3/12.2.2 — The decimal 2.35 is the fraction 47/20 in lowest terms. [verified] [receipt 1.1.1/1.1.3/12.1.2 xxh64:80e6900620fa2276]
+- 1.1.1/1.1.3/12.2.3 — A decimal greater than 1 such as 1.7 is 1 and 7/10 tenths. [verified] [receipt 1.1.1/1.1.3/12.1.2 xxh64:80e6900620fa2276]
+- 1.1.1/1.1.3/12.3.1 — A fraction with denominator 10 or 100 rewrites directly as a decimal by place value. [stipulation]
+- 1.1.1/1.1.3/12.3.2 — 37/100 written as a decimal is 0.37. [verified] [receipt 1.1.1/1.1.3/12.1.2 xxh64:80e6900620fa2276]
+- 1.1.1/1.1.3/12.3.3 — 3/10 written as a decimal is 0.3. [verified] [receipt 1.1.1/1.1.3/12.1.2 xxh64:80e6900620fa2276]
+- 1.1.1/1.1.3/12.4.1 — Decimals sit on the number line by their place value; expanded form splits a decimal into its whole and decimal place values. [stipulation]
+- 1.1.1/1.1.3/12.4.2 — 4.207 in expanded form is 4 + 0.2 + 0 + 0.007. [verified] [receipt 1.1.1/1.1.3/12.1.2 xxh64:80e6900620fa2276]
+- 1.1.1/1.1.3/12.4.3 — Between 0.3 and 0.4 on the number line lies 0.35, and 0.35 - 0.3 = 0.05. [verified] [receipt 1.1.1/1.1.3/12.1.2 xxh64:80e6900620fa2276]
+- 1.1.1/1.1.3/13.1.1 — Arithmetic, Unit 12 (Add and subtract decimals): unit organization and span [stipulation]
+- 1.1.1/1.1.3/13.1.2 — Computation record for Arithmetic, Unit 12 (Add and subtract decimals): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/13.1.2 xxh64:fd27575056a0b220]
+- 1.1.1/1.1.3/13.2.1 — Decimals add place by place with decimal points aligned, exactly as whole numbers add; an estimate first bounds the answer. [stipulation]
+- 1.1.1/1.1.3/13.2.2 — 2.5 + 1.25 = 3.75. [verified] [receipt 1.1.1/1.1.3/13.1.2 xxh64:fd27575056a0b220]
+- 1.1.1/1.1.3/13.2.3 — 9.9 + 0.2, regrouping across the point, equals 10.1. [verified] [receipt 1.1.1/1.1.3/13.1.2 xxh64:fd27575056a0b220]
+- 1.1.1/1.1.3/13.3.1 — Decimals subtract place by place with decimal points aligned, annexing zeros so both numbers show the same places. [stipulation]
+- 1.1.1/1.1.3/13.3.2 — 5.7 - 2.35 = 3.35. [verified] [receipt 1.1.1/1.1.3/13.1.2 xxh64:fd27575056a0b220]
+- 1.1.1/1.1.3/13.3.3 — 10 - 0.75 = 9.25. [verified] [receipt 1.1.1/1.1.3/13.1.2 xxh64:fd27575056a0b220]
+- 1.1.1/1.1.3/14.1.1 — Arithmetic, Unit 13 (Add and subtract fractions (different denominators)): unit organization and span [stipulation]
+- 1.1.1/1.1.3/14.1.2 — Computation record for Arithmetic, Unit 13 (Add and subtract fractions (different denominators)): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/14.1.2 xxh64:cca7e8380704cc00]
+- 1.1.1/1.1.3/14.2.1 — Tenths rewrite as hundredths by multiplying numerator and denominator by 10, after which tenths and hundredths add directly. [stipulation]
+- 1.1.1/1.1.3/14.2.2 — 7/10 + 13/100 = 83/100. [verified] [receipt 1.1.1/1.1.3/14.1.2 xxh64:cca7e8380704cc00]
+- 1.1.1/1.1.3/14.2.3 — 3/10 decomposed as hundredths is 30 hundredths. [verified] [receipt 1.1.1/1.1.3/14.1.2 xxh64:cca7e8380704cc00]
+- 1.1.1/1.1.3/14.3.1 — To add or subtract fractions with unlike denominators, rewrite both over a common denominator — the product of the denominators always works — then combine numerators. [stipulation]
+- 1.1.1/1.1.3/14.3.2 — 5/6 + 1/4 = 13/12. [verified] [receipt 1.1.1/1.1.3/14.1.2 xxh64:cca7e8380704cc00]
+- 1.1.1/1.1.3/14.3.3 — 3/4 - 5/8 = 1/8. [verified] [receipt 1.1.1/1.1.3/14.1.2 xxh64:cca7e8380704cc00]
+- 1.1.1/1.1.3/14.3.4 — 1/2 + 1/3 + 1/6 = 1. [verified] [receipt 1.1.1/1.1.3/14.1.2 xxh64:cca7e8380704cc00]
+- 1.1.1/1.1.3/14.4.1 — Mixed numbers with unlike denominators add or subtract after the fraction parts are rewritten over a common denominator, regrouping between whole and fraction parts as needed. [stipulation]
+- 1.1.1/1.1.3/14.4.2 — 19 3/18 + 18 2/3 = 227/6 as a single fraction. [verified] [receipt 1.1.1/1.1.3/14.1.2 xxh64:cca7e8380704cc00]
+- 1.1.1/1.1.3/14.4.3 — 7 6/9 - 3 2/5 = 64/15 as a single fraction. [verified] [receipt 1.1.1/1.1.3/14.1.2 xxh64:cca7e8380704cc00]
+- 1.1.1/1.1.3/15.1.1 — Arithmetic, Unit 14 (Multiply and divide multi-digit numbers): unit organization and span [stipulation]
+- 1.1.1/1.1.3/15.1.2 — Computation record for Arithmetic, Unit 14 (Multiply and divide multi-digit numbers): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/15.1.2 xxh64:2a31dd40b43eb6b8]
+- 1.1.1/1.1.3/15.2.1 — Multiplying multiples of ten factors out the tens: 30 x 400 = 3 x 4 with two factors of 10 restored, that is, times 1000 in all. [stipulation]
+- 1.1.1/1.1.3/15.2.2 — 30 x 400 = 12000. [verified] [receipt 1.1.1/1.1.3/15.1.2 xxh64:2a31dd40b43eb6b8]
+- 1.1.1/1.1.3/15.2.3 — 600 x 50 = 30000. [verified] [receipt 1.1.1/1.1.3/15.1.2 xxh64:2a31dd40b43eb6b8]
+- 1.1.1/1.1.3/15.3.1 — Dividing multiples of ten cancels shared factors of ten first: 4,800 / 60 is 480 / 6 with the tens cancelled. [stipulation]
+- 1.1.1/1.1.3/15.3.2 — 4800 / 60 = 80. [verified] [receipt 1.1.1/1.1.3/15.1.2 xxh64:2a31dd40b43eb6b8]
+- 1.1.1/1.1.3/15.3.3 — 9000 / 300 = 30. [verified] [receipt 1.1.1/1.1.3/15.1.2 xxh64:2a31dd40b43eb6b8]
+- 1.1.1/1.1.3/16.1.1 — Arithmetic, Unit 15 (Divide fractions): unit organization and span [stipulation]
+- 1.1.1/1.1.3/16.1.2 — Computation record for Arithmetic, Unit 15 (Divide fractions): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/16.1.2 xxh64:652e682e54dfe38f]
+- 1.1.1/1.1.3/16.2.1 — Dividing a unit fraction by a whole number shares each part again: (1/b) / n = 1/(b x n). [stipulation]
+- 1.1.1/1.1.3/16.2.2 — (1/3) / 4 = 1/12. [verified] [receipt 1.1.1/1.1.3/16.1.2 xxh64:652e682e54dfe38f]
+- 1.1.1/1.1.3/16.2.3 — (1/5) / 2 = 1/10. [verified] [receipt 1.1.1/1.1.3/16.1.2 xxh64:652e682e54dfe38f]
+- 1.1.1/1.1.3/16.3.1 — The reciprocal of a/b is b/a; dividing by a fraction multiplies by its reciprocal: (a/b) / (c/d) = (a/b) x (d/c). [stipulation]
+- 1.1.1/1.1.3/16.3.2 — 2/5 / 7/3 = 6/35. [verified] [receipt 1.1.1/1.1.3/16.1.2 xxh64:652e682e54dfe38f]
+- 1.1.1/1.1.3/16.3.3 — 3/5 / 1/2 = 6/5. [verified] [receipt 1.1.1/1.1.3/16.1.2 xxh64:652e682e54dfe38f]
+- 1.1.1/1.1.3/16.3.4 — 4 / 2/3 = 6. [verified] [receipt 1.1.1/1.1.3/16.1.2 xxh64:652e682e54dfe38f]
+- 1.1.1/1.1.3/16.4.1 — Mixed numbers divide by rewriting each as a single fraction and multiplying by the reciprocal of the divisor. [stipulation]
+- 1.1.1/1.1.3/16.4.2 — 2 1/2 / 1 1/4 = 2. [verified] [receipt 1.1.1/1.1.3/16.1.2 xxh64:652e682e54dfe38f]
+- 1.1.1/1.1.3/17.1.1 — Arithmetic, Unit 16 (Multiply and divide decimals): unit organization and span [stipulation]
+- 1.1.1/1.1.3/17.1.2 — Computation record for Arithmetic, Unit 16 (Multiply and divide decimals): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/17.1.2 xxh64:3ebb5b113351da5d]
+- 1.1.1/1.1.3/17.2.1 — A decimal times a whole number multiplies as whole numbers do, with the decimal point placed by the decimal factor's places. [stipulation]
+- 1.1.1/1.1.3/17.2.2 — 2.5 x 4 = 10. [verified] [receipt 1.1.1/1.1.3/17.1.2 xxh64:3ebb5b113351da5d]
+- 1.1.1/1.1.3/17.2.3 — 0.6 x 7 = 4.2. [verified] [receipt 1.1.1/1.1.3/17.1.2 xxh64:3ebb5b113351da5d]
+- 1.1.1/1.1.3/17.3.1 — Decimal times decimal: multiply the whole-number values, then place the point so the product carries the sum of the factors' decimal places. [stipulation]
+- 1.1.1/1.1.3/17.3.2 — 1.2 x 0.3 = 0.36. [verified] [receipt 1.1.1/1.1.3/17.1.2 xxh64:3ebb5b113351da5d]
+- 1.1.1/1.1.3/17.4.1 — A whole-number division that does not come out even continues past the point by annexing zeros: the quotient is a decimal. [stipulation]
+- 1.1.1/1.1.3/17.4.2 — 5 / 2 = 2.5. [verified] [receipt 1.1.1/1.1.3/17.1.2 xxh64:3ebb5b113351da5d]
+- 1.1.1/1.1.3/17.4.3 — 78 / 12 = 6.5. [verified] [receipt 1.1.1/1.1.3/17.1.2 xxh64:3ebb5b113351da5d]
+- 1.1.1/1.1.3/17.5.1 — Dividing by a decimal first multiplies divisor and dividend by the power of ten that makes the divisor whole; the quotient is unchanged. [stipulation]
+- 1.1.1/1.1.3/17.5.2 — 4.5 / 3 = 1.5. [verified] [receipt 1.1.1/1.1.3/17.1.2 xxh64:3ebb5b113351da5d]
+- 1.1.1/1.1.3/17.5.3 — 6 / 0.5 = 12. [verified] [receipt 1.1.1/1.1.3/17.1.2 xxh64:3ebb5b113351da5d]
+- 1.1.1/1.1.3/18.1.1 — Arithmetic, Unit 17 (Exponents and powers of ten): unit organization and span [stipulation]
+- 1.1.1/1.1.3/18.1.2 — Computation record for Arithmetic, Unit 17 (Exponents and powers of ten): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/18.1.2 xxh64:3b4a7c88205060bc]
+- 1.1.1/1.1.3/18.1.3 — Derivation ledger for the claim 10^3 = 1000 [verified]
+- 1.1.1/1.1.3/18.2.1 — Multiplying a number by 10^k moves its decimal point k places right; dividing by 10^k moves it k places left. [stipulation]
+- 1.1.1/1.1.3/18.2.2 — 100 x 10 = 1000. [verified] [receipt 1.1.1/1.1.3/18.1.2 xxh64:3b4a7c88205060bc]
+- 1.1.1/1.1.3/18.2.3 — 3.7 x 100 = 370. [verified] [receipt 1.1.1/1.1.3/18.1.2 xxh64:3b4a7c88205060bc]
+- 1.1.1/1.1.3/18.2.4 — 450 / 100 = 4.5. [verified] [receipt 1.1.1/1.1.3/18.1.2 xxh64:3b4a7c88205060bc]
+- 1.1.1/1.1.3/18.3.1 — An exponent counts repeated multiplication: a^n is a multiplied by itself n times, and 10^3 names three factors of 10. [stipulation]
+- 1.1.1/1.1.3/18.3.2 — 10^3 = 1000. [verified] [receipt 1.1.1/1.1.3/18.1.3 xxh64:cc03c279fd860ddc]
+- 1.1.1/1.1.3/18.3.3 — 2^5 = 32. [verified] [receipt 1.1.1/1.1.3/18.1.2 xxh64:3b4a7c88205060bc]
+- 1.1.1/1.1.3/18.4.1 — Order of operations (convention): parentheses first, then exponents, then multiplication and division left to right, then addition and subtraction left to right. [stipulation]
+- 1.1.1/1.1.3/18.4.2 — Under the order of operations, 2 + 3 x 4 = 14. [verified] [receipt 1.1.1/1.1.3/18.1.2 xxh64:3b4a7c88205060bc]
+- 1.1.1/1.1.3/18.4.3 — Under the order of operations, (2 + 3) x 4 = 20. [verified] [receipt 1.1.1/1.1.3/18.1.2 xxh64:3b4a7c88205060bc]
+- 1.1.1/1.1.3/18.4.4 — Under the order of operations, 10 - 2^3 = 2. [verified] [receipt 1.1.1/1.1.3/18.1.2 xxh64:3b4a7c88205060bc]
+- 1.1.1/1.1.3/19.1.1 — Arithmetic, Unit 18 (Add and subtract negative numbers): unit organization and span [stipulation]
+- 1.1.1/1.1.3/19.1.2 — Computation record for Arithmetic, Unit 18 (Add and subtract negative numbers): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/19.1.2 xxh64:0839667fd6c6cddf]
+- 1.1.1/1.1.3/19.2.1 — The negative sign names the opposite: -a is the number the same distance from 0 as a, on the other side; the opposite of a negative number is positive. [stipulation]
+- 1.1.1/1.1.3/19.2.2 — The opposite of -7 is 7. [verified] [receipt 1.1.1/1.1.3/19.1.2 xxh64:0839667fd6c6cddf]
+- 1.1.1/1.1.3/19.2.3 — A number plus its opposite is 0. [verified] [receipt 1.1.1/1.1.3/19.1.2 xxh64:0839667fd6c6cddf]
+- 1.1.1/1.1.3/19.3.1 — Negative fractions and decimals sit on the number line left of 0, ordered as their positive mirrors are ordered right of 0, reversed. [stipulation]
+- 1.1.1/1.1.3/19.3.2 — -1/2 + 1/2 = 0. [verified] [receipt 1.1.1/1.1.3/19.1.2 xxh64:0839667fd6c6cddf]
+- 1.1.1/1.1.3/19.4.1 — Adding a negative fraction moves left on the number line; subtracting a negative is adding its opposite. [stipulation]
+- 1.1.1/1.1.3/19.4.2 — -3/4 + 1/2 = -1/4. [verified] [receipt 1.1.1/1.1.3/19.1.2 xxh64:0839667fd6c6cddf]
+- 1.1.1/1.1.3/19.4.3 — 1/3 - (-2/3) = 1. [verified] [receipt 1.1.1/1.1.3/19.1.2 xxh64:0839667fd6c6cddf]
+- 1.1.1/1.1.3/2.1.1 — Arithmetic, Unit 1 (Intro to multiplication): unit organization and span [stipulation]
+- 1.1.1/1.1.3/2.1.2 — Computation record for Arithmetic, Unit 1 (Intro to multiplication): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/2.1.2 xxh64:40358d050b7e2a24]
+- 1.1.1/1.1.3/2.2.1 — Multiplication a x b counts equal groups: a groups of b objects each, and equally b groups of a; its result is the product. [stipulation]
+- 1.1.1/1.1.3/2.2.2 — Multiplication as repeated addition: a x b is b added to itself a times, so 4 x 3 = 3 + 3 + 3 + 3. [stipulation]
+- 1.1.1/1.1.3/2.2.3 — 4 groups of 3 objects hold 12 objects in all. [verified] [receipt 1.1.1/1.1.3/2.1.2 xxh64:40358d050b7e2a24]
+- 1.1.1/1.1.3/2.3.1 — On the number line, a x b is a jumps of length b starting from 0, landing at the product. [stipulation]
+- 1.1.1/1.1.3/2.3.2 — 3 jumps of 4 on the number line land at 12. [verified] [receipt 1.1.1/1.1.3/2.1.2 xxh64:40358d050b7e2a24]
+- 1.1.1/1.1.3/2.4.1 — An array of a rows with b objects in each row holds a x b objects; turning the array on its side swaps rows and columns without changing the count. [stipulation]
+- 1.1.1/1.1.3/2.4.2 — An array of 5 rows of 6 holds 30 objects. [verified] [receipt 1.1.1/1.1.3/2.1.2 xxh64:40358d050b7e2a24]
+- 1.1.1/1.1.3/2.5.2 — 6 x 4 and 4 x 6 both equal 24. [verified] [receipt 1.1.1/1.1.3/2.1.2 xxh64:40358d050b7e2a24]
+- 1.1.1/1.1.3/20.1.1 — Arithmetic, Unit 19 (Multiply and divide negative numbers): unit organization and span [stipulation]
+- 1.1.1/1.1.3/20.1.2 — Computation record for Arithmetic, Unit 19 (Multiply and divide negative numbers): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/20.1.2 xxh64:c5c5851eca44b635]
+- 1.1.1/1.1.3/20.2.1 — Sign rules: a positive times a negative is negative; a negative times a negative is positive; division follows the same sign rules. [stipulation]
+- 1.1.1/1.1.3/20.2.2 — -4 x 5 = -20. [verified] [receipt 1.1.1/1.1.3/20.1.2 xxh64:c5c5851eca44b635]
+- 1.1.1/1.1.3/20.2.3 — -4 x -5 = 20. [verified] [receipt 1.1.1/1.1.3/20.1.2 xxh64:c5c5851eca44b635]
+- 1.1.1/1.1.3/20.2.4 — -24 / 6 = -4. [verified] [receipt 1.1.1/1.1.3/20.1.2 xxh64:c5c5851eca44b635]
+- 1.1.1/1.1.3/20.2.5 — -24 / -6 = 4. [verified] [receipt 1.1.1/1.1.3/20.1.2 xxh64:c5c5851eca44b635]
+- 1.1.1/1.1.3/20.3.1 — A negative sign on a fraction may sit on the numerator, the denominator, or the whole fraction with the same value: -(a/b) = (-a)/b = a/(-b). [stipulation]
+- 1.1.1/1.1.3/20.3.2 — (-3)/4 and 3/(-4) both equal -3/4. [verified] [receipt 1.1.1/1.1.3/20.1.2 xxh64:c5c5851eca44b635]
+- 1.1.1/1.1.3/20.4.1 — A one-step equation with a negative coefficient solves by the inverse operation, sign rules included: from -3x = 12, dividing both sides by -3 gives the solution. [stipulation]
+- 1.1.1/1.1.3/20.4.2 — The solution of -3x = 12 is x = -4. [verified] [receipt 1.1.1/1.1.3/20.1.2 xxh64:c5c5851eca44b635]
+- 1.1.1/1.1.3/3.1.1 — Arithmetic, Unit 2 (1-digit multiplication): unit organization and span [stipulation]
+- 1.1.1/1.1.3/3.1.2 — Computation record for Arithmetic, Unit 2 (1-digit multiplication): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.1.3 — Derivation ledger for the claim 9 x 7 = 63 [verified]
+- 1.1.1/1.1.3/3.2.1 — Any number multiplied by 0 is 0, and any number multiplied by 1 is itself. [stipulation]
+- 1.1.1/1.1.3/3.2.2 — 7 x 0 = 0 and 7 x 1 = 7. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.2.3 — 1 x 9 = 9. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.3.1 — Multiplying by 2 doubles a number; multiplying by 4 doubles it twice. [stipulation]
+- 1.1.1/1.1.3/3.3.2 — 2 x 8 = 16. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.3.3 — 4 x 7 = 28. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.3.4 — 3 x 2 = 6. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.4.1 — Products with 5 end in 0 or 5; multiplying a whole number by 10 appends a zero, shifting every digit one place left. [stipulation]
+- 1.1.1/1.1.3/3.4.2 — 5 x 9 = 45. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.4.3 — 10 x 6 = 60. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.4.4 — 4 x 2 = 8. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.5.1 — Multiplying by 6 is multiplying by 3 and then doubling. [stipulation]
+- 1.1.1/1.1.3/3.5.2 — 3 x 7 = 21. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.5.3 — 6 x 8 = 48. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.6.1 — The remaining one-digit facts are anchored by known ones: 8 x 7 is double 4 x 7, and 9 x a is 10 x a minus a. [stipulation]
+- 1.1.1/1.1.3/3.6.2 — 7 x 8 = 56. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/3.6.3 — 9 x 7 = 63. [verified] [receipt 1.1.1/1.1.3/3.1.3 xxh64:1ddf92d60d9d61e2]
+- 1.1.1/1.1.3/3.6.4 — 9 x 9 = 81. [verified] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/4.1.1 — Arithmetic, Unit 3 (Intro to division): unit organization and span [stipulation]
+- 1.1.1/1.1.3/4.1.2 — Computation record for Arithmetic, Unit 3 (Intro to division): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/4.1.2 xxh64:f806969695e5f321]
+- 1.1.1/1.1.3/4.2.1 — Division a / b asks how many groups of b make a, or how many objects fall in each of b equal groups; dividing by 1 leaves a number unchanged. [stipulation]
+- 1.1.1/1.1.3/4.2.2 — 12 / 2 = 6. [verified] [receipt 1.1.1/1.1.3/4.1.2 xxh64:f806969695e5f321]
+- 1.1.1/1.1.3/4.2.3 — 12 / 4 = 3. [verified] [receipt 1.1.1/1.1.3/4.1.2 xxh64:f806969695e5f321]
+- 1.1.1/1.1.3/4.3.1 — Division facts with 5 and 10 are read back from multiplication by 5 and by 10. [stipulation]
+- 1.1.1/1.1.3/4.3.2 — 45 / 5 = 9. [verified] [receipt 1.1.1/1.1.3/4.1.2 xxh64:f806969695e5f321]
+- 1.1.1/1.1.3/4.3.3 — 70 / 10 = 7. [verified] [receipt 1.1.1/1.1.3/4.1.2 xxh64:f806969695e5f321]
+- 1.1.1/1.1.3/4.4.1 — A division fact and its multiplication fact form one fact family: from 6 x 7 = 42 come 42 / 6 = 7 and 42 / 7 = 6. [stipulation]
+- 1.1.1/1.1.3/4.4.2 — 42 / 6 = 7. [verified] [receipt 1.1.1/1.1.3/4.1.2 xxh64:f806969695e5f321]
+- 1.1.1/1.1.3/4.4.3 — 24 / 3 = 8. [verified] [receipt 1.1.1/1.1.3/4.1.2 xxh64:f806969695e5f321]
+- 1.1.1/1.1.3/4.5.1 — Division by 7, 8, and 9 is checked by multiplying the quotient by the divisor. [stipulation]
+- 1.1.1/1.1.3/4.5.2 — 56 / 8 = 7. [verified] [receipt 1.1.1/1.1.3/4.1.2 xxh64:f806969695e5f321]
+- 1.1.1/1.1.3/4.5.3 — 81 / 9 = 9. [verified] [receipt 1.1.1/1.1.3/4.1.2 xxh64:f806969695e5f321]
+- 1.1.1/1.1.3/4.6.1 — A word problem asking for a total of equal groups is multiplication; one asking for the size or the number of equal groups is division. [stipulation]
+- 1.1.1/1.1.3/4.6.2 — 36 blueberries shared equally among 6 children give 6 blueberries each. [verified] [receipt 1.1.1/1.1.3/4.1.2 xxh64:f806969695e5f321]
+- 1.1.1/1.1.3/5.1.1 — Arithmetic, Unit 4 (Understand fractions): unit organization and span [stipulation]
+- 1.1.1/1.1.3/5.1.2 — Computation record for Arithmetic, Unit 4 (Understand fractions): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/5.1.2 xxh64:ffdfa40f304fe5ea]
+- 1.1.1/1.1.3/5.1.3 — Derivation ledger for the claim 3/4 = 6/8 [verified]
+- 1.1.1/1.1.3/5.2.1 — A fraction a/b names a parts of a whole cut into b equal parts; a is the numerator and b the denominator, and b is never 0. [stipulation]
+- 1.1.1/1.1.3/5.2.2 — One part of a whole cut into 4 equal parts is the fraction 1/4. [verified] [receipt 1.1.1/1.1.3/5.1.2 xxh64:ffdfa40f304fe5ea]
+- 1.1.1/1.1.3/5.2.3 — A unit fraction has numerator 1: 1/b is one of b equal parts. [stipulation]
+- 1.1.1/1.1.3/5.3.1 — A fraction is a point on the number line: a/b lies a steps of size 1/b from 0, so fractions greater than 1 lie past the mark 1. [stipulation]
+- 1.1.1/1.1.3/5.3.2 — The fraction 3/4 lies 3 unit-fraction steps of 1/4 from 0. [verified] [receipt 1.1.1/1.1.3/5.1.2 xxh64:ffdfa40f304fe5ea]
+- 1.1.1/1.1.3/5.3.3 — 5/4 on the number line is 1 whole and 1/4 more. [verified] [receipt 1.1.1/1.1.3/5.1.2 xxh64:ffdfa40f304fe5ea]
+- 1.1.1/1.1.3/5.4.1 — Equivalent fractions name the same point on the number line; multiplying a fraction's numerator and denominator by the same nonzero whole number gives an equivalent fraction. [stipulation]
+- 1.1.1/1.1.3/5.4.2 — 3/4 = 6/8. [verified] [receipt 1.1.1/1.1.3/5.1.3 xxh64:44e89ad79394df40]
+- 1.1.1/1.1.3/5.4.3 — 1/2 and 5/10 are equivalent fractions; 5/10 in lowest terms is 1/2. [verified] [receipt 1.1.1/1.1.3/5.1.2 xxh64:ffdfa40f304fe5ea]
+- 1.1.1/1.1.3/6.1.1 — Arithmetic, Unit 5 (Place value through 1,000,000): unit organization and span [stipulation]
+- 1.1.1/1.1.3/6.1.2 — Computation record for Arithmetic, Unit 5 (Place value through 1,000,000): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/6.1.2 xxh64:450f04765801601e]
+- 1.1.1/1.1.3/6.2.1 — Expanded form writes a number as the sum of its place values: each digit times its place. [stipulation]
+- 1.1.1/1.1.3/6.2.2 — 4,382 in expanded form is 4000 + 300 + 80 + 2. [verified] [receipt 1.1.1/1.1.3/6.1.2 xxh64:450f04765801601e]
+- 1.1.1/1.1.3/6.2.3 — 700,000 + 20,000 + 5,000 + 300 + 40 + 6 is the number 725346. [verified] [receipt 1.1.1/1.1.3/6.1.2 xxh64:450f04765801601e]
+- 1.1.1/1.1.3/6.3.1 — A whole number regroups by trading ten of one place for one of the next: 675 is 6 hundreds, 7 tens, 5 ones, and equally 67 tens and 5 ones. [stipulation]
+- 1.1.1/1.1.3/6.3.2 — 675 written as tens and ones is 67 tens and 5 ones. [verified] [receipt 1.1.1/1.1.3/6.1.2 xxh64:450f04765801601e]
+- 1.1.1/1.1.3/6.4.1 — Multiplying a whole number by 10 shifts each digit one place to the left (a zero fills the ones place); dividing by 10 shifts each digit one place to the right when the result stays whole. [stipulation]
+- 1.1.1/1.1.3/6.4.2 — 34 x 10 = 340. [verified] [receipt 1.1.1/1.1.3/6.1.2 xxh64:450f04765801601e]
+- 1.1.1/1.1.3/6.4.3 — 560 / 10 = 56. [verified] [receipt 1.1.1/1.1.3/6.1.2 xxh64:450f04765801601e]
+- 1.1.1/1.1.3/6.4.4 — 10 x 10 = 100. [verified] [receipt 1.1.1/1.1.3/6.1.2 xxh64:450f04765801601e]
+- 1.1.1/1.1.3/7.1.1 — Arithmetic, Unit 6 (Add and subtract through 1,000,000): unit organization and span [stipulation]
+- 1.1.1/1.1.3/7.1.2 — Computation record for Arithmetic, Unit 6 (Add and subtract through 1,000,000): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/7.1.2 xxh64:21acec5e85c6e00c]
+- 1.1.1/1.1.3/7.2.1 — Adding 10 or 100 changes only the tens or hundreds digit, unless a place overflows and regroups. [stipulation]
+- 1.1.1/1.1.3/7.2.2 — 458 + 100 = 558. [verified] [receipt 1.1.1/1.1.3/7.1.2 xxh64:21acec5e85c6e00c]
+- 1.1.1/1.1.3/7.2.3 — 458 + 37 = 495. [verified] [receipt 1.1.1/1.1.3/7.1.2 xxh64:21acec5e85c6e00c]
+- 1.1.1/1.1.3/7.3.1 — Subtracting within 1,000 proceeds place by place, regrouping one of a higher place into ten of the next when needed. [stipulation]
+- 1.1.1/1.1.3/7.3.2 — 913 - 100 = 813. [verified] [receipt 1.1.1/1.1.3/7.1.2 xxh64:21acec5e85c6e00c]
+- 1.1.1/1.1.3/7.3.3 — 602 - 357 = 245. [verified] [receipt 1.1.1/1.1.3/7.1.2 xxh64:21acec5e85c6e00c]
+- 1.1.1/1.1.3/7.4.1 — The same place-by-place method, with regrouping, adds and subtracts numbers of any size; places line up by value, not by the right edge alone. [stipulation]
+- 1.1.1/1.1.3/7.4.2 — 456,789 + 123,456 = 580245. [verified] [receipt 1.1.1/1.1.3/7.1.2 xxh64:21acec5e85c6e00c]
+- 1.1.1/1.1.3/7.4.3 — 1,000,000 - 999 = 999001. [verified] [receipt 1.1.1/1.1.3/7.1.2 xxh64:21acec5e85c6e00c]
+- 1.1.1/1.1.3/8.1.1 — Arithmetic, Unit 7 (Multiply 1- and 2-digit numbers): unit organization and span [stipulation]
+- 1.1.1/1.1.3/8.1.2 — Computation record for Arithmetic, Unit 7 (Multiply 1- and 2-digit numbers): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/8.1.2 xxh64:d0fe117f5cab94c1]
+- 1.1.1/1.1.3/8.2.1 — Multiplying by a multiple of 10 multiplies by the nonzero digit and then by 10 for each trailing zero. [stipulation]
+- 1.1.1/1.1.3/8.2.2 — 7 x 300 = 2100. [verified] [receipt 1.1.1/1.1.3/8.1.2 xxh64:d0fe117f5cab94c1]
+- 1.1.1/1.1.3/8.2.3 — 4 x 2,000 = 8000. [verified] [receipt 1.1.1/1.1.3/8.1.2 xxh64:d0fe117f5cab94c1]
+- 1.1.1/1.1.3/8.3.1 — Distributive property: for all numbers a, b, c, a x (b + c) = a x b + a x c; an area model draws it as one rectangle split into two. [stipulation]
+- 1.1.1/1.1.3/8.3.2 — 6 x 27, split as 6 x 20 + 6 x 7, equals 162. [verified] [receipt 1.1.1/1.1.3/8.1.2 xxh64:d0fe117f5cab94c1]
+- 1.1.1/1.1.3/8.3.3 — 16 x 27, by the area model (10 + 6) x (20 + 7) = 200 + 70 + 120 + 42, equals 432. [verified] [receipt 1.1.1/1.1.3/8.1.2 xxh64:d0fe117f5cab94c1]
+- 1.1.1/1.1.3/8.4.1 — The standard multiplication algorithm records the partial products place by place and adds them; regrouping carries tens into the next place. [stipulation]
+- 1.1.1/1.1.3/8.4.2 — 234 x 3 = 702. [verified] [receipt 1.1.1/1.1.3/8.1.2 xxh64:d0fe117f5cab94c1]
+- 1.1.1/1.1.3/8.4.3 — 78 x 65 = 5070. [verified] [receipt 1.1.1/1.1.3/8.1.2 xxh64:d0fe117f5cab94c1]
+- 1.1.1/1.1.3/8.5.1 — Two factors that are multiples of 10 multiply by their nonzero digits, with the zeros of both factors appended to the product. [stipulation]
+- 1.1.1/1.1.3/8.5.2 — 30 x 40 = 1200. [verified] [receipt 1.1.1/1.1.3/8.1.2 xxh64:d0fe117f5cab94c1]
+- 1.1.1/1.1.3/9.1.1 — Arithmetic, Unit 8 (Divide with remainders): unit organization and span [stipulation]
+- 1.1.1/1.1.3/9.1.2 — Computation record for Arithmetic, Unit 8 (Divide with remainders): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.3/9.1.2 xxh64:3028420d662e7333]
+- 1.1.1/1.1.3/9.2.1 — Dividing a multiple of 10 by a one-digit number divides the nonzero part and keeps the place: 2,400 / 4 asks how many 4s in 24 hundreds. [stipulation]
+- 1.1.1/1.1.3/9.2.2 — 2400 / 4 = 600. [verified] [receipt 1.1.1/1.1.3/9.1.2 xxh64:3028420d662e7333]
+- 1.1.1/1.1.3/9.2.3 — 560 / 7, read as 56 tens divided by 7, equals 80. [verified] [receipt 1.1.1/1.1.3/9.1.2 xxh64:3028420d662e7333]
+- 1.1.1/1.1.3/9.3.1 — Long division shares the dividend place by place from the largest place down; an area model reverses multiplication the same way. [stipulation]
+- 1.1.1/1.1.3/9.3.2 — 963 / 3 = 321. [verified] [receipt 1.1.1/1.1.3/9.1.2 xxh64:3028420d662e7333]
+- 1.1.1/1.1.3/9.4.1 — Dividing a by b gives a quotient q and a remainder r with a = b x q + r and 0 <= r < b; partial quotients reach q by subtracting easy multiples of b. [stipulation]
+- 1.1.1/1.1.3/9.4.2 — 100 / 7 gives quotient 14 and remainder 2. [verified] [receipt 1.1.1/1.1.3/9.1.2 xxh64:3028420d662e7333]
+- 1.1.1/1.1.3/9.4.3 — 945 / 5 = 189 with no remainder. [verified] [receipt 1.1.1/1.1.3/9.1.2 xxh64:3028420d662e7333]
+- 1.1.1/1.1.3/9.5.1 — A multi-step problem chains operations: each step's result feeds the next, and the question asked decides the last step. [stipulation]
+- 1.1.1/1.1.3/9.5.2 — 5 boxes of 24 pencils, with 17 pencils given away, leave 103 pencils. [verified] [receipt 1.1.1/1.1.3/9.1.2 xxh64:3028420d662e7333]
+- 1.1.1/1.1.4/1.1.1 — Pre-algebra (Khan Academy): course organization and unit map of the baseline distillation [stipulation]
+- 1.1.1/1.1.4/10.1.1 — Pre-algebra, Unit 9 (Proportional relationships): unit organization and span [stipulation]
+- 1.1.1/1.1.4/10.1.2 — Computation record for Pre-algebra, Unit 9 (Proportional relationships): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/10.1.2 xxh64:8ae560b93ab77756]
+- 1.1.1/1.1.4/10.2.1 — A rate with fractional quantities still divides to a unit rate: the unit rate is the quotient of the two quantities. [stipulation]
+- 1.1.1/1.1.4/10.2.2 — Walking 3/4 of a mile in 1/2 hour is a unit rate of 3/2 miles per hour. [verified] [receipt 1.1.1/1.1.4/10.1.2 xxh64:8ae560b93ab77756]
+- 1.1.1/1.1.4/10.3.1 — In a proportional relationship y = kx, the constant of proportionality k is the unit rate y/x, the same for every pair in the relationship. [stipulation]
+- 1.1.1/1.1.4/10.3.2 — A table with pairs (2, 6), (3, 9), (5, 15) has constant of proportionality 3. [verified] [receipt 1.1.1/1.1.4/10.1.2 xxh64:8ae560b93ab77756]
+- 1.1.1/1.1.4/10.3.3 — In the equation y = 4x, the constant of proportionality is 4. [verified] [receipt 1.1.1/1.1.4/10.1.2 xxh64:8ae560b93ab77756]
+- 1.1.1/1.1.4/11.1.1 — Pre-algebra, Unit 10 (One-step and two-step equations & inequalities): unit organization and span [stipulation]
+- 1.1.1/1.1.4/11.1.2 — Computation record for Pre-algebra, Unit 10 (One-step and two-step equations & inequalities): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/11.1.2 xxh64:a59eb07f4482cd23]
+- 1.1.1/1.1.4/11.2.1 — An inequality states an order relation (<, >, <=, >=); adding or subtracting the same number on both sides preserves it, while multiplying or dividing by a negative number reverses it. [stipulation]
+- 1.1.1/1.1.4/11.2.2 — The solution of x + 3 < 10 is x < 7. [verified] [receipt 1.1.1/1.1.4/11.1.2 xxh64:a59eb07f4482cd23]
+- 1.1.1/1.1.4/11.2.3 — The solution of -2x > 8 is x < -4, the sign reversed by dividing by a negative. [verified] [receipt 1.1.1/1.1.4/11.1.2 xxh64:a59eb07f4482cd23]
+- 1.1.1/1.1.4/11.3.1 — A two-step equation undoes operations in reverse order: first the addition or subtraction, then the multiplication or division. [stipulation]
+- 1.1.1/1.1.4/11.3.2 — The solution of 3x + 5 = 20 is x = 5. [verified] [receipt 1.1.1/1.1.4/11.1.2 xxh64:a59eb07f4482cd23]
+- 1.1.1/1.1.4/11.3.3 — The solution of x/4 - 2 = 3 is x = 20. [verified] [receipt 1.1.1/1.1.4/11.1.2 xxh64:a59eb07f4482cd23]
+- 1.1.1/1.1.4/11.4.1 — A two-step word problem builds its equation from a starting value plus a rate times an unknown, or a total split after a fixed part. [stipulation]
+- 1.1.1/1.1.4/11.4.2 — A 35 total made of a 5 fee plus rides at 2 each pays for 15 rides. [verified] [receipt 1.1.1/1.1.4/11.1.2 xxh64:a59eb07f4482cd23]
+- 1.1.1/1.1.4/12.1.1 — Pre-algebra, Unit 11 (Roots, exponents, & scientific notation): unit organization and span [stipulation]
+- 1.1.1/1.1.4/12.1.2 — Computation record for Pre-algebra, Unit 11 (Roots, exponents, & scientific notation): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/12.1.2 xxh64:e30a9bf77f690039]
+- 1.1.1/1.1.4/12.2.1 — The square root of a is the nonnegative number whose square is a; the cube root of a is the number whose cube is a, and cube roots of negatives are negative. [stipulation]
+- 1.1.1/1.1.4/12.2.2 — The square root of 144 is 12. [verified] [receipt 1.1.1/1.1.4/12.1.2 xxh64:e30a9bf77f690039]
+- 1.1.1/1.1.4/12.2.3 — The cube root of 27 is 3. [verified] [receipt 1.1.1/1.1.4/12.1.2 xxh64:e30a9bf77f690039]
+- 1.1.1/1.1.4/12.2.4 — The cube root of -8 is -2. [verified] [receipt 1.1.1/1.1.4/12.1.2 xxh64:e30a9bf77f690039]
+- 1.1.1/1.1.4/12.2.5 — The square root of 0.25 is 0.5. [verified] [receipt 1.1.1/1.1.4/12.1.2 xxh64:e30a9bf77f690039]
+- 1.1.1/1.1.4/12.3.1 — Scientific notation writes a number as a decimal between 1 and 10 times a power of ten; the exponent counts the places the point moves. [stipulation]
+- 1.1.1/1.1.4/12.3.2 — 4.5 x 10^3 is the number 4500. [verified] [receipt 1.1.1/1.1.4/12.1.2 xxh64:e30a9bf77f690039]
+- 1.1.1/1.1.4/12.4.1 — Numbers in scientific notation multiply by multiplying the decimals and adding the exponents; addition and subtraction first align the powers of ten. [stipulation]
+- 1.1.1/1.1.4/12.4.2 — (2 x 10^3) x (3 x 10^4) = 6 x 10^7. [verified] [receipt 1.1.1/1.1.4/12.1.2 xxh64:e30a9bf77f690039]
+- 1.1.1/1.1.4/12.4.3 — (9 x 10^5) / (3 x 10^2) = 3 x 10^3. [verified] [receipt 1.1.1/1.1.4/12.1.2 xxh64:e30a9bf77f690039]
+- 1.1.1/1.1.4/13.1.1 — Pre-algebra, Unit 12 (Multi-step equations): unit organization and span [stipulation]
+- 1.1.1/1.1.4/13.1.2 — Computation record for Pre-algebra, Unit 12 (Multi-step equations): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/13.1.2 xxh64:ad10a0c70afca3ac]
+- 1.1.1/1.1.4/13.2.1 — Variables on both sides are gathered to one side by adding or subtracting the variable term, then the equation solves as a two-step equation. [stipulation]
+- 1.1.1/1.1.4/13.2.2 — The solution of 20 - 7x = 6x - 6 is x = 2. [verified] [receipt 1.1.1/1.1.4/13.1.2 xxh64:ad10a0c70afca3ac]
+- 1.1.1/1.1.4/13.2.3 — The solution of 3x + 4 = 2x + 10 is x = 6. [verified] [receipt 1.1.1/1.1.4/13.1.2 xxh64:ad10a0c70afca3ac]
+- 1.1.1/1.1.4/13.3.1 — A linear equation in one variable has exactly one solution, no solution (when it reduces to a false statement), or infinitely many solutions (when it reduces to an identity). [stipulation]
+- 1.1.1/1.1.4/13.3.2 — The equation x + 1 = x + 2 reduces to 1 = 2, so it has 0 solutions. [verified] [receipt 1.1.1/1.1.4/13.1.2 xxh64:ad10a0c70afca3ac]
+- 1.1.1/1.1.4/13.4.1 — Consecutive integers differ by 1 (odd and even consecutive integers by 2); their sums set up equations in the first integer. [stipulation]
+- 1.1.1/1.1.4/13.4.2 — Three consecutive integers summing to 48 start at 15. [verified] [receipt 1.1.1/1.1.4/13.1.2 xxh64:ad10a0c70afca3ac]
+- 1.1.1/1.1.4/14.1.1 — Pre-algebra, Unit 13 (Two-variable equations): unit organization and span [stipulation]
+- 1.1.1/1.1.4/14.1.2 — Computation record for Pre-algebra, Unit 13 (Two-variable equations): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/14.1.2 xxh64:abaab6aa83f5420c]
+- 1.1.1/1.1.4/14.2.1 — A proportional relationship graphs as a straight line through the origin; its steepness is the unit rate. [stipulation]
+- 1.1.1/1.1.4/14.2.2 — The proportional graph through (0, 0) and (4, 10) has unit rate 5/2. [verified] [receipt 1.1.1/1.1.4/14.1.2 xxh64:abaab6aa83f5420c]
+- 1.1.1/1.1.4/14.3.1 — The slope of a line is rise over run: the change in y divided by the change in x between two of its points; horizontal lines have slope 0. [stipulation]
+- 1.1.1/1.1.4/14.3.2 — The slope of the line through (1, 2) and (4, 8) is 2. [verified] [receipt 1.1.1/1.1.4/14.1.2 xxh64:abaab6aa83f5420c]
+- 1.1.1/1.1.4/14.3.3 — The slope of the line through (0, 5) and (3, 5) is 0. [verified] [receipt 1.1.1/1.1.4/14.1.2 xxh64:abaab6aa83f5420c]
+- 1.1.1/1.1.4/14.4.1 — Slope-intercept form is y = mx + b, with m the slope and b the y-intercept; a line is fixed by its slope and one point, or by two points. [stipulation]
+- 1.1.1/1.1.4/14.4.2 — The line with slope 3 through (0, -2) is y = 3x - 2; at x = 4 it reaches y = 10. [verified] [receipt 1.1.1/1.1.4/14.1.2 xxh64:abaab6aa83f5420c]
+- 1.1.1/1.1.4/14.4.3 — The line through (0, 1) and (2, 7) has slope 3 and equation y = 3x + 1. [verified] [receipt 1.1.1/1.1.4/14.1.2 xxh64:abaab6aa83f5420c]
+- 1.1.1/1.1.4/15.1.1 — Pre-algebra, Unit 14 (Functions and linear models): unit organization and span [stipulation]
+- 1.1.1/1.1.4/15.1.2 — Computation record for Pre-algebra, Unit 14 (Functions and linear models): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/15.1.2 xxh64:1832bf538dbbeb8f]
+- 1.1.1/1.1.4/15.2.1 — A function assigns to each input exactly one output; f(x) names the output of the function f at the input x. [stipulation]
+- 1.1.1/1.1.4/15.2.2 — For f(x) = 2x + 1, the value f(3) is 7. [verified] [receipt 1.1.1/1.1.4/15.1.2 xxh64:1832bf538dbbeb8f]
+- 1.1.1/1.1.4/15.2.3 — A relation with the input 2 assigned to both 5 and 9 is not a function, because one input has 2 outputs. [verified] [receipt 1.1.1/1.1.4/15.1.2 xxh64:1832bf538dbbeb8f]
+- 1.1.1/1.1.4/15.3.1 — A linear model y = mx + b describes a quantity starting at b and changing at the constant rate m per unit of x. [stipulation]
+- 1.1.1/1.1.4/15.3.2 — A plant 4 cm tall growing 2 cm per week stands at 16 cm after 6 weeks. [verified] [receipt 1.1.1/1.1.4/15.1.2 xxh64:1832bf538dbbeb8f]
+- 1.1.1/1.1.4/15.4.1 — Two linear functions compare by their rates of change and their starting values; the greater slope grows faster wherever both are increasing. [stipulation]
+- 1.1.1/1.1.4/15.4.2 — Between f(x) = 3x + 1 and g(x) = 2x + 5, the faster-growing function has slope 3. [verified] [receipt 1.1.1/1.1.4/15.1.2 xxh64:1832bf538dbbeb8f]
+- 1.1.1/1.1.4/15.5.1 — A graph represents a function exactly when every vertical line meets it at most once (the vertical line test); a table represents one when no input repeats with a different output. [stipulation]
+- 1.1.1/1.1.4/15.5.2 — The vertical line x = 2 meets the graph of y = x^2 at exactly 1 point, as a function requires. [verified] [receipt 1.1.1/1.1.4/15.1.2 xxh64:1832bf538dbbeb8f]
+- 1.1.1/1.1.4/16.1.1 — Pre-algebra, Unit 15 (Systems of equations): unit organization and span [stipulation]
+- 1.1.1/1.1.4/16.1.2 — Computation record for Pre-algebra, Unit 15 (Systems of equations): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/16.1.2 xxh64:bb4ad3321ad6c591]
+- 1.1.1/1.1.4/16.2.1 — A system of two linear equations is solved by the point where their graphs cross — the one pair (x, y) satisfying both equations at once. [stipulation]
+- 1.1.1/1.1.4/16.2.2 — The system y = x + 1 and y = -x + 5 crosses where x + 1 = -x + 5, at x = 2. [verified] [receipt 1.1.1/1.1.4/16.1.2 xxh64:bb4ad3321ad6c591]
+- 1.1.1/1.1.4/16.3.1 — Substitution solves one equation for a variable and substitutes into the other, reducing the system to one equation in one variable. [stipulation]
+- 1.1.1/1.1.4/16.3.2 — In the system x = y - 4 and 2y = x + 7, substituting gives 2y = y + 3, so y = 3. [verified] [receipt 1.1.1/1.1.4/16.1.2 xxh64:bb4ad3321ad6c591]
+- 1.1.1/1.1.4/16.3.3 — The system y = 4x - 17.5 and y + 2x = 6.5 meets at x = 4. [verified] [receipt 1.1.1/1.1.4/16.1.2 xxh64:bb4ad3321ad6c591]
+- 1.1.1/1.1.4/2.1.1 — Pre-algebra, Unit 1 (Factors and multiples): unit organization and span [stipulation]
+- 1.1.1/1.1.4/2.1.2 — Computation record for Pre-algebra, Unit 1 (Factors and multiples): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/2.1.2 xxh64:97367d6e1b23c7b4]
+- 1.1.1/1.1.4/2.2.1 — A factor of a whole number divides it exactly; a multiple of a whole number is a product of it with a whole number. Factor pairs multiply to the number itself. [stipulation]
+- 1.1.1/1.1.4/2.2.2 — The factor pairs of 24 are (1, 24), (2, 12), (3, 8), and (4, 6); 24 has 8 factors in all. [verified] [receipt 1.1.1/1.1.4/2.1.2 xxh64:97367d6e1b23c7b4]
+- 1.1.1/1.1.4/2.2.3 — The least common multiple of 4 and 6 is 12. [verified] [receipt 1.1.1/1.1.4/2.1.2 xxh64:97367d6e1b23c7b4]
+- 1.1.1/1.1.4/2.3.1 — A prime number has exactly two factors, 1 and itself; a composite number has more; 1 is neither prime nor composite. [stipulation]
+- 1.1.1/1.1.4/2.3.2 — The primes below 10 are 2, 3, 5, and 7: 4 primes in all. [verified] [receipt 1.1.1/1.1.4/2.1.2 xxh64:97367d6e1b23c7b4]
+- 1.1.1/1.1.4/2.3.3 — The greatest common factor of 12 and 18 is 6. [verified] [receipt 1.1.1/1.1.4/2.1.2 xxh64:97367d6e1b23c7b4]
+- 1.1.1/1.1.4/2.4.2 — 36 as a product of primes is 2 x 2 x 3 x 3, and 2 x 2 x 3 x 3 = 36. [verified] [receipt 1.1.1/1.1.4/2.1.2 xxh64:97367d6e1b23c7b4]
+- 1.1.1/1.1.4/3.1.1 — Pre-algebra, Unit 2 (Patterns): unit organization and span [stipulation]
+- 1.1.1/1.1.4/3.1.2 — Computation record for Pre-algebra, Unit 2 (Patterns): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/3.1.2 xxh64:79be56af8d7da7fe]
+- 1.1.1/1.1.4/3.2.1 — A pattern rule generates each term from its position or from the term before; two patterns can be compared term by term on a table or a graph. [stipulation]
+- 1.1.1/1.1.4/3.2.2 — The pattern 3, 6, 9, 12 grows by 3 each term; its 8th term is 24. [verified] [receipt 1.1.1/1.1.4/3.1.2 xxh64:79be56af8d7da7fe]
+- 1.1.1/1.1.4/3.2.3 — If one pattern runs 2, 4, 6, 8 and a second runs 5, 8, 11, 14, their 4th terms differ by 6. [verified] [receipt 1.1.1/1.1.4/3.1.2 xxh64:79be56af8d7da7fe]
+- 1.1.1/1.1.4/4.1.1 — Pre-algebra, Unit 3 (Ratios and rates): unit organization and span [stipulation]
+- 1.1.1/1.1.4/4.1.2 — Computation record for Pre-algebra, Unit 3 (Ratios and rates): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/4.1.2 xxh64:03942a69416f613e]
+- 1.1.1/1.1.4/4.2.1 — A ratio a:b compares two quantities; equivalent ratios multiply or divide both terms by the same nonzero number. [stipulation]
+- 1.1.1/1.1.4/4.2.2 — The ratio 4:6 in lowest terms is 2:3. [verified] [receipt 1.1.1/1.1.4/4.1.2 xxh64:03942a69416f613e]
+- 1.1.1/1.1.4/4.2.3 — A tape diagram for the ratio 2:3 with parts of 5 shows 15 in the second quantity when the first is 10. [verified] [receipt 1.1.1/1.1.4/4.1.2 xxh64:03942a69416f613e]
+- 1.1.1/1.1.4/4.3.1 — A rate compares quantities in different units; a unit rate has denominator 1 and is found by dividing. [stipulation]
+- 1.1.1/1.1.4/4.3.2 — 150 miles in 3 hours is a unit rate of 50 miles per hour. [verified] [receipt 1.1.1/1.1.4/4.1.2 xxh64:03942a69416f613e]
+- 1.1.1/1.1.4/5.1.1 — Pre-algebra, Unit 4 (Percentages): unit organization and span [stipulation]
+- 1.1.1/1.1.4/5.1.2 — Computation record for Pre-algebra, Unit 4 (Percentages): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/5.1.2 xxh64:f0aaf876f9fb0df6]
+- 1.1.1/1.1.4/5.2.1 — Percent means per hundred: p% is the fraction p/100 and the decimal p/100 written with the point moved two places left. [stipulation]
+- 1.1.1/1.1.4/5.2.2 — 35% as a decimal is 0.35. [verified] [receipt 1.1.1/1.1.4/5.1.2 xxh64:f0aaf876f9fb0df6]
+- 1.1.1/1.1.4/5.2.3 — 3/4 as a percent is 75%. [verified] [receipt 1.1.1/1.1.4/5.1.2 xxh64:f0aaf876f9fb0df6]
+- 1.1.1/1.1.4/5.3.1 — Percent of a number multiplies the number by the percent as a fraction or decimal. [stipulation]
+- 1.1.1/1.1.4/5.3.2 — 30% of 200 is 60. [verified] [receipt 1.1.1/1.1.4/5.1.2 xxh64:f0aaf876f9fb0df6]
+- 1.1.1/1.1.4/5.3.3 — 50% of 86 is 43. [verified] [receipt 1.1.1/1.1.4/5.1.2 xxh64:f0aaf876f9fb0df6]
+- 1.1.1/1.1.4/6.1.1 — Pre-algebra, Unit 5 (Exponents intro and order of operations): unit organization and span [stipulation]
+- 1.1.1/1.1.4/6.1.2 — Computation record for Pre-algebra, Unit 5 (Exponents intro and order of operations): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/6.1.2 xxh64:3c0b552a2257f2f7]
+- 1.1.1/1.1.4/6.2.1 — A power a^n is repeated multiplication of the base a, n times; any nonzero number to the zeroth power is 1. [stipulation]
+- 1.1.1/1.1.4/6.2.2 — 3^4 = 81. [verified] [receipt 1.1.1/1.1.4/6.1.2 xxh64:3c0b552a2257f2f7]
+- 1.1.1/1.1.4/6.2.3 — 5^0 = 1. [verified] [receipt 1.1.1/1.1.4/6.1.2 xxh64:3c0b552a2257f2f7]
+- 1.1.1/1.1.4/6.2.4 — 2^3 x 2^2 is a product of 5 factors of 2 in all: three factors from the first power and two from the second. [verified] [receipt 1.1.1/1.1.4/6.1.2 xxh64:3c0b552a2257f2f7]
+- 1.1.1/1.1.4/6.3.1 — Order of operations (convention): parentheses, then exponents, then multiplication and division left to right, then addition and subtraction left to right. [stipulation]
+- 1.1.1/1.1.4/6.3.2 — Under the order of operations, 6 + 2 x (5 - 3)^2 = 14. [verified] [receipt 1.1.1/1.1.4/6.1.2 xxh64:3c0b552a2257f2f7]
+- 1.1.1/1.1.4/7.1.1 — Pre-algebra, Unit 6 (Variables & expressions): unit organization and span [stipulation]
+- 1.1.1/1.1.4/7.1.2 — Computation record for Pre-algebra, Unit 6 (Variables & expressions): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/7.1.2 xxh64:586954e98aae9b6b]
+- 1.1.1/1.1.4/7.2.1 — An algebraic expression is built from terms; each term has a coefficient and may carry a variable part; a term with no variable is a constant. [stipulation]
+- 1.1.1/1.1.4/7.2.2 — In the expression 4x + 7, the coefficient of x is 4 and the constant is 7. [verified] [receipt 1.1.1/1.1.4/7.1.2 xxh64:586954e98aae9b6b]
+- 1.1.1/1.1.4/7.3.1 — Evaluating an expression substitutes a value for each variable and computes; the same expression gives different values for different inputs. [stipulation]
+- 1.1.1/1.1.4/7.3.2 — Evaluating 3x + 2 at x = 5 gives 17. [verified] [receipt 1.1.1/1.1.4/7.1.2 xxh64:586954e98aae9b6b]
+- 1.1.1/1.1.4/7.3.3 — Evaluating x^2 - 1 at x = 4 gives 15. [verified] [receipt 1.1.1/1.1.4/7.1.2 xxh64:586954e98aae9b6b]
+- 1.1.1/1.1.4/7.4.1 — Words translate to expressions operation by operation: 'five more than a number' is x + 5, 'three times a number' is 3x, 'a number decreased by two' is x - 2. [stipulation]
+- 1.1.1/1.1.4/7.4.2 — 'Twice a number, increased by 9' at the number 6 gives 21. [verified] [receipt 1.1.1/1.1.4/7.1.2 xxh64:586954e98aae9b6b]
+- 1.1.1/1.1.4/7.5.1 — The distributive property with variables: a(b + c) = ab + ac; like terms — terms with the same variable part — combine by adding coefficients. [stipulation]
+- 1.1.1/1.1.4/7.5.2 — 3(x + 4) expands to 3x + 12. [verified] [receipt 1.1.1/1.1.4/7.1.2 xxh64:586954e98aae9b6b]
+- 1.1.1/1.1.4/7.5.3 — 2x + 5x combines to 7x. [verified] [receipt 1.1.1/1.1.4/7.1.2 xxh64:586954e98aae9b6b]
+- 1.1.1/1.1.4/8.1.1 — Pre-algebra, Unit 7 (Equations & inequalities introduction): unit organization and span [stipulation]
+- 1.1.1/1.1.4/8.1.2 — Computation record for Pre-algebra, Unit 7 (Equations & inequalities introduction): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/8.1.2 xxh64:fdb69843db7dbd80]
+- 1.1.1/1.1.4/8.2.1 — An equation is a balance: doing the same thing to both sides keeps it true, and solving isolates the variable by the inverse operation. [stipulation]
+- 1.1.1/1.1.4/8.2.2 — A hanger balanced with x + 3 against 8 balances at x = 5. [verified] [receipt 1.1.1/1.1.4/8.1.2 xxh64:fdb69843db7dbd80]
+- 1.1.1/1.1.4/8.3.1 — An addition equation x + a = b solves by subtracting a from both sides; a subtraction equation x - a = b solves by adding a. [stipulation]
+- 1.1.1/1.1.4/8.3.2 — The solution of x + 9 = 17 is x = 8. [verified] [receipt 1.1.1/1.1.4/8.1.2 xxh64:fdb69843db7dbd80]
+- 1.1.1/1.1.4/8.3.3 — The solution of x - 4 = 11 is x = 15. [verified] [receipt 1.1.1/1.1.4/8.1.2 xxh64:fdb69843db7dbd80]
+- 1.1.1/1.1.4/8.3.4 — The solution of x + 2.5 = 6 is x = 3.5. [verified] [receipt 1.1.1/1.1.4/8.1.2 xxh64:fdb69843db7dbd80]
+- 1.1.1/1.1.4/8.4.1 — A multiplication equation ax = b solves by dividing both sides by a; a division equation x/a = b solves by multiplying both sides by a. [stipulation]
+- 1.1.1/1.1.4/8.4.2 — The solution of 6x = 42 is x = 7. [verified] [receipt 1.1.1/1.1.4/8.1.2 xxh64:fdb69843db7dbd80]
+- 1.1.1/1.1.4/8.4.3 — The solution of x/5 = 3 is x = 15. [verified] [receipt 1.1.1/1.1.4/8.1.2 xxh64:fdb69843db7dbd80]
+- 1.1.1/1.1.4/8.4.4 — The solution of (2/3)x = 8 is x = 12. [verified] [receipt 1.1.1/1.1.4/8.1.2 xxh64:fdb69843db7dbd80]
+- 1.1.1/1.1.4/8.5.1 — A worked solution is wrong when a step does different things to the two sides, or applies an operation that is not the inverse of the one shown. [stipulation]
+- 1.1.1/1.1.4/8.5.2 — Solving x + 5 = 12 by adding 5 to both sides would give x = 17, which fails the check: 17 + 5 = 22, not 12. [verified] [receipt 1.1.1/1.1.4/8.1.2 xxh64:fdb69843db7dbd80]
+- 1.1.1/1.1.4/9.1.1 — Pre-algebra, Unit 8 (Percent & rational number word problems): unit organization and span [stipulation]
+- 1.1.1/1.1.4/9.1.2 — Computation record for Pre-algebra, Unit 8 (Percent & rational number word problems): the exact computations the unit's verified claims cite [verified] [receipt 1.1.1/1.1.4/9.1.2 xxh64:3c44df8bb94e50f0]
+- 1.1.1/1.1.4/9.2.1 — Tax and tip add a percent of the price to the price; a discount subtracts a percent of the price; markup and commission are percents of cost or of sales. [stipulation]
+- 1.1.1/1.1.4/9.2.2 — A 20% discount on a price of 45 leaves 36 to pay. [verified] [receipt 1.1.1/1.1.4/9.1.2 xxh64:3c44df8bb94e50f0]
+- 1.1.1/1.1.4/9.2.3 — An 8% tax on a bill of 50 adds 4. [verified] [receipt 1.1.1/1.1.4/9.1.2 xxh64:3c44df8bb94e50f0]
+- 1.1.1/1.1.4/9.3.1 — Rational-number word problems track signed quantities — balances, temperatures, elevations — by adding and subtracting signed numbers in the story's order. [stipulation]
+- 1.1.1/1.1.4/9.3.2 — An account at -12 that receives a deposit of 30 stands at 18. [verified] [receipt 1.1.1/1.1.4/9.1.2 xxh64:3c44df8bb94e50f0]
+# Registry: False
+
+- 1.1.1/1.1.2/5.5.4 — 7 + 5 = 13. [refuted] [receipt 1.1.1/1.1.2/5.1.2 xxh64:82474003b198b9be]
+- 1.1.1/1.1.3/14.4.4 — 1/2 + 1/3 = 2/5. [refuted] [receipt 1.1.1/1.1.3/14.1.2 xxh64:cca7e8380704cc00]
+- 1.1.1/1.1.3/3.6.5 — 9 x 7 = 56. [refuted] [receipt 1.1.1/1.1.3/3.1.2 xxh64:c05d27d8e5411347]
+- 1.1.1/1.1.3/5.4.4 — 1/4 > 1/2. [refuted] [receipt 1.1.1/1.1.3/5.1.2 xxh64:ffdfa40f304fe5ea]
+- 1.1.1/1.1.4/12.4.4 — The square root of 16 is 8. [refuted] [receipt 1.1.1/1.1.4/12.1.2 xxh64:e30a9bf77f690039]
+- 1.1.1/1.1.4/5.3.4 — 50% of 200 is 25. [refuted] [receipt 1.1.1/1.1.4/5.1.2 xxh64:f0aaf876f9fb0df6]
+# Registry: Unknown
+
+- 1.1.1/1.1.1/1.2.1 — Census of the Khan Academy mathematics curriculum (khanacademy.org/math, fetched 2026-12-09): 91 listed course entries; 24 canonical courses rendered with at least 234 units; the five required inclusions mapped; four statistics courses enumerated-but-held-out [attributed]
+- 1.1.1/1.1.1/2.1.1 — Census gaps and deferred items: six course pages did not render in leg 1; Kindergarten's own distillation deferred to tranche 2 [open]
+- 1.1.1/1.1.1/2.1.2 — Statistics-adjacent units inside non-statistics courses (6th grade Unit 11; 8th grade Unit 7; Precalculus Unit 8) ride with their courses and are flagged, per the recorded reading of the hold-out ruling [attributed]
+- 1.1.1/1.1.3/2.5.1 — Commutative property of multiplication: for all whole numbers a and b, a x b = b x a. [attributed]
+- 1.1.1/1.1.4/2.4.1 — Every composite number factors into primes in exactly one way (up to order): its prime factorization. [attributed]
+# Registry: Fiction
+
+None entered.
+# Census gaps and deferred items
+
+Open items carried by the baseline Oracle:
+
+- The Khan Academy course pages for Kindergarten math, 7th grade, Algebra 1, Algebra basics, Integrated math 3, and Differential equations did not render during the leg-1 census (2026-12-09); those courses are enumerated from the listing only, and their unit-level enumeration awaits the census pass of the tranche that distills them.
+- Kindergarten's span is covered in tranche 1 by Early math review; Kindergarten's own distillation is deferred to tranche 2.
+- Several rendered pages collapsed some units' topic lists (named in the affected unit organization scrolls); where a topic list was not rendered, the distillation organizes the unit's span itself and says so in that unit's organization scroll.
+# Statistics-adjacent units inside non-statistics courses
+
+The census flags three statistics-adjacent units sitting inside non-statistics courses: 6th grade, Unit 11 (Data and statistics); 8th grade, Unit 7 (Data and modeling); Precalculus, Unit 8 (Probability and combinatorics). Will's hold-out ruling names statistics/probability course material; as recorded here, these units ride with their own courses in their tranches and are flagged at this scroll and in the census file, so the boundary of the hold-out stays visible rather than silent.
+# Course: Early math review
+
+Khan Academy course 'Early math review' (khanacademy.org/math/early-math), 120 skills, 8 units.
+
+This book of the baseline Oracle distills the course in census order, unit by unit.
+
+Units:
+- Unit 1: Counting
+- Unit 2: Addition and subtraction intro
+- Unit 3: Place value (tens and hundreds)
+- Unit 4: Addition and subtraction within 20
+- Unit 5: Addition and subtraction within 100
+- Unit 6: Addition and subtraction within 1000
+- Unit 7: Measurement and data
+- Unit 8: Geometry
+# Early math review — Unit 1: Counting
+
+The course opens with counting: counting objects one by one, counting in order, and the count sequence to 120. The census render collapsed this unit's topic list; the topics below are the distillation's organization of the unit's span.
+
+Topics:
+- Counting objects
+- Counting in order
+- Counting by tens
+# Computation record — Early math review, Unit 1: Counting
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 8 = 8
+- 5 + 3 = 8
+- 17 + 1 = 18
+- 20 - 1 = 19
+- 40 + 10 = 50
+- 100 / 10 = 10
+# Early math review — Counting — Counting objects
+
+Counting a set of objects means saying the number words in order, one word for each object, and the last word said is the number of objects in the set.
+# Early math review — Counting — Counting objects
+
+A set of 8 objects counted in any order still counts to 8.
+
+Computation: 8 = 8 (unit computation record, 1.1.1/1.1.2/2.1.2).
+# Early math review — Counting — Counting objects
+
+Counting 5 objects and then 3 more objects gives 8 objects in all.
+
+Computation: 5 + 3 = 8 (unit computation record, 1.1.1/1.1.2/2.1.2).
+# Early math review — Counting — Counting in order
+
+The whole numbers count in order 0, 1, 2, 3, 4, 5, and so on; each next number is one more than the number before it.
+# Early math review — Counting — Counting in order
+
+The number that comes just after 17 when counting is 18.
+
+Computation: 17 + 1 = 18 (unit computation record, 1.1.1/1.1.2/2.1.2).
+# Early math review — Counting — Counting in order
+
+The number that comes just before 20 when counting is 19.
+
+Computation: 20 - 1 = 19 (unit computation record, 1.1.1/1.1.2/2.1.2).
+# Early math review — Counting — Counting by tens
+
+Skip counting by tens runs 10, 20, 30, 40, 50, and so on; each step adds ten.
+# Early math review — Counting — Counting by tens
+
+Counting by tens, the number after 40 is 50.
+
+Computation: 40 + 10 = 50 (unit computation record, 1.1.1/1.1.2/2.1.2).
+# Early math review — Counting — Counting by tens
+
+There are 10 tens in 100.
+
+Computation: 100 / 10 = 10 (unit computation record, 1.1.1/1.1.2/2.1.2).
+# Early math review — Unit 2: Addition and subtraction intro
+
+Addition as putting together and adding to; subtraction as taking apart and taking from; small numbers made in different ways; addition and subtraction as inverse operations.
+
+Topics:
+- What addition means
+- What subtraction means
+- Making small numbers
+- Relate addition and subtraction
+# Computation record — Early math review, Unit 2: Addition and subtraction intro
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 4 + 3 = 7
+- 6 - 2 = 4
+- 5 - 2 = 3
+- 10 - 6 = 4
+- 10 - 4 = 6
+- 4 + 5 = 9
+# Early math review — Addition and subtraction intro — What addition means
+
+Addition joins two quantities into one total: the numbers joined are the addends and the total is the sum.
+# Early math review — Addition and subtraction intro — What addition means
+
+Putting 4 objects with 3 objects gives 7 objects in all.
+
+Computation: 4 + 3 = 7 (unit computation record, 1.1.1/1.1.2/3.1.2).
+# Early math review — Addition and subtraction intro — What subtraction means
+
+Subtraction takes one quantity away from another; the result is the difference.
+# Early math review — Addition and subtraction intro — What subtraction means
+
+Taking 2 objects away from 6 objects leaves 4 objects.
+
+Computation: 6 - 2 = 4 (unit computation record, 1.1.1/1.1.2/3.1.2).
+# Early math review — Addition and subtraction intro — Making small numbers
+
+A number can be made by adding two smaller numbers in several ways; these are the number's addition pairs.
+# Early math review — Addition and subtraction intro — Making small numbers
+
+5 can be made as 2 + 3.
+
+Computation: 5 - 2 = 3 (unit computation record, 1.1.1/1.1.2/3.1.2).
+# Early math review — Addition and subtraction intro — Making small numbers
+
+10 can be made as 6 + 4.
+
+Computation: 10 - 6 = 4 (unit computation record, 1.1.1/1.1.2/3.1.2).
+# Early math review — Addition and subtraction intro — Relate addition and subtraction
+
+Subtraction is the inverse of addition: a - b = c holds exactly when c + b = a.
+# Early math review — Addition and subtraction intro — Relate addition and subtraction
+
+Because 6 + 4 = 10, it follows that 10 - 4 = 6.
+
+Computation: 10 - 4 = 6 (unit computation record, 1.1.1/1.1.2/3.1.2).
+# Early math review — Addition and subtraction intro — Relate addition and subtraction
+
+Because 9 - 5 = 4, it follows that 4 + 5 = 9.
+
+Computation: 4 + 5 = 9 (unit computation record, 1.1.1/1.1.2/3.1.2).
+# Early math review — Unit 3: Place value (tens and hundreds)
+
+Digits hold places: ones, tens, hundreds. A three-digit number is hundreds plus tens plus ones, and comparing three-digit numbers starts at the hundreds place.
+
+Topics:
+- Tens and hundreds
+- Comparing three-digit numbers
+# Computation record — Early math review, Unit 3: Place value (tens and hundreds)
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 347 - 300 - 40 = 7
+- 2*100 + 5*10 + 9 = 259
+- 512 / 100 = 5
+- 350 / 10 % 10 = 5
+# Early math review — Place value (tens and hundreds) — Tens and hundreds
+
+In a three-digit number the leftmost digit counts hundreds, the next counts tens, and the rightmost counts ones; 10 tens make 100 and 10 ones make 10.
+# Early math review — Place value (tens and hundreds) — Tens and hundreds
+
+The number 347 is 3 hundreds + 4 tens + 7 ones.
+
+Computation: 347 - 300 - 40 = 7 (unit computation record, 1.1.1/1.1.2/4.1.2).
+# Early math review — Place value (tens and hundreds) — Tens and hundreds
+
+2 hundreds + 5 tens + 9 ones is the number 259.
+
+Computation: 2*100 + 5*10 + 9 = 259 (unit computation record, 1.1.1/1.1.2/4.1.2).
+# Early math review — Place value (tens and hundreds) — Comparing three-digit numbers
+
+To compare two three-digit numbers, compare the hundreds digits first; if they tie, compare the tens, then the ones. The symbols <, =, > record less than, equal to, greater than.
+# Early math review — Place value (tens and hundreds) — Comparing three-digit numbers
+
+512 compared with 489: 512 is the greater number, since 5 hundreds exceed 4 hundreds.
+
+Computation: 512 / 100 = 5 (unit computation record, 1.1.1/1.1.2/4.1.2).
+# Early math review — Place value (tens and hundreds) — Comparing three-digit numbers
+
+305 and 350: 350 is greater, because the tens digits compare as 5 > 0.
+
+Computation: 350 / 10 % 10 = 5 (unit computation record, 1.1.1/1.1.2/4.1.2).
+# Early math review — Unit 4: Addition and subtraction within 20
+
+Fluency within 20: adding with ten frames and place-value blocks, making a ten, the meaning of the equal sign, and missing numbers in addition and subtraction sentences.
+
+Topics:
+- Addition within 20
+- Subtraction within 20
+- The equal sign
+- Missing number within 20
+# Computation record — Early math review, Unit 4: Addition and subtraction within 20
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 7 + 6 = 13
+- 8 + 7 = 15
+- 5 + 3 + 6 = 14
+- 13 - 5 = 8
+- 17 - 9 = 8
+- 5 + 4 = 9
+- 14 - 6 = 8
+- 15 - 9 = 6
+- 7 + 5 = 12
+# Early math review — Addition and subtraction within 20 — Addition within 20
+
+A sum of two one-digit numbers can be found by making a ten first: 7 + 6 = 7 + 3 + 3, filling the ten and adding what is left.
+# Early math review — Addition and subtraction within 20 — Addition within 20
+
+7 + 6 = 13.
+
+Computation: 7 + 6 = 13 (unit computation record, 1.1.1/1.1.2/5.1.2).
+# Early math review — Addition and subtraction within 20 — Addition within 20
+
+8 + 7 = 15.
+
+Computation: 8 + 7 = 15 (unit computation record, 1.1.1/1.1.2/5.1.2).
+# Early math review — Addition and subtraction within 20 — Addition within 20
+
+5 + 3 + 6 = 14.
+
+Computation: 5 + 3 + 6 = 14 (unit computation record, 1.1.1/1.1.2/5.1.2).
+# Early math review — Addition and subtraction within 20 — Subtraction within 20
+
+Subtraction within 20 can be done by counting back, or by thinking of the missing addend: 13 - 5 asks what added to 5 makes 13.
+# Early math review — Addition and subtraction within 20 — Subtraction within 20
+
+13 - 5 = 8.
+
+Computation: 13 - 5 = 8 (unit computation record, 1.1.1/1.1.2/5.1.2).
+# Early math review — Addition and subtraction within 20 — Subtraction within 20
+
+17 - 9 = 8.
+
+Computation: 17 - 9 = 8 (unit computation record, 1.1.1/1.1.2/5.1.2).
+# Early math review — Addition and subtraction within 20 — The equal sign
+
+The equal sign means the expressions on its two sides have the same value; it does not mean 'the answer comes next'.
+# Early math review — Addition and subtraction within 20 — The equal sign
+
+5 + 4 and 9 have the same value, so 5 + 4 = 9 is a true sentence, and 9 = 9 is the same fact written the other way.
+
+Computation: 5 + 4 = 9 (unit computation record, 1.1.1/1.1.2/5.1.2).
+# Early math review — Addition and subtraction within 20 — Missing number within 20
+
+A missing addend is found by subtracting the known addend from the sum; a missing number in a subtraction sentence is found by adding or subtracting the two known numbers, as its place requires.
+# Early math review — Addition and subtraction within 20 — Missing number within 20
+
+In the sentence ? + 6 = 14, the missing number is 8.
+
+Computation: 14 - 6 = 8 (unit computation record, 1.1.1/1.1.2/5.1.2).
+# Early math review — Addition and subtraction within 20 — Missing number within 20
+
+In the sentence 15 - ? = 9, the missing number is 6.
+
+Computation: 15 - 9 = 6 (unit computation record, 1.1.1/1.1.2/5.1.2).
+# Refuted claim — Early math review — Addition and subtraction within 20 — Missing number within 20
+
+Claim: 7 + 5 = 13.
+
+Refuted: Counting on from 7 by 5 lands at 12; the unit computation record computes 7 + 5 = 12.
+# Early math review — Unit 5: Addition and subtraction within 100
+
+Two-digit addition and subtraction, with and without regrouping; adding ones and tens separately; strategies such as making tens and using the number line; word problems, including 'more' and 'fewer' comparisons, and missing-value problems.
+
+Topics:
+- Adding 1s and 10s
+- Adding two-digit numbers
+- Subtracting two-digit numbers
+- Word problems within 100
+- Missing value problems within 100
+# Computation record — Early math review, Unit 5: Addition and subtraction within 100
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 46 + 10 = 56
+- 46 + 1 = 47
+- 35 + 24 = 59
+- 47 + 38 = 85
+- 53 + 17 = 70
+- 68 - 25 = 43
+- 82 - 37 = 45
+- 28 + 14 = 42
+- 73 - 29 = 44
+- 45 + 18 = 63
+# Early math review — Addition and subtraction within 100 — Adding 1s and 10s
+
+Adding 10 to a two-digit number raises the tens digit by one and leaves the ones digit unchanged.
+# Early math review — Addition and subtraction within 100 — Adding 1s and 10s
+
+46 + 10 = 56.
+
+Computation: 46 + 10 = 56 (unit computation record, 1.1.1/1.1.2/6.1.2).
+# Early math review — Addition and subtraction within 100 — Adding 1s and 10s
+
+46 + 1 = 47.
+
+Computation: 46 + 1 = 47 (unit computation record, 1.1.1/1.1.2/6.1.2).
+# Early math review — Addition and subtraction within 100 — Adding two-digit numbers
+
+Two-digit numbers add place by place: ones with ones, tens with tens; when the ones reach ten, ten ones regroup as one ten.
+# Early math review — Addition and subtraction within 100 — Adding two-digit numbers
+
+35 + 24 = 59.
+
+Computation: 35 + 24 = 59 (unit computation record, 1.1.1/1.1.2/6.1.2).
+# Early math review — Addition and subtraction within 100 — Adding two-digit numbers
+
+47 + 38 = 85.
+
+Computation: 47 + 38 = 85 (unit computation record, 1.1.1/1.1.2/6.1.2).
+# Early math review — Addition and subtraction within 100 — Adding two-digit numbers
+
+53 + 17, making a ten from 53 + 7 and adding the remaining 10, gives 70.
+
+Computation: 53 + 17 = 70 (unit computation record, 1.1.1/1.1.2/6.1.2).
+# Early math review — Addition and subtraction within 100 — Subtracting two-digit numbers
+
+Two-digit numbers subtract place by place; when the ones are not enough, one ten regroups as ten ones.
+# Early math review — Addition and subtraction within 100 — Subtracting two-digit numbers
+
+68 - 25 = 43.
+
+Computation: 68 - 25 = 43 (unit computation record, 1.1.1/1.1.2/6.1.2).
+# Early math review — Addition and subtraction within 100 — Subtracting two-digit numbers
+
+82 - 37 = 45.
+
+Computation: 82 - 37 = 45 (unit computation record, 1.1.1/1.1.2/6.1.2).
+# Early math review — Addition and subtraction within 100 — Word problems within 100
+
+A word problem within 100 is solved by choosing the operation its story describes: joining or separating quantities is addition or subtraction, and comparing two quantities is subtraction.
+# Early math review — Addition and subtraction within 100 — Word problems within 100
+
+A class with 28 students gains 14 more; the class then has 42 students.
+
+Computation: 28 + 14 = 42 (unit computation record, 1.1.1/1.1.2/6.1.2).
+# Early math review — Addition and subtraction within 100 — Word problems within 100
+
+Of 73 crayons, 29 are used up; 44 crayons remain.
+
+Computation: 73 - 29 = 44 (unit computation record, 1.1.1/1.1.2/6.1.2).
+# Early math review — Addition and subtraction within 100 — Missing value problems within 100
+
+In a + b = c with one number missing, the missing number is found from the other two: a missing addend by subtracting, a missing starting number by adding.
+# Early math review — Addition and subtraction within 100 — Missing value problems within 100
+
+In the sentence ? - 18 = 45, the missing number is 63.
+
+Computation: 45 + 18 = 63 (unit computation record, 1.1.1/1.1.2/6.1.2).
+# Early math review — Unit 6: Addition and subtraction within 1000
+
+Three-digit addition and subtraction: skip counting by hundreds, breaking apart by place value, adding with groups of ten and a hundred, and choosing strategies.
+
+Topics:
+- Skip counting by 100s
+- Adding two- and three-digit numbers
+- Subtracting two- and three-digit numbers
+# Computation record — Early math review, Unit 6: Addition and subtraction within 1000
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 300 + 100 = 400
+- 356 + 247 = 603
+- 499 + 1 = 500
+- 705 - 268 = 437
+- 1000 - 1 = 999
+# Early math review — Addition and subtraction within 1000 — Skip counting by 100s
+
+Skip counting by hundreds runs 100, 200, 300, and so on; each step adds one hundred.
+# Early math review — Addition and subtraction within 1000 — Skip counting by 100s
+
+Skip counting by hundreds from 300, the next number is 400.
+
+Computation: 300 + 100 = 400 (unit computation record, 1.1.1/1.1.2/7.1.2).
+# Early math review — Addition and subtraction within 1000 — Adding two- and three-digit numbers
+
+Three-digit addition breaks apart by place value: hundreds with hundreds, tens with tens, ones with ones, regrouping whenever a place reaches ten.
+# Early math review — Addition and subtraction within 1000 — Adding two- and three-digit numbers
+
+356 + 247 = 603.
+
+Computation: 356 + 247 = 603 (unit computation record, 1.1.1/1.1.2/7.1.2).
+# Early math review — Addition and subtraction within 1000 — Adding two- and three-digit numbers
+
+499 + 1, by regrouping through every place, gives 500.
+
+Computation: 499 + 1 = 500 (unit computation record, 1.1.1/1.1.2/7.1.2).
+# Early math review — Addition and subtraction within 1000 — Subtracting two- and three-digit numbers
+
+Three-digit subtraction breaks apart by place value and regroups a hundred as ten tens, or a ten as ten ones, when a place is not enough.
+# Early math review — Addition and subtraction within 1000 — Subtracting two- and three-digit numbers
+
+705 - 268 = 437.
+
+Computation: 705 - 268 = 437 (unit computation record, 1.1.1/1.1.2/7.1.2).
+# Early math review — Addition and subtraction within 1000 — Subtracting two- and three-digit numbers
+
+1000 - 1 = 999.
+
+Computation: 1000 - 1 = 999 (unit computation record, 1.1.1/1.1.2/7.1.2).
+# Early math review — Unit 7: Measurement and data
+
+Measuring length in centimeters, meters, inches, and feet; estimating lengths; and reading picture graphs, bar graphs, and line plots. The census render showed the measuring-length topic in full; the remaining topics are the distillation's organization of the unit's span.
+
+Topics:
+- Measuring length
+- Estimating length
+- Picture graphs and bar graphs
+- Line plots
+# Computation record — Early math review, Unit 7: Measurement and data
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 3 m in cm = 300
+- 2 ft in in = 24
+- 18 = 18
+- 4 * 3 = 12
+- 2 + 5 + 3 = 10
+# Early math review — Measurement and data — Measuring length
+
+Length is measured by counting how many unit lengths fit along an object, with no gaps or overlaps; the same object measures to a larger number in a smaller unit.
+# Early math review — Measurement and data — Measuring length
+
+A length of 3 meters is 300 centimeters.
+
+Computation: 3 m in cm = 300 (unit computation record, 1.1.1/1.1.2/8.1.2).
+# Early math review — Measurement and data — Measuring length
+
+A length of 2 feet is 24 inches.
+
+Computation: 2 ft in in = 24 (unit computation record, 1.1.1/1.1.2/8.1.2).
+# Early math review — Measurement and data — Estimating length
+
+Estimating a length means comparing the object with a known benchmark length, such as a centimeter (about a fingernail's width) or a meter (about a doorway's width).
+# Early math review — Measurement and data — Estimating length
+
+A pencil of about 18 cm is closer to 18 cm than to 180 cm.
+
+Computation: 18 = 18 (unit computation record, 1.1.1/1.1.2/8.1.2).
+# Early math review — Measurement and data — Picture graphs and bar graphs
+
+A picture graph uses one symbol per counted object (or per fixed group); a bar graph uses bar lengths; both are read by counting symbols or reading the bar against its scale.
+# Early math review — Measurement and data — Picture graphs and bar graphs
+
+A picture graph with 4 rows of 3 symbols, one symbol per object, shows 12 objects.
+
+Computation: 4 * 3 = 12 (unit computation record, 1.1.1/1.1.2/8.1.2).
+# Early math review — Measurement and data — Line plots
+
+A line plot marks each measurement with an X above its place on a number line; the most crowded place is the most common measurement.
+# Early math review — Measurement and data — Line plots
+
+A line plot with X marks of counts 2, 5, and 3 records 10 measurements in all.
+
+Computation: 2 + 5 + 3 = 10 (unit computation record, 1.1.1/1.1.2/8.1.2).
+# Early math review — Unit 8: Geometry
+
+Recognizing and naming shapes, composing larger shapes from smaller ones, and cutting shapes into equal parts — the seed of fractions. The census render showed the composing topic; the remaining topics are the distillation's organization of the unit's span.
+
+Topics:
+- Recognizing shapes
+- Composing shapes
+- Equal parts of shapes
+# Computation record — Early math review, Unit 8: Geometry
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 6 + 3 = 9
+- two halves = 1
+- 1/4 + 1/4 = 1/2
+# Early math review — Geometry — Recognizing shapes
+
+A shape is named by its sides and corners: a triangle has 3 sides, a quadrilateral 4, a pentagon 5, and a hexagon 6; a circle has no straight sides.
+# Early math review — Geometry — Recognizing shapes
+
+A hexagon and a triangle together have 9 sides.
+
+Computation: 6 + 3 = 9 (unit computation record, 1.1.1/1.1.2/9.1.2).
+# Early math review — Geometry — Composing shapes
+
+Small shapes compose into larger ones: two right triangles can make a rectangle, and tangram pieces rearrange into many figures without changing total area.
+# Early math review — Geometry — Composing shapes
+
+Two triangles, each half of the same square, compose to 1 whole square.
+
+Computation: two halves = 1 (unit computation record, 1.1.1/1.1.2/9.1.2).
+# Early math review — Geometry — Equal parts of shapes
+
+Cutting a shape into 2 equal parts makes halves, into 3 equal parts thirds, and into 4 equal parts fourths (quarters); the parts are equal shares of the whole.
+# Early math review — Geometry — Equal parts of shapes
+
+One fourth plus one fourth of the same whole is 1/2 of the whole.
+
+Computation: 1/4 + 1/4 = 1/2 (unit computation record, 1.1.1/1.1.2/9.1.2).
+# Course: Arithmetic
+
+Khan Academy course 'Arithmetic' (khanacademy.org/math/arithmetic), 203 skills, 19 units.
+
+This book of the baseline Oracle distills the course in census order, unit by unit.
+
+Units:
+- Unit 1: Intro to multiplication
+- Unit 2: 1-digit multiplication
+- Unit 3: Intro to division
+- Unit 4: Understand fractions
+- Unit 5: Place value through 1,000,000
+- Unit 6: Add and subtract through 1,000,000
+- Unit 7: Multiply 1- and 2-digit numbers
+- Unit 8: Divide with remainders
+- Unit 9: Add and subtract fractions (like denominators)
+- Unit 10: Multiply fractions
+- Unit 11: Decimals and place value
+- Unit 12: Add and subtract decimals
+- Unit 13: Add and subtract fractions (different denominators)
+- Unit 14: Multiply and divide multi-digit numbers
+- Unit 15: Divide fractions
+- Unit 16: Multiply and divide decimals
+- Unit 17: Exponents and powers of ten
+- Unit 18: Add and subtract negative numbers
+- Unit 19: Multiply and divide negative numbers
+# Arithmetic — Unit 1: Intro to multiplication
+
+Multiplication introduced as equal groups, repeated addition, arrays, and skips on the number line; the commutative property closes the unit.
+
+Topics:
+- Multiplication as equal groups
+- Multiplication on the number line
+- Multiplication with arrays
+- Commutative property of multiplication
+# Computation record — Arithmetic, Unit 1: Intro to multiplication
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 4 * 3 = 12
+- 3 * 4 = 12
+- 5 * 6 = 30
+- 6 * 4 = 24
+# Arithmetic — Intro to multiplication — Multiplication as equal groups
+
+Multiplication a x b counts equal groups: a groups of b objects each, and equally b groups of a; its result is the product.
+# Arithmetic — Intro to multiplication — Multiplication as equal groups
+
+Multiplication as repeated addition: a x b is b added to itself a times, so 4 x 3 = 3 + 3 + 3 + 3.
+# Arithmetic — Intro to multiplication — Multiplication as equal groups
+
+4 groups of 3 objects hold 12 objects in all.
+
+Computation: 4 * 3 = 12 (unit computation record, 1.1.1/1.1.3/2.1.2).
+# Arithmetic — Intro to multiplication — Multiplication on the number line
+
+On the number line, a x b is a jumps of length b starting from 0, landing at the product.
+# Arithmetic — Intro to multiplication — Multiplication on the number line
+
+3 jumps of 4 on the number line land at 12.
+
+Computation: 3 * 4 = 12 (unit computation record, 1.1.1/1.1.3/2.1.2).
+# Arithmetic — Intro to multiplication — Multiplication with arrays
+
+An array of a rows with b objects in each row holds a x b objects; turning the array on its side swaps rows and columns without changing the count.
+# Arithmetic — Intro to multiplication — Multiplication with arrays
+
+An array of 5 rows of 6 holds 30 objects.
+
+Computation: 5 * 6 = 30 (unit computation record, 1.1.1/1.1.3/2.1.2).
+# Arithmetic — Intro to multiplication — Commutative property of multiplication
+
+Commutative property of multiplication: for all whole numbers a and b, a x b = b x a.
+# Arithmetic — Intro to multiplication — Commutative property of multiplication
+
+6 x 4 and 4 x 6 both equal 24.
+
+Computation: 6 * 4 = 24 (unit computation record, 1.1.1/1.1.3/2.1.2).
+# Arithmetic — Unit 2: 1-digit multiplication
+
+The one-digit multiplication facts, grouped by factor: by 0 and 1, by 2 and 4, by 5 and 10, by 3 and 6, and by 7, 8, and 9.
+
+Topics:
+- Multiply by 0 or 1
+- Multiply by 2 or 4
+- Multiply by 5 or 10
+- Multiply by 3 or 6
+- Multiply by 7, 8, or 9
+# Computation record — Arithmetic, Unit 2: 1-digit multiplication
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 7 * 0 = 0
+- 1 * 9 = 9
+- 2 * 8 = 16
+- 4 * 7 = 28
+- 3 * 2 = 6
+- 5 * 9 = 45
+- 10 * 6 = 60
+- 4 * 2 = 8
+- 3 * 7 = 21
+- 6 * 8 = 48
+- 7 * 8 = 56
+- 9 * 7 = 63
+- 9 * 9 = 81
+- 9 * 7 = 63
+# Derivation: 9 x 7 = 63
+
+derivation-for: 1.1.1/1.1.3/3.6.3
+
+step 1 [unfold]: 9 x 7 = 7 + 7 + 7 + 7 + 7 + 7 + 7 + 7 + 7 — from 1.1.1/1.1.3/2.2.2
+step 2 [evaluate]: 7 + 7 + 7 + 7 + 7 + 7 + 7 + 7 + 7 = 63 — from step 1, 1.1.1/1.1.3/3.1.2
+step 3 [conclude]: 9 x 7 = 63 — from step 1, step 2
+# Arithmetic — 1-digit multiplication — Multiply by 0 or 1
+
+Any number multiplied by 0 is 0, and any number multiplied by 1 is itself.
+# Arithmetic — 1-digit multiplication — Multiply by 0 or 1
+
+7 x 0 = 0 and 7 x 1 = 7.
+
+Computation: 7 * 0 = 0 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 0 or 1
+
+1 x 9 = 9.
+
+Computation: 1 * 9 = 9 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 2 or 4
+
+Multiplying by 2 doubles a number; multiplying by 4 doubles it twice.
+# Arithmetic — 1-digit multiplication — Multiply by 2 or 4
+
+2 x 8 = 16.
+
+Computation: 2 * 8 = 16 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 2 or 4
+
+4 x 7 = 28.
+
+Computation: 4 * 7 = 28 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 2 or 4
+
+3 x 2 = 6.
+
+Computation: 3 * 2 = 6 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 5 or 10
+
+Products with 5 end in 0 or 5; multiplying a whole number by 10 appends a zero, shifting every digit one place left.
+# Arithmetic — 1-digit multiplication — Multiply by 5 or 10
+
+5 x 9 = 45.
+
+Computation: 5 * 9 = 45 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 5 or 10
+
+10 x 6 = 60.
+
+Computation: 10 * 6 = 60 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 5 or 10
+
+4 x 2 = 8.
+
+Computation: 4 * 2 = 8 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 3 or 6
+
+Multiplying by 6 is multiplying by 3 and then doubling.
+# Arithmetic — 1-digit multiplication — Multiply by 3 or 6
+
+3 x 7 = 21.
+
+Computation: 3 * 7 = 21 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 3 or 6
+
+6 x 8 = 48.
+
+Computation: 6 * 8 = 48 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 7, 8, or 9
+
+The remaining one-digit facts are anchored by known ones: 8 x 7 is double 4 x 7, and 9 x a is 10 x a minus a.
+# Arithmetic — 1-digit multiplication — Multiply by 7, 8, or 9
+
+7 x 8 = 56.
+
+Computation: 7 * 8 = 56 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 7, 8, or 9
+
+9 x 7 = 63.
+
+Computation: 9 * 7 = 63 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Arithmetic — 1-digit multiplication — Multiply by 7, 8, or 9
+
+9 x 9 = 81.
+
+Computation: 9 * 9 = 81 (unit computation record, 1.1.1/1.1.3/3.1.2).
+# Refuted claim — Arithmetic — 1-digit multiplication — Multiply by 7, 8, or 9
+
+Claim: 9 x 7 = 56.
+
+Refuted: 56 is 8 x 7 (and 9 x 6 is 54); the unit computation record computes 9 x 7 = 63, and a derivation ledger in this unit grounds the same fact from the repeated-addition definition.
+# Arithmetic — Unit 3: Intro to division
+
+Division as sharing into equal groups and as the inverse of multiplication; the one-digit division facts, tied to the multiplication table.
+
+Topics:
+- Divide by 1, 2, or 4
+- Divide by 5 or 10
+- Divide by 3 or 6
+- Divide by 7, 8, or 9
+- Multiplication and division word problems
+# Computation record — Arithmetic, Unit 3: Intro to division
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 12 / 2 = 6
+- 12 / 4 = 3
+- 45 / 5 = 9
+- 70 / 10 = 7
+- 42 / 6 = 7
+- 24 / 3 = 8
+- 56 / 8 = 7
+- 81 / 9 = 9
+- 36 / 6 = 6
+# Arithmetic — Intro to division — Divide by 1, 2, or 4
+
+Division a / b asks how many groups of b make a, or how many objects fall in each of b equal groups; dividing by 1 leaves a number unchanged.
+# Arithmetic — Intro to division — Divide by 1, 2, or 4
+
+12 / 2 = 6.
+
+Computation: 12 / 2 = 6 (unit computation record, 1.1.1/1.1.3/4.1.2).
+# Arithmetic — Intro to division — Divide by 1, 2, or 4
+
+12 / 4 = 3.
+
+Computation: 12 / 4 = 3 (unit computation record, 1.1.1/1.1.3/4.1.2).
+# Arithmetic — Intro to division — Divide by 5 or 10
+
+Division facts with 5 and 10 are read back from multiplication by 5 and by 10.
+# Arithmetic — Intro to division — Divide by 5 or 10
+
+45 / 5 = 9.
+
+Computation: 45 / 5 = 9 (unit computation record, 1.1.1/1.1.3/4.1.2).
+# Arithmetic — Intro to division — Divide by 5 or 10
+
+70 / 10 = 7.
+
+Computation: 70 / 10 = 7 (unit computation record, 1.1.1/1.1.3/4.1.2).
+# Arithmetic — Intro to division — Divide by 3 or 6
+
+A division fact and its multiplication fact form one fact family: from 6 x 7 = 42 come 42 / 6 = 7 and 42 / 7 = 6.
+# Arithmetic — Intro to division — Divide by 3 or 6
+
+42 / 6 = 7.
+
+Computation: 42 / 6 = 7 (unit computation record, 1.1.1/1.1.3/4.1.2).
+# Arithmetic — Intro to division — Divide by 3 or 6
+
+24 / 3 = 8.
+
+Computation: 24 / 3 = 8 (unit computation record, 1.1.1/1.1.3/4.1.2).
+# Arithmetic — Intro to division — Divide by 7, 8, or 9
+
+Division by 7, 8, and 9 is checked by multiplying the quotient by the divisor.
+# Arithmetic — Intro to division — Divide by 7, 8, or 9
+
+56 / 8 = 7.
+
+Computation: 56 / 8 = 7 (unit computation record, 1.1.1/1.1.3/4.1.2).
+# Arithmetic — Intro to division — Divide by 7, 8, or 9
+
+81 / 9 = 9.
+
+Computation: 81 / 9 = 9 (unit computation record, 1.1.1/1.1.3/4.1.2).
+# Arithmetic — Intro to division — Multiplication and division word problems
+
+A word problem asking for a total of equal groups is multiplication; one asking for the size or the number of equal groups is division.
+# Arithmetic — Intro to division — Multiplication and division word problems
+
+36 blueberries shared equally among 6 children give 6 blueberries each.
+
+Computation: 36 / 6 = 6 (unit computation record, 1.1.1/1.1.3/4.1.2).
+# Arithmetic — Unit 4: Understand fractions
+
+Fractions as equal parts of a whole and as points on the number line. The census render showed the number-line topic in full; the introductory topics are the distillation's organization of the unit's span.
+
+Topics:
+- Fractions intro
+- Fractions on the number line
+- Equivalent fractions
+# Computation record — Arithmetic, Unit 4: Understand fractions
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- one of four equal parts = 1/4
+- 3 = 3
+- 5/4 - 1 = 1/4
+- 5/10 in lowest terms = 1/2
+- 1/2 - 1/4 = 1/4
+# Derivation: 3/4 = 6/8
+
+derivation-for: 1.1.1/1.1.3/5.4.2
+
+step 1 [apply]: 3/4 = (3 x 2)/(4 x 2) — from 1.1.1/1.1.3/5.4.1
+step 2 [evaluate]: (3 x 2)/(4 x 2) = 6/8 — from step 1, 1.1.1/1.1.3/3.3.4, 1.1.1/1.1.3/3.4.4
+step 3 [conclude]: 3/4 = 6/8 — from step 1, step 2
+# Arithmetic — Understand fractions — Fractions intro
+
+A fraction a/b names a parts of a whole cut into b equal parts; a is the numerator and b the denominator, and b is never 0.
+# Arithmetic — Understand fractions — Fractions intro
+
+One part of a whole cut into 4 equal parts is the fraction 1/4.
+
+Computation: one of four equal parts = 1/4 (unit computation record, 1.1.1/1.1.3/5.1.2).
+# Arithmetic — Understand fractions — Fractions intro
+
+A unit fraction has numerator 1: 1/b is one of b equal parts.
+# Arithmetic — Understand fractions — Fractions on the number line
+
+A fraction is a point on the number line: a/b lies a steps of size 1/b from 0, so fractions greater than 1 lie past the mark 1.
+# Arithmetic — Understand fractions — Fractions on the number line
+
+The fraction 3/4 lies 3 unit-fraction steps of 1/4 from 0.
+
+Computation: 3 = 3 (unit computation record, 1.1.1/1.1.3/5.1.2).
+# Arithmetic — Understand fractions — Fractions on the number line
+
+5/4 on the number line is 1 whole and 1/4 more.
+
+Computation: 5/4 - 1 = 1/4 (unit computation record, 1.1.1/1.1.3/5.1.2).
+# Arithmetic — Understand fractions — Equivalent fractions
+
+Equivalent fractions name the same point on the number line; multiplying a fraction's numerator and denominator by the same nonzero whole number gives an equivalent fraction.
+# Arithmetic — Understand fractions — Equivalent fractions
+
+3/4 = 6/8.
+# Arithmetic — Understand fractions — Equivalent fractions
+
+1/2 and 5/10 are equivalent fractions; 5/10 in lowest terms is 1/2.
+
+Computation: 5/10 in lowest terms = 1/2 (unit computation record, 1.1.1/1.1.3/5.1.2).
+# Refuted claim — Arithmetic — Understand fractions — Equivalent fractions
+
+Claim: 1/4 > 1/2.
+
+Refuted: Unit fractions shrink as the denominator grows: cutting a whole into 4 parts makes smaller parts than cutting it into 2. The unit computation record computes 1/2 - 1/4 = 1/4, a positive difference, so 1/2 is the greater.
+# Arithmetic — Unit 5: Place value through 1,000,000
+
+Expanded form, regrouping whole numbers, and how multiplying or dividing by 10 moves every digit one place.
+
+Topics:
+- Numbers in expanded form
+- Regroup whole numbers
+- How 10 relates to place value
+# Computation record — Arithmetic, Unit 5: Place value through 1,000,000
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 4382 - 4000 - 300 - 80 = 2
+- 700000 + 20000 + 5000 + 300 + 40 + 6 = 725346
+- 675 / 10 = 67
+- 34 * 10 = 340
+- 560 / 10 = 56
+- 10 * 10 = 100
+# Arithmetic — Place value through 1,000,000 — Numbers in expanded form
+
+Expanded form writes a number as the sum of its place values: each digit times its place.
+# Arithmetic — Place value through 1,000,000 — Numbers in expanded form
+
+4,382 in expanded form is 4000 + 300 + 80 + 2.
+
+Computation: 4382 - 4000 - 300 - 80 = 2 (unit computation record, 1.1.1/1.1.3/6.1.2).
+# Arithmetic — Place value through 1,000,000 — Numbers in expanded form
+
+700,000 + 20,000 + 5,000 + 300 + 40 + 6 is the number 725346.
+
+Computation: 700000 + 20000 + 5000 + 300 + 40 + 6 = 725346 (unit computation record, 1.1.1/1.1.3/6.1.2).
+# Arithmetic — Place value through 1,000,000 — Regroup whole numbers
+
+A whole number regroups by trading ten of one place for one of the next: 675 is 6 hundreds, 7 tens, 5 ones, and equally 67 tens and 5 ones.
+# Arithmetic — Place value through 1,000,000 — Regroup whole numbers
+
+675 written as tens and ones is 67 tens and 5 ones.
+
+Computation: 675 / 10 = 67 (unit computation record, 1.1.1/1.1.3/6.1.2).
+# Arithmetic — Place value through 1,000,000 — How 10 relates to place value
+
+Multiplying a whole number by 10 shifts each digit one place to the left (a zero fills the ones place); dividing by 10 shifts each digit one place to the right when the result stays whole.
+# Arithmetic — Place value through 1,000,000 — How 10 relates to place value
+
+34 x 10 = 340.
+
+Computation: 34 * 10 = 340 (unit computation record, 1.1.1/1.1.3/6.1.2).
+# Arithmetic — Place value through 1,000,000 — How 10 relates to place value
+
+560 / 10 = 56.
+
+Computation: 560 / 10 = 56 (unit computation record, 1.1.1/1.1.3/6.1.2).
+# Arithmetic — Place value through 1,000,000 — How 10 relates to place value
+
+10 x 10 = 100.
+
+Computation: 10 * 10 = 100 (unit computation record, 1.1.1/1.1.3/6.1.2).
+# Arithmetic — Unit 6: Add and subtract through 1,000,000
+
+Adding and subtracting within 1,000 with place-value blocks and regrouping strategies — the standard algorithm in embryo. The census render showed the within-1,000 topics; the unit's span extends the same methods to 1,000,000.
+
+Topics:
+- Adding within 1,000
+- Subtracting within 1,000
+- Adding and subtracting to 1,000,000
+# Computation record — Arithmetic, Unit 6: Add and subtract through 1,000,000
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 458 + 100 = 558
+- 458 + 37 = 495
+- 913 - 100 = 813
+- 602 - 357 = 245
+- 456789 + 123456 = 580245
+- 1000000 - 999 = 999001
+# Arithmetic — Add and subtract through 1,000,000 — Adding within 1,000
+
+Adding 10 or 100 changes only the tens or hundreds digit, unless a place overflows and regroups.
+# Arithmetic — Add and subtract through 1,000,000 — Adding within 1,000
+
+458 + 100 = 558.
+
+Computation: 458 + 100 = 558 (unit computation record, 1.1.1/1.1.3/7.1.2).
+# Arithmetic — Add and subtract through 1,000,000 — Adding within 1,000
+
+458 + 37 = 495.
+
+Computation: 458 + 37 = 495 (unit computation record, 1.1.1/1.1.3/7.1.2).
+# Arithmetic — Add and subtract through 1,000,000 — Subtracting within 1,000
+
+Subtracting within 1,000 proceeds place by place, regrouping one of a higher place into ten of the next when needed.
+# Arithmetic — Add and subtract through 1,000,000 — Subtracting within 1,000
+
+913 - 100 = 813.
+
+Computation: 913 - 100 = 813 (unit computation record, 1.1.1/1.1.3/7.1.2).
+# Arithmetic — Add and subtract through 1,000,000 — Subtracting within 1,000
+
+602 - 357 = 245.
+
+Computation: 602 - 357 = 245 (unit computation record, 1.1.1/1.1.3/7.1.2).
+# Arithmetic — Add and subtract through 1,000,000 — Adding and subtracting to 1,000,000
+
+The same place-by-place method, with regrouping, adds and subtracts numbers of any size; places line up by value, not by the right edge alone.
+# Arithmetic — Add and subtract through 1,000,000 — Adding and subtracting to 1,000,000
+
+456,789 + 123,456 = 580245.
+
+Computation: 456789 + 123456 = 580245 (unit computation record, 1.1.1/1.1.3/7.1.2).
+# Arithmetic — Add and subtract through 1,000,000 — Adding and subtracting to 1,000,000
+
+1,000,000 - 999 = 999001.
+
+Computation: 1000000 - 999 = 999001 (unit computation record, 1.1.1/1.1.3/7.1.2).
+# Arithmetic — Unit 7: Multiply 1- and 2-digit numbers
+
+Multi-digit multiplication through place value, area models, and partial products: the distributive property doing the work.
+
+Topics:
+- Multiplication by 10s, 100s, and 1000s
+- Area models and the distributive property
+- Multiply with partial products
+- Multiply by 10s
+# Computation record — Arithmetic, Unit 7: Multiply 1- and 2-digit numbers
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 7 * 300 = 2100
+- 4 * 2000 = 8000
+- 6 * 20 + 6 * 7 = 162
+- 16 * 27 = 432
+- 234 * 3 = 702
+- 78 * 65 = 5070
+- 30 * 40 = 1200
+# Arithmetic — Multiply 1- and 2-digit numbers — Multiplication by 10s, 100s, and 1000s
+
+Multiplying by a multiple of 10 multiplies by the nonzero digit and then by 10 for each trailing zero.
+# Arithmetic — Multiply 1- and 2-digit numbers — Multiplication by 10s, 100s, and 1000s
+
+7 x 300 = 2100.
+
+Computation: 7 * 300 = 2100 (unit computation record, 1.1.1/1.1.3/8.1.2).
+# Arithmetic — Multiply 1- and 2-digit numbers — Multiplication by 10s, 100s, and 1000s
+
+4 x 2,000 = 8000.
+
+Computation: 4 * 2000 = 8000 (unit computation record, 1.1.1/1.1.3/8.1.2).
+# Arithmetic — Multiply 1- and 2-digit numbers — Area models and the distributive property
+
+Distributive property: for all numbers a, b, c, a x (b + c) = a x b + a x c; an area model draws it as one rectangle split into two.
+# Arithmetic — Multiply 1- and 2-digit numbers — Area models and the distributive property
+
+6 x 27, split as 6 x 20 + 6 x 7, equals 162.
+
+Computation: 6 * 20 + 6 * 7 = 162 (unit computation record, 1.1.1/1.1.3/8.1.2).
+# Arithmetic — Multiply 1- and 2-digit numbers — Area models and the distributive property
+
+16 x 27, by the area model (10 + 6) x (20 + 7) = 200 + 70 + 120 + 42, equals 432.
+
+Computation: 16 * 27 = 432 (unit computation record, 1.1.1/1.1.3/8.1.2).
+# Arithmetic — Multiply 1- and 2-digit numbers — Multiply with partial products
+
+The standard multiplication algorithm records the partial products place by place and adds them; regrouping carries tens into the next place.
+# Arithmetic — Multiply 1- and 2-digit numbers — Multiply with partial products
+
+234 x 3 = 702.
+
+Computation: 234 * 3 = 702 (unit computation record, 1.1.1/1.1.3/8.1.2).
+# Arithmetic — Multiply 1- and 2-digit numbers — Multiply with partial products
+
+78 x 65 = 5070.
+
+Computation: 78 * 65 = 5070 (unit computation record, 1.1.1/1.1.3/8.1.2).
+# Arithmetic — Multiply 1- and 2-digit numbers — Multiply by 10s
+
+Two factors that are multiples of 10 multiply by their nonzero digits, with the zeros of both factors appended to the product.
+# Arithmetic — Multiply 1- and 2-digit numbers — Multiply by 10s
+
+30 x 40 = 1200.
+
+Computation: 30 * 40 = 1200 (unit computation record, 1.1.1/1.1.3/8.1.2).
+# Arithmetic — Unit 8: Divide with remainders
+
+Division of multiples of ten, division by place value and area models, and partial quotients; remainders appear when the dividend is not a multiple of the divisor.
+
+Topics:
+- Divide multiples of 10, 100, and 1,000
+- Division with place value and area models
+- Partial quotients and remainders
+- Multi-step word problems
+# Computation record — Arithmetic, Unit 8: Divide with remainders
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 2400 / 4 = 600
+- 560 / 7 = 80
+- 963 / 3 = 321
+- 100 - 7 * 14 = 2
+- 945 / 5 = 189
+- 5 * 24 - 17 = 103
+# Arithmetic — Divide with remainders — Divide multiples of 10, 100, and 1,000
+
+Dividing a multiple of 10 by a one-digit number divides the nonzero part and keeps the place: 2,400 / 4 asks how many 4s in 24 hundreds.
+# Arithmetic — Divide with remainders — Divide multiples of 10, 100, and 1,000
+
+2400 / 4 = 600.
+
+Computation: 2400 / 4 = 600 (unit computation record, 1.1.1/1.1.3/9.1.2).
+# Arithmetic — Divide with remainders — Divide multiples of 10, 100, and 1,000
+
+560 / 7, read as 56 tens divided by 7, equals 80.
+
+Computation: 560 / 7 = 80 (unit computation record, 1.1.1/1.1.3/9.1.2).
+# Arithmetic — Divide with remainders — Division with place value and area models
+
+Long division shares the dividend place by place from the largest place down; an area model reverses multiplication the same way.
+# Arithmetic — Divide with remainders — Division with place value and area models
+
+963 / 3 = 321.
+
+Computation: 963 / 3 = 321 (unit computation record, 1.1.1/1.1.3/9.1.2).
+# Arithmetic — Divide with remainders — Partial quotients and remainders
+
+Dividing a by b gives a quotient q and a remainder r with a = b x q + r and 0 <= r < b; partial quotients reach q by subtracting easy multiples of b.
+# Arithmetic — Divide with remainders — Partial quotients and remainders
+
+100 / 7 gives quotient 14 and remainder 2.
+
+Computation: 100 - 7 * 14 = 2 (unit computation record, 1.1.1/1.1.3/9.1.2).
+# Arithmetic — Divide with remainders — Partial quotients and remainders
+
+945 / 5 = 189 with no remainder.
+
+Computation: 945 / 5 = 189 (unit computation record, 1.1.1/1.1.3/9.1.2).
+# Arithmetic — Divide with remainders — Multi-step word problems
+
+A multi-step problem chains operations: each step's result feeds the next, and the question asked decides the last step.
+# Arithmetic — Divide with remainders — Multi-step word problems
+
+5 boxes of 24 pencils, with 17 pencils given away, leave 103 pencils.
+
+Computation: 5 * 24 - 17 = 103 (unit computation record, 1.1.1/1.1.3/9.1.2).
+# Arithmetic — Unit 9: Add and subtract fractions (like denominators)
+
+Adding and subtracting fractions and mixed numbers whose denominators agree: add the numerators, keep the denominator. The census render showed the mixed-number topic; the fraction topics before it are the distillation's organization of the unit's span.
+
+Topics:
+- Decomposing fractions
+- Adding and subtracting fractions with like denominators
+- Adding and subtracting mixed numbers
+# Computation record — Arithmetic, Unit 9: Add and subtract fractions (like denominators)
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 2/8 + 3/8 = 5/8
+- 3/7 + 2/7 = 5/7
+- 9/10 - 4/10 = 1/2
+- 2 1/5 + 3 2/5 = 28/5
+- 5 3/4 - 2 1/4 = 7/2
+# Arithmetic — Add and subtract fractions (like denominators) — Decomposing fractions
+
+A fraction decomposes into unit fractions: a/b is a copies of 1/b added together, and equally into any split of the numerator, such as 5/8 = 2/8 + 3/8.
+# Arithmetic — Add and subtract fractions (like denominators) — Decomposing fractions
+
+5/8 written as 2/8 + 3/8 checks out: 2/8 + 3/8 = 5/8.
+
+Computation: 2/8 + 3/8 = 5/8 (unit computation record, 1.1.1/1.1.3/10.1.2).
+# Arithmetic — Add and subtract fractions (like denominators) — Adding and subtracting fractions with like denominators
+
+Fractions with the same denominator add and subtract by their numerators alone: a/c + b/c = (a + b)/c and a/c - b/c = (a - b)/c.
+# Arithmetic — Add and subtract fractions (like denominators) — Adding and subtracting fractions with like denominators
+
+3/7 + 2/7 = 5/7.
+
+Computation: 3/7 + 2/7 = 5/7 (unit computation record, 1.1.1/1.1.3/10.1.2).
+# Arithmetic — Add and subtract fractions (like denominators) — Adding and subtracting fractions with like denominators
+
+9/10 - 4/10 = 1/2.
+
+Computation: 9/10 - 4/10 = 1/2 (unit computation record, 1.1.1/1.1.3/10.1.2).
+# Arithmetic — Add and subtract fractions (like denominators) — Adding and subtracting mixed numbers
+
+A mixed number is a whole number plus a fraction; mixed numbers with like denominators add whole parts and fraction parts separately, regrouping when the fraction part passes 1.
+# Arithmetic — Add and subtract fractions (like denominators) — Adding and subtracting mixed numbers
+
+2 1/5 + 3 2/5 = 28/5 as a mixed number's value.
+
+Computation: 2 1/5 + 3 2/5 = 28/5 (unit computation record, 1.1.1/1.1.3/10.1.2).
+# Arithmetic — Add and subtract fractions (like denominators) — Adding and subtracting mixed numbers
+
+5 3/4 - 2 1/4 = 7/2 as a mixed number's value.
+
+Computation: 5 3/4 - 2 1/4 = 7/2 (unit computation record, 1.1.1/1.1.3/10.1.2).
+# Arithmetic — Unit 10: Multiply fractions
+
+Multiplying fractions by whole numbers and by fractions, mixed numbers included, and the area of rectangles with fractional sides.
+
+Topics:
+- Multiplying fractions and whole numbers
+- Multiplying fractions by fractions
+- Multiplying mixed numbers
+- Area with fractional side lengths
+# Computation record — Arithmetic, Unit 10: Multiply fractions
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 3 x 2/5 = 6/5
+- 4 x 1/3 = 4/3
+- 2/3 x 3/5 = 2/5
+- 1/2 x 1/2 = 1/4
+- 1 1/2 x 2 1/3 = 7/2
+- 3/4 x 2/3 = 1/2
+# Arithmetic — Multiply fractions — Multiplying fractions and whole numbers
+
+A whole number times a fraction multiplies the numerator: n x (a/b) = (n x a)/b, which the number line shows as n jumps of a/b.
+# Arithmetic — Multiply fractions — Multiplying fractions and whole numbers
+
+3 x 2/5 = 6/5.
+
+Computation: 3 x 2/5 = 6/5 (unit computation record, 1.1.1/1.1.3/11.1.2).
+# Arithmetic — Multiply fractions — Multiplying fractions and whole numbers
+
+4 x 1/3 = 4/3.
+
+Computation: 4 x 1/3 = 4/3 (unit computation record, 1.1.1/1.1.3/11.1.2).
+# Arithmetic — Multiply fractions — Multiplying fractions by fractions
+
+Fraction times fraction multiplies numerators and multiplies denominators: (a/b) x (c/d) = (a x c)/(b x d).
+# Arithmetic — Multiply fractions — Multiplying fractions by fractions
+
+2/3 x 3/5 = 2/5.
+
+Computation: 2/3 x 3/5 = 2/5 (unit computation record, 1.1.1/1.1.3/11.1.2).
+# Arithmetic — Multiply fractions — Multiplying fractions by fractions
+
+1/2 x 1/2 = 1/4.
+
+Computation: 1/2 x 1/2 = 1/4 (unit computation record, 1.1.1/1.1.3/11.1.2).
+# Arithmetic — Multiply fractions — Multiplying mixed numbers
+
+Mixed numbers multiply by first rewriting each as a single fraction, then multiplying numerators and denominators.
+# Arithmetic — Multiply fractions — Multiplying mixed numbers
+
+1 1/2 x 2 1/3 = 7/2.
+
+Computation: 1 1/2 x 2 1/3 = 7/2 (unit computation record, 1.1.1/1.1.3/11.1.2).
+# Arithmetic — Multiply fractions — Area with fractional side lengths
+
+The area of a rectangle is length times width, fractional sides included; a fractional side tiles the rectangle with fractional unit squares.
+# Arithmetic — Multiply fractions — Area with fractional side lengths
+
+A rectangle 3/4 by 2/3 has area 1/2 square units.
+
+Computation: 3/4 x 2/3 = 1/2 (unit computation record, 1.1.1/1.1.3/11.1.2).
+# Arithmetic — Unit 11: Decimals and place value
+
+Decimals as fractions with denominators 10, 100, 1000: decimal place value to thousandths, decimals on the number line, and decimals in expanded form.
+
+Topics:
+- Decimal fractions
+- Writing fractions as decimals
+- Decimals on the number line and in expanded form
+# Computation record — Arithmetic, Unit 11: Decimals and place value
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 2.35 as a fraction = 47/20
+- 1.7 - 1 in tenths = 7/10
+- 37/100 as decimal = 0.37
+- 3/10 as decimal = 0.3
+- thousandths part of 4.207 = 0.007
+- 0.35 - 0.3 = 0.05
+# Arithmetic — Decimals and place value — Decimal fractions
+
+A decimal is a fraction whose denominator is a power of ten, written by place value: 0.1 is 1/10, 0.01 is 1/100, 0.001 is 1/1000.
+# Arithmetic — Decimals and place value — Decimal fractions
+
+The decimal 2.35 is the fraction 47/20 in lowest terms.
+
+Computation: 2.35 as a fraction = 47/20 (unit computation record, 1.1.1/1.1.3/12.1.2).
+# Arithmetic — Decimals and place value — Decimal fractions
+
+A decimal greater than 1 such as 1.7 is 1 and 7/10 tenths.
+
+Computation: 1.7 - 1 in tenths = 7/10 (unit computation record, 1.1.1/1.1.3/12.1.2).
+# Arithmetic — Decimals and place value — Writing fractions as decimals
+
+A fraction with denominator 10 or 100 rewrites directly as a decimal by place value.
+# Arithmetic — Decimals and place value — Writing fractions as decimals
+
+37/100 written as a decimal is 0.37.
+
+Computation: 37/100 as decimal = 0.37 (unit computation record, 1.1.1/1.1.3/12.1.2).
+# Arithmetic — Decimals and place value — Writing fractions as decimals
+
+3/10 written as a decimal is 0.3.
+
+Computation: 3/10 as decimal = 0.3 (unit computation record, 1.1.1/1.1.3/12.1.2).
+# Arithmetic — Decimals and place value — Decimals on the number line and in expanded form
+
+Decimals sit on the number line by their place value; expanded form splits a decimal into its whole and decimal place values.
+# Arithmetic — Decimals and place value — Decimals on the number line and in expanded form
+
+4.207 in expanded form is 4 + 0.2 + 0 + 0.007.
+
+Computation: thousandths part of 4.207 = 0.007 (unit computation record, 1.1.1/1.1.3/12.1.2).
+# Arithmetic — Decimals and place value — Decimals on the number line and in expanded form
+
+Between 0.3 and 0.4 on the number line lies 0.35, and 0.35 - 0.3 = 0.05.
+
+Computation: 0.35 - 0.3 = 0.05 (unit computation record, 1.1.1/1.1.3/12.1.2).
+# Arithmetic — Unit 12: Add and subtract decimals
+
+Decimal addition and subtraction by lining up the decimal points — place with place — with estimation first to check reasonableness.
+
+Topics:
+- Adding decimals
+- Subtracting decimals
+# Computation record — Arithmetic, Unit 12: Add and subtract decimals
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 2.5 + 1.25 = 3.75
+- 9.9 + 0.2 = 10.1
+- 5.7 - 2.35 = 3.35
+- 10 - 0.75 = 9.25
+# Arithmetic — Add and subtract decimals — Adding decimals
+
+Decimals add place by place with decimal points aligned, exactly as whole numbers add; an estimate first bounds the answer.
+# Arithmetic — Add and subtract decimals — Adding decimals
+
+2.5 + 1.25 = 3.75.
+
+Computation: 2.5 + 1.25 = 3.75 (unit computation record, 1.1.1/1.1.3/13.1.2).
+# Arithmetic — Add and subtract decimals — Adding decimals
+
+9.9 + 0.2, regrouping across the point, equals 10.1.
+
+Computation: 9.9 + 0.2 = 10.1 (unit computation record, 1.1.1/1.1.3/13.1.2).
+# Arithmetic — Add and subtract decimals — Subtracting decimals
+
+Decimals subtract place by place with decimal points aligned, annexing zeros so both numbers show the same places.
+# Arithmetic — Add and subtract decimals — Subtracting decimals
+
+5.7 - 2.35 = 3.35.
+
+Computation: 5.7 - 2.35 = 3.35 (unit computation record, 1.1.1/1.1.3/13.1.2).
+# Arithmetic — Add and subtract decimals — Subtracting decimals
+
+10 - 0.75 = 9.25.
+
+Computation: 10 - 0.75 = 9.25 (unit computation record, 1.1.1/1.1.3/13.1.2).
+# Arithmetic — Unit 13: Add and subtract fractions (different denominators)
+
+Unlike denominators are made alike through equivalent fractions — denominators of 10 and 100 first, then any common denominator — before numerators add or subtract.
+
+Topics:
+- Fractions with denominators of 10 and 100
+- Adding and subtracting fractions with unlike denominators
+- Mixed numbers with unlike denominators
+# Computation record — Arithmetic, Unit 13: Add and subtract fractions (different denominators)
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 7/10 + 13/100 = 83/100
+- 3/10 in hundredths = 30
+- 5/6 + 1/4 = 13/12
+- 3/4 - 5/8 = 1/8
+- 1/2 + 1/3 + 1/6 = 1
+- 19 3/18 + 18 2/3 = 227/6
+- 7 6/9 - 3 2/5 = 64/15
+- 1/2 + 1/3 = 5/6
+# Arithmetic — Add and subtract fractions (different denominators) — Fractions with denominators of 10 and 100
+
+Tenths rewrite as hundredths by multiplying numerator and denominator by 10, after which tenths and hundredths add directly.
+# Arithmetic — Add and subtract fractions (different denominators) — Fractions with denominators of 10 and 100
+
+7/10 + 13/100 = 83/100.
+
+Computation: 7/10 + 13/100 = 83/100 (unit computation record, 1.1.1/1.1.3/14.1.2).
+# Arithmetic — Add and subtract fractions (different denominators) — Fractions with denominators of 10 and 100
+
+3/10 decomposed as hundredths is 30 hundredths.
+
+Computation: 3/10 in hundredths = 30 (unit computation record, 1.1.1/1.1.3/14.1.2).
+# Arithmetic — Add and subtract fractions (different denominators) — Adding and subtracting fractions with unlike denominators
+
+To add or subtract fractions with unlike denominators, rewrite both over a common denominator — the product of the denominators always works — then combine numerators.
+# Arithmetic — Add and subtract fractions (different denominators) — Adding and subtracting fractions with unlike denominators
+
+5/6 + 1/4 = 13/12.
+
+Computation: 5/6 + 1/4 = 13/12 (unit computation record, 1.1.1/1.1.3/14.1.2).
+# Arithmetic — Add and subtract fractions (different denominators) — Adding and subtracting fractions with unlike denominators
+
+3/4 - 5/8 = 1/8.
+
+Computation: 3/4 - 5/8 = 1/8 (unit computation record, 1.1.1/1.1.3/14.1.2).
+# Arithmetic — Add and subtract fractions (different denominators) — Adding and subtracting fractions with unlike denominators
+
+1/2 + 1/3 + 1/6 = 1.
+
+Computation: 1/2 + 1/3 + 1/6 = 1 (unit computation record, 1.1.1/1.1.3/14.1.2).
+# Arithmetic — Add and subtract fractions (different denominators) — Mixed numbers with unlike denominators
+
+Mixed numbers with unlike denominators add or subtract after the fraction parts are rewritten over a common denominator, regrouping between whole and fraction parts as needed.
+# Arithmetic — Add and subtract fractions (different denominators) — Mixed numbers with unlike denominators
+
+19 3/18 + 18 2/3 = 227/6 as a single fraction.
+
+Computation: 19 3/18 + 18 2/3 = 227/6 (unit computation record, 1.1.1/1.1.3/14.1.2).
+# Arithmetic — Add and subtract fractions (different denominators) — Mixed numbers with unlike denominators
+
+7 6/9 - 3 2/5 = 64/15 as a single fraction.
+
+Computation: 7 6/9 - 3 2/5 = 64/15 (unit computation record, 1.1.1/1.1.3/14.1.2).
+# Refuted claim — Arithmetic — Add and subtract fractions (different denominators) — Mixed numbers with unlike denominators
+
+Claim: 1/2 + 1/3 = 2/5.
+
+Refuted: Adding numerators and denominators is not addition of fractions; over a common denominator, 1/2 + 1/3 = 3/6 + 2/6 = 5/6, as the unit computation record computes.
+# Arithmetic — Unit 14: Multiply and divide multi-digit numbers
+
+Strategies for multiplying and dividing with multiples of ten: factor out the tens, work with the nonzero digits, and restore the places.
+
+Topics:
+- Multiply with multiples of 10, 100, and 1,000
+- Divide with multiples of 10, 100, and 1,000
+# Computation record — Arithmetic, Unit 14: Multiply and divide multi-digit numbers
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 30 * 400 = 12000
+- 600 * 50 = 30000
+- 4800 / 60 = 80
+- 9000 / 300 = 30
+# Arithmetic — Multiply and divide multi-digit numbers — Multiply with multiples of 10, 100, and 1,000
+
+Multiplying multiples of ten factors out the tens: 30 x 400 = 3 x 4 with two factors of 10 restored, that is, times 1000 in all.
+# Arithmetic — Multiply and divide multi-digit numbers — Multiply with multiples of 10, 100, and 1,000
+
+30 x 400 = 12000.
+
+Computation: 30 * 400 = 12000 (unit computation record, 1.1.1/1.1.3/15.1.2).
+# Arithmetic — Multiply and divide multi-digit numbers — Multiply with multiples of 10, 100, and 1,000
+
+600 x 50 = 30000.
+
+Computation: 600 * 50 = 30000 (unit computation record, 1.1.1/1.1.3/15.1.2).
+# Arithmetic — Multiply and divide multi-digit numbers — Divide with multiples of 10, 100, and 1,000
+
+Dividing multiples of ten cancels shared factors of ten first: 4,800 / 60 is 480 / 6 with the tens cancelled.
+# Arithmetic — Multiply and divide multi-digit numbers — Divide with multiples of 10, 100, and 1,000
+
+4800 / 60 = 80.
+
+Computation: 4800 / 60 = 80 (unit computation record, 1.1.1/1.1.3/15.1.2).
+# Arithmetic — Multiply and divide multi-digit numbers — Divide with multiples of 10, 100, and 1,000
+
+9000 / 300 = 30.
+
+Computation: 9000 / 300 = 30 (unit computation record, 1.1.1/1.1.3/15.1.2).
+# Arithmetic — Unit 15: Divide fractions
+
+Fraction division: unit fractions divided by whole numbers, then fractions by fractions through reciprocals — multiply by the reciprocal.
+
+Topics:
+- Dividing unit fractions by whole numbers
+- Dividing fractions by fractions
+- Dividing mixed numbers
+# Computation record — Arithmetic, Unit 15: Divide fractions
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- (1/3) / 4 = 1/12
+- (1/5) / 2 = 1/10
+- 2/5 / 7/3 = 6/35
+- 3/5 / 1/2 = 6/5
+- 4 / 2/3 = 6
+- 2 1/2 / 1 1/4 = 2
+# Arithmetic — Divide fractions — Dividing unit fractions by whole numbers
+
+Dividing a unit fraction by a whole number shares each part again: (1/b) / n = 1/(b x n).
+# Arithmetic — Divide fractions — Dividing unit fractions by whole numbers
+
+(1/3) / 4 = 1/12.
+
+Computation: (1/3) / 4 = 1/12 (unit computation record, 1.1.1/1.1.3/16.1.2).
+# Arithmetic — Divide fractions — Dividing unit fractions by whole numbers
+
+(1/5) / 2 = 1/10.
+
+Computation: (1/5) / 2 = 1/10 (unit computation record, 1.1.1/1.1.3/16.1.2).
+# Arithmetic — Divide fractions — Dividing fractions by fractions
+
+The reciprocal of a/b is b/a; dividing by a fraction multiplies by its reciprocal: (a/b) / (c/d) = (a/b) x (d/c).
+# Arithmetic — Divide fractions — Dividing fractions by fractions
+
+2/5 / 7/3 = 6/35.
+
+Computation: 2/5 / 7/3 = 6/35 (unit computation record, 1.1.1/1.1.3/16.1.2).
+# Arithmetic — Divide fractions — Dividing fractions by fractions
+
+3/5 / 1/2 = 6/5.
+
+Computation: 3/5 / 1/2 = 6/5 (unit computation record, 1.1.1/1.1.3/16.1.2).
+# Arithmetic — Divide fractions — Dividing fractions by fractions
+
+4 / 2/3 = 6.
+
+Computation: 4 / 2/3 = 6 (unit computation record, 1.1.1/1.1.3/16.1.2).
+# Arithmetic — Divide fractions — Dividing mixed numbers
+
+Mixed numbers divide by rewriting each as a single fraction and multiplying by the reciprocal of the divisor.
+# Arithmetic — Divide fractions — Dividing mixed numbers
+
+2 1/2 / 1 1/4 = 2.
+
+Computation: 2 1/2 / 1 1/4 = 2 (unit computation record, 1.1.1/1.1.3/16.1.2).
+# Arithmetic — Unit 16: Multiply and divide decimals
+
+Decimal multiplication and division: multiply as whole numbers and place the point by the factors' decimal places; divide by clearing the divisor's decimal.
+
+Topics:
+- Multiplying decimals and whole numbers
+- Multiplying decimals by decimals
+- Divide whole numbers to get a decimal quotient
+- Divide decimals
+# Computation record — Arithmetic, Unit 16: Multiply and divide decimals
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 2.5 x 4 = 10
+- 0.6 x 7 = 4.2
+- 1.2 x 0.3 = 0.36
+- 5 / 2 as decimal = 2.5
+- 78 / 12 as decimal = 6.5
+- 4.5 / 3 = 1.5
+- 6 / 0.5 = 12
+# Arithmetic — Multiply and divide decimals — Multiplying decimals and whole numbers
+
+A decimal times a whole number multiplies as whole numbers do, with the decimal point placed by the decimal factor's places.
+# Arithmetic — Multiply and divide decimals — Multiplying decimals and whole numbers
+
+2.5 x 4 = 10.
+
+Computation: 2.5 x 4 = 10 (unit computation record, 1.1.1/1.1.3/17.1.2).
+# Arithmetic — Multiply and divide decimals — Multiplying decimals and whole numbers
+
+0.6 x 7 = 4.2.
+
+Computation: 0.6 x 7 = 4.2 (unit computation record, 1.1.1/1.1.3/17.1.2).
+# Arithmetic — Multiply and divide decimals — Multiplying decimals by decimals
+
+Decimal times decimal: multiply the whole-number values, then place the point so the product carries the sum of the factors' decimal places.
+# Arithmetic — Multiply and divide decimals — Multiplying decimals by decimals
+
+1.2 x 0.3 = 0.36.
+
+Computation: 1.2 x 0.3 = 0.36 (unit computation record, 1.1.1/1.1.3/17.1.2).
+# Arithmetic — Multiply and divide decimals — Divide whole numbers to get a decimal quotient
+
+A whole-number division that does not come out even continues past the point by annexing zeros: the quotient is a decimal.
+# Arithmetic — Multiply and divide decimals — Divide whole numbers to get a decimal quotient
+
+5 / 2 = 2.5.
+
+Computation: 5 / 2 as decimal = 2.5 (unit computation record, 1.1.1/1.1.3/17.1.2).
+# Arithmetic — Multiply and divide decimals — Divide whole numbers to get a decimal quotient
+
+78 / 12 = 6.5.
+
+Computation: 78 / 12 as decimal = 6.5 (unit computation record, 1.1.1/1.1.3/17.1.2).
+# Arithmetic — Multiply and divide decimals — Divide decimals
+
+Dividing by a decimal first multiplies divisor and dividend by the power of ten that makes the divisor whole; the quotient is unchanged.
+# Arithmetic — Multiply and divide decimals — Divide decimals
+
+4.5 / 3 = 1.5.
+
+Computation: 4.5 / 3 = 1.5 (unit computation record, 1.1.1/1.1.3/17.1.2).
+# Arithmetic — Multiply and divide decimals — Divide decimals
+
+6 / 0.5 = 12.
+
+Computation: 6 / 0.5 = 12 (unit computation record, 1.1.1/1.1.3/17.1.2).
+# Arithmetic — Unit 17: Exponents and powers of ten
+
+Exponents as repeated multiplication, powers of ten moving the decimal point, and the order of operations that ties the course together.
+
+Topics:
+- Multiplying and dividing by powers of ten
+- Exponents
+- Order of operations with exponents
+# Computation record — Arithmetic, Unit 17: Exponents and powers of ten
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 100 * 10 = 1000
+- 3.7 x 100 = 370
+- 450 / 100 = 4.5
+- 10^3 = 1000
+- 2^5 = 32
+- 2 + 3 * 4 = 14
+- (2 + 3) * 4 = 20
+- 10 - 2^3 = 2
+# Derivation: 10^3 = 1000
+
+derivation-for: 1.1.1/1.1.3/18.3.2
+
+step 1 [unfold]: 10^3 = 10 x 10 x 10 — from 1.1.1/1.1.3/18.3.1
+step 2 [evaluate]: 10 x 10 x 10 = 100 x 10 — from step 1, 1.1.1/1.1.3/6.4.4
+step 3 [evaluate]: 10^3 = 1000 — from step 2, 1.1.1/1.1.3/18.2.2
+# Arithmetic — Exponents and powers of ten — Multiplying and dividing by powers of ten
+
+Multiplying a number by 10^k moves its decimal point k places right; dividing by 10^k moves it k places left.
+# Arithmetic — Exponents and powers of ten — Multiplying and dividing by powers of ten
+
+100 x 10 = 1000.
+
+Computation: 100 * 10 = 1000 (unit computation record, 1.1.1/1.1.3/18.1.2).
+# Arithmetic — Exponents and powers of ten — Multiplying and dividing by powers of ten
+
+3.7 x 100 = 370.
+
+Computation: 3.7 x 100 = 370 (unit computation record, 1.1.1/1.1.3/18.1.2).
+# Arithmetic — Exponents and powers of ten — Multiplying and dividing by powers of ten
+
+450 / 100 = 4.5.
+
+Computation: 450 / 100 = 4.5 (unit computation record, 1.1.1/1.1.3/18.1.2).
+# Arithmetic — Exponents and powers of ten — Exponents
+
+An exponent counts repeated multiplication: a^n is a multiplied by itself n times, and 10^3 names three factors of 10.
+# Arithmetic — Exponents and powers of ten — Exponents
+
+10^3 = 1000.
+
+Computation: 10^3 = 1000 (unit computation record, 1.1.1/1.1.3/18.1.2).
+# Arithmetic — Exponents and powers of ten — Exponents
+
+2^5 = 32.
+
+Computation: 2^5 = 32 (unit computation record, 1.1.1/1.1.3/18.1.2).
+# Arithmetic — Exponents and powers of ten — Order of operations with exponents
+
+Order of operations (convention): parentheses first, then exponents, then multiplication and division left to right, then addition and subtraction left to right.
+# Arithmetic — Exponents and powers of ten — Order of operations with exponents
+
+Under the order of operations, 2 + 3 x 4 = 14.
+
+Computation: 2 + 3 * 4 = 14 (unit computation record, 1.1.1/1.1.3/18.1.2).
+# Arithmetic — Exponents and powers of ten — Order of operations with exponents
+
+Under the order of operations, (2 + 3) x 4 = 20.
+
+Computation: (2 + 3) * 4 = 20 (unit computation record, 1.1.1/1.1.3/18.1.2).
+# Arithmetic — Exponents and powers of ten — Order of operations with exponents
+
+Under the order of operations, 10 - 2^3 = 2.
+
+Computation: 10 - 2^3 = 2 (unit computation record, 1.1.1/1.1.3/18.1.2).
+# Arithmetic — Unit 18: Add and subtract negative numbers
+
+Negative numbers enter: the negative sign as opposite, negative fractions and decimals on the number line, and adding and subtracting signed fractions.
+
+Topics:
+- Negative symbol as opposite
+- Negative decimals and fractions on the number line
+- Adding and subtracting negative fractions
+# Computation record — Arithmetic, Unit 18: Add and subtract negative numbers
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- -(-7) = 7
+- 5 + (-5) = 0
+- -1/2 + 1/2 = 0
+- -3/4 + 1/2 = -1/4
+- 1/3 - (-2/3) = 1
+# Arithmetic — Add and subtract negative numbers — Negative symbol as opposite
+
+The negative sign names the opposite: -a is the number the same distance from 0 as a, on the other side; the opposite of a negative number is positive.
+# Arithmetic — Add and subtract negative numbers — Negative symbol as opposite
+
+The opposite of -7 is 7.
+
+Computation: -(-7) = 7 (unit computation record, 1.1.1/1.1.3/19.1.2).
+# Arithmetic — Add and subtract negative numbers — Negative symbol as opposite
+
+A number plus its opposite is 0.
+
+Computation: 5 + (-5) = 0 (unit computation record, 1.1.1/1.1.3/19.1.2).
+# Arithmetic — Add and subtract negative numbers — Negative decimals and fractions on the number line
+
+Negative fractions and decimals sit on the number line left of 0, ordered as their positive mirrors are ordered right of 0, reversed.
+# Arithmetic — Add and subtract negative numbers — Negative decimals and fractions on the number line
+
+-1/2 + 1/2 = 0.
+
+Computation: -1/2 + 1/2 = 0 (unit computation record, 1.1.1/1.1.3/19.1.2).
+# Arithmetic — Add and subtract negative numbers — Adding and subtracting negative fractions
+
+Adding a negative fraction moves left on the number line; subtracting a negative is adding its opposite.
+# Arithmetic — Add and subtract negative numbers — Adding and subtracting negative fractions
+
+-3/4 + 1/2 = -1/4.
+
+Computation: -3/4 + 1/2 = -1/4 (unit computation record, 1.1.1/1.1.3/19.1.2).
+# Arithmetic — Add and subtract negative numbers — Adding and subtracting negative fractions
+
+1/3 - (-2/3) = 1.
+
+Computation: 1/3 - (-2/3) = 1 (unit computation record, 1.1.1/1.1.3/19.1.2).
+# Arithmetic — Unit 19: Multiply and divide negative numbers
+
+Sign rules for multiplication and division, negative signs in fractions, and one-step equations with negative rational numbers.
+
+Topics:
+- Multiply and divide integers
+- Negative signs in fractions
+- One-step equations with negative rational numbers
+# Computation record — Arithmetic, Unit 19: Multiply and divide negative numbers
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- -4 * 5 = -20
+- -4 * -5 = 20
+- -24 / 6 = -4
+- (-24) / (-6) = 4
+- (-3)/4 = -3/4
+- 12 / -3 = -4
+# Arithmetic — Multiply and divide negative numbers — Multiply and divide integers
+
+Sign rules: a positive times a negative is negative; a negative times a negative is positive; division follows the same sign rules.
+# Arithmetic — Multiply and divide negative numbers — Multiply and divide integers
+
+-4 x 5 = -20.
+
+Computation: -4 * 5 = -20 (unit computation record, 1.1.1/1.1.3/20.1.2).
+# Arithmetic — Multiply and divide negative numbers — Multiply and divide integers
+
+-4 x -5 = 20.
+
+Computation: -4 * -5 = 20 (unit computation record, 1.1.1/1.1.3/20.1.2).
+# Arithmetic — Multiply and divide negative numbers — Multiply and divide integers
+
+-24 / 6 = -4.
+
+Computation: -24 / 6 = -4 (unit computation record, 1.1.1/1.1.3/20.1.2).
+# Arithmetic — Multiply and divide negative numbers — Multiply and divide integers
+
+-24 / -6 = 4.
+
+Computation: (-24) / (-6) = 4 (unit computation record, 1.1.1/1.1.3/20.1.2).
+# Arithmetic — Multiply and divide negative numbers — Negative signs in fractions
+
+A negative sign on a fraction may sit on the numerator, the denominator, or the whole fraction with the same value: -(a/b) = (-a)/b = a/(-b).
+# Arithmetic — Multiply and divide negative numbers — Negative signs in fractions
+
+(-3)/4 and 3/(-4) both equal -3/4.
+
+Computation: (-3)/4 = -3/4 (unit computation record, 1.1.1/1.1.3/20.1.2).
+# Arithmetic — Multiply and divide negative numbers — One-step equations with negative rational numbers
+
+A one-step equation with a negative coefficient solves by the inverse operation, sign rules included: from -3x = 12, dividing both sides by -3 gives the solution.
+# Arithmetic — Multiply and divide negative numbers — One-step equations with negative rational numbers
+
+The solution of -3x = 12 is x = -4.
+
+Computation: 12 / -3 = -4 (unit computation record, 1.1.1/1.1.3/20.1.2).
+# Course: Pre-algebra
+
+Khan Academy course 'Pre-algebra' (khanacademy.org/math/pre-algebra), 179 skills, 15 units.
+
+This book of the baseline Oracle distills the course in census order, unit by unit.
+
+Units:
+- Unit 1: Factors and multiples
+- Unit 2: Patterns
+- Unit 3: Ratios and rates
+- Unit 4: Percentages
+- Unit 5: Exponents intro and order of operations
+- Unit 6: Variables & expressions
+- Unit 7: Equations & inequalities introduction
+- Unit 8: Percent & rational number word problems
+- Unit 9: Proportional relationships
+- Unit 10: One-step and two-step equations & inequalities
+- Unit 11: Roots, exponents, & scientific notation
+- Unit 12: Multi-step equations
+- Unit 13: Two-variable equations
+- Unit 14: Functions and linear models
+- Unit 15: Systems of equations
+# Pre-algebra — Unit 1: Factors and multiples
+
+Factors, multiples, primes, and prime factorization — the number theory the rest of the course stands on. The census render collapsed this unit's topic list; the topics below are the distillation's organization of the unit's span.
+
+Topics:
+- Factor pairs and multiples
+- Prime and composite numbers
+- Prime factorization
+# Computation record — Pre-algebra, Unit 1: Factors and multiples
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 8 = 8
+- lcm(4, 6) = 12
+- 4 = 4
+- gcd(12, 18) = 6
+- 2 * 2 * 3 * 3 = 36
+# Pre-algebra — Factors and multiples — Factor pairs and multiples
+
+A factor of a whole number divides it exactly; a multiple of a whole number is a product of it with a whole number. Factor pairs multiply to the number itself.
+# Pre-algebra — Factors and multiples — Factor pairs and multiples
+
+The factor pairs of 24 are (1, 24), (2, 12), (3, 8), and (4, 6); 24 has 8 factors in all.
+
+Computation: 8 = 8 (unit computation record, 1.1.1/1.1.4/2.1.2).
+# Pre-algebra — Factors and multiples — Factor pairs and multiples
+
+The least common multiple of 4 and 6 is 12.
+
+Computation: lcm(4, 6) = 12 (unit computation record, 1.1.1/1.1.4/2.1.2).
+# Pre-algebra — Factors and multiples — Prime and composite numbers
+
+A prime number has exactly two factors, 1 and itself; a composite number has more; 1 is neither prime nor composite.
+# Pre-algebra — Factors and multiples — Prime and composite numbers
+
+The primes below 10 are 2, 3, 5, and 7: 4 primes in all.
+
+Computation: 4 = 4 (unit computation record, 1.1.1/1.1.4/2.1.2).
+# Pre-algebra — Factors and multiples — Prime and composite numbers
+
+The greatest common factor of 12 and 18 is 6.
+
+Computation: gcd(12, 18) = 6 (unit computation record, 1.1.1/1.1.4/2.1.2).
+# Pre-algebra — Factors and multiples — Prime factorization
+
+Every composite number factors into primes in exactly one way (up to order): its prime factorization.
+# Pre-algebra — Factors and multiples — Prime factorization
+
+36 as a product of primes is 2 x 2 x 3 x 3, and 2 x 2 x 3 x 3 = 36.
+
+Computation: 2 * 2 * 3 * 3 = 36 (unit computation record, 1.1.1/1.1.4/2.1.2).
+# Pre-algebra — Unit 2: Patterns
+
+Number patterns and rules relating two variables: tables, graphs on the coordinate plane, and relationships between two patterns.
+
+Topics:
+- Number patterns
+# Computation record — Pre-algebra, Unit 2: Patterns
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 3 * 8 = 24
+- 14 - 8 = 6
+# Pre-algebra — Patterns — Number patterns
+
+A pattern rule generates each term from its position or from the term before; two patterns can be compared term by term on a table or a graph.
+# Pre-algebra — Patterns — Number patterns
+
+The pattern 3, 6, 9, 12 grows by 3 each term; its 8th term is 24.
+
+Computation: 3 * 8 = 24 (unit computation record, 1.1.1/1.1.4/3.1.2).
+# Pre-algebra — Patterns — Number patterns
+
+If one pattern runs 2, 4, 6, 8 and a second runs 5, 8, 11, 14, their 4th terms differ by 6.
+
+Computation: 14 - 8 = 6 (unit computation record, 1.1.1/1.1.4/3.1.2).
+# Pre-algebra — Unit 3: Ratios and rates
+
+Ratios visualized with tape diagrams and double number lines, ratio tables, and equivalent ratios.
+
+Topics:
+- Visualize ratios
+- Rates and unit rates
+# Computation record — Pre-algebra, Unit 3: Ratios and rates
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 6 / 2 = 3
+- 10 / 2 * 3 = 15
+- 150 / 3 = 50
+# Pre-algebra — Ratios and rates — Visualize ratios
+
+A ratio a:b compares two quantities; equivalent ratios multiply or divide both terms by the same nonzero number.
+# Pre-algebra — Ratios and rates — Visualize ratios
+
+The ratio 4:6 in lowest terms is 2:3.
+
+Computation: 6 / 2 = 3 (unit computation record, 1.1.1/1.1.4/4.1.2).
+# Pre-algebra — Ratios and rates — Visualize ratios
+
+A tape diagram for the ratio 2:3 with parts of 5 shows 15 in the second quantity when the first is 10.
+
+Computation: 10 / 2 * 3 = 15 (unit computation record, 1.1.1/1.1.4/4.1.2).
+# Pre-algebra — Ratios and rates — Rates and unit rates
+
+A rate compares quantities in different units; a unit rate has denominator 1 and is found by dividing.
+# Pre-algebra — Ratios and rates — Rates and unit rates
+
+150 miles in 3 hours is a unit rate of 50 miles per hour.
+
+Computation: 150 / 3 = 50 (unit computation record, 1.1.1/1.1.4/4.1.2).
+# Pre-algebra — Unit 4: Percentages
+
+Percent as a ratio out of 100: converting among percents, fractions, and decimals; percent of a whole number; benchmark percents.
+
+Topics:
+- Equivalent representations of percent problems
+- Percent problems
+# Computation record — Pre-algebra, Unit 4: Percentages
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 35% as decimal = 0.35
+- 3/4 as percent = 75
+- 30% of 200 = 60
+- 50% of 86 = 43
+- 50% of 200 = 100
+# Pre-algebra — Percentages — Equivalent representations of percent problems
+
+Percent means per hundred: p% is the fraction p/100 and the decimal p/100 written with the point moved two places left.
+# Pre-algebra — Percentages — Equivalent representations of percent problems
+
+35% as a decimal is 0.35.
+
+Computation: 35% as decimal = 0.35 (unit computation record, 1.1.1/1.1.4/5.1.2).
+# Pre-algebra — Percentages — Equivalent representations of percent problems
+
+3/4 as a percent is 75%.
+
+Computation: 3/4 as percent = 75 (unit computation record, 1.1.1/1.1.4/5.1.2).
+# Pre-algebra — Percentages — Percent problems
+
+Percent of a number multiplies the number by the percent as a fraction or decimal.
+# Pre-algebra — Percentages — Percent problems
+
+30% of 200 is 60.
+
+Computation: 30% of 200 = 60 (unit computation record, 1.1.1/1.1.4/5.1.2).
+# Pre-algebra — Percentages — Percent problems
+
+50% of 86 is 43.
+
+Computation: 50% of 86 = 43 (unit computation record, 1.1.1/1.1.4/5.1.2).
+# Refuted claim — Pre-algebra — Percentages — Percent problems
+
+Claim: 50% of 200 is 25.
+
+Refuted: 50% is one half; half of 200 is 100, as the unit computation record computes.
+# Pre-algebra — Unit 5: Exponents intro and order of operations
+
+Powers of whole numbers, the zeroth power, and the order of operations as the course's evaluation convention.
+
+Topics:
+- Powers of whole numbers
+- Order of operations introduction
+# Computation record — Pre-algebra, Unit 5: Exponents intro and order of operations
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 3^4 = 81
+- 5^0 = 1
+- 3 + 2 = 5
+- 6 + 2 * (5 - 3)^2 = 14
+# Pre-algebra — Exponents intro and order of operations — Powers of whole numbers
+
+A power a^n is repeated multiplication of the base a, n times; any nonzero number to the zeroth power is 1.
+# Pre-algebra — Exponents intro and order of operations — Powers of whole numbers
+
+3^4 = 81.
+
+Computation: 3^4 = 81 (unit computation record, 1.1.1/1.1.4/6.1.2).
+# Pre-algebra — Exponents intro and order of operations — Powers of whole numbers
+
+5^0 = 1.
+
+Computation: 5^0 = 1 (unit computation record, 1.1.1/1.1.4/6.1.2).
+# Pre-algebra — Exponents intro and order of operations — Powers of whole numbers
+
+2^3 x 2^2 is a product of 5 factors of 2 in all: three factors from the first power and two from the second.
+
+Computation: 3 + 2 = 5 (unit computation record, 1.1.1/1.1.4/6.1.2).
+# Pre-algebra — Exponents intro and order of operations — Order of operations introduction
+
+Order of operations (convention): parentheses, then exponents, then multiplication and division left to right, then addition and subtraction left to right.
+# Pre-algebra — Exponents intro and order of operations — Order of operations introduction
+
+Under the order of operations, 6 + 2 x (5 - 3)^2 = 14.
+
+Computation: 6 + 2 * (5 - 3)^2 = 14 (unit computation record, 1.1.1/1.1.4/6.1.2).
+# Pre-algebra — Unit 6: Variables & expressions
+
+Algebraic expressions: their parts, evaluating them, writing them from words, the distributive property with variables, and combining like terms. The census render did not show this unit's header or topics; the topics below are the distillation's organization of the unit's span.
+
+Topics:
+- Parts of algebraic expressions
+- Evaluating expressions
+- Writing expressions with variables
+- Distributive property with variables and combining like terms
+# Computation record — Pre-algebra, Unit 6: Variables & expressions
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 7 = 7
+- 3 * 5 + 2 = 17
+- 4^2 - 1 = 15
+- 2 * 6 + 9 = 21
+- 3 * 4 = 12
+- 2 + 5 = 7
+# Pre-algebra — Variables & expressions — Parts of algebraic expressions
+
+An algebraic expression is built from terms; each term has a coefficient and may carry a variable part; a term with no variable is a constant.
+# Pre-algebra — Variables & expressions — Parts of algebraic expressions
+
+In the expression 4x + 7, the coefficient of x is 4 and the constant is 7.
+
+Computation: 7 = 7 (unit computation record, 1.1.1/1.1.4/7.1.2).
+# Pre-algebra — Variables & expressions — Evaluating expressions
+
+Evaluating an expression substitutes a value for each variable and computes; the same expression gives different values for different inputs.
+# Pre-algebra — Variables & expressions — Evaluating expressions
+
+Evaluating 3x + 2 at x = 5 gives 17.
+
+Computation: 3 * 5 + 2 = 17 (unit computation record, 1.1.1/1.1.4/7.1.2).
+# Pre-algebra — Variables & expressions — Evaluating expressions
+
+Evaluating x^2 - 1 at x = 4 gives 15.
+
+Computation: 4^2 - 1 = 15 (unit computation record, 1.1.1/1.1.4/7.1.2).
+# Pre-algebra — Variables & expressions — Writing expressions with variables
+
+Words translate to expressions operation by operation: 'five more than a number' is x + 5, 'three times a number' is 3x, 'a number decreased by two' is x - 2.
+# Pre-algebra — Variables & expressions — Writing expressions with variables
+
+'Twice a number, increased by 9' at the number 6 gives 21.
+
+Computation: 2 * 6 + 9 = 21 (unit computation record, 1.1.1/1.1.4/7.1.2).
+# Pre-algebra — Variables & expressions — Distributive property with variables and combining like terms
+
+The distributive property with variables: a(b + c) = ab + ac; like terms — terms with the same variable part — combine by adding coefficients.
+# Pre-algebra — Variables & expressions — Distributive property with variables and combining like terms
+
+3(x + 4) expands to 3x + 12.
+
+Computation: 3 * 4 = 12 (unit computation record, 1.1.1/1.1.4/7.1.2).
+# Pre-algebra — Variables & expressions — Distributive property with variables and combining like terms
+
+2x + 5x combines to 7x.
+
+Computation: 2 + 5 = 7 (unit computation record, 1.1.1/1.1.4/7.1.2).
+# Pre-algebra — Unit 7: Equations & inequalities introduction
+
+One-step equations by balance: the same operation to both sides; addition, subtraction, multiplication, and division equations; and spotting mistakes in worked solutions.
+
+Topics:
+- One-step equations intuition
+- One-step addition & subtraction equations
+- One-step multiplication and division equations
+- Finding mistakes in one-step equations
+# Computation record — Pre-algebra, Unit 7: Equations & inequalities introduction
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 8 - 3 = 5
+- 17 - 9 = 8
+- 11 + 4 = 15
+- 6 - 2.5 = 3.5
+- 42 / 6 = 7
+- 3 * 5 = 15
+- 8 / (2/3) = 12
+- 17 + 5 = 22
+# Pre-algebra — Equations & inequalities introduction — One-step equations intuition
+
+An equation is a balance: doing the same thing to both sides keeps it true, and solving isolates the variable by the inverse operation.
+# Pre-algebra — Equations & inequalities introduction — One-step equations intuition
+
+A hanger balanced with x + 3 against 8 balances at x = 5.
+
+Computation: 8 - 3 = 5 (unit computation record, 1.1.1/1.1.4/8.1.2).
+# Pre-algebra — Equations & inequalities introduction — One-step addition & subtraction equations
+
+An addition equation x + a = b solves by subtracting a from both sides; a subtraction equation x - a = b solves by adding a.
+# Pre-algebra — Equations & inequalities introduction — One-step addition & subtraction equations
+
+The solution of x + 9 = 17 is x = 8.
+
+Computation: 17 - 9 = 8 (unit computation record, 1.1.1/1.1.4/8.1.2).
+# Pre-algebra — Equations & inequalities introduction — One-step addition & subtraction equations
+
+The solution of x - 4 = 11 is x = 15.
+
+Computation: 11 + 4 = 15 (unit computation record, 1.1.1/1.1.4/8.1.2).
+# Pre-algebra — Equations & inequalities introduction — One-step addition & subtraction equations
+
+The solution of x + 2.5 = 6 is x = 3.5.
+
+Computation: 6 - 2.5 = 3.5 (unit computation record, 1.1.1/1.1.4/8.1.2).
+# Pre-algebra — Equations & inequalities introduction — One-step multiplication and division equations
+
+A multiplication equation ax = b solves by dividing both sides by a; a division equation x/a = b solves by multiplying both sides by a.
+# Pre-algebra — Equations & inequalities introduction — One-step multiplication and division equations
+
+The solution of 6x = 42 is x = 7.
+
+Computation: 42 / 6 = 7 (unit computation record, 1.1.1/1.1.4/8.1.2).
+# Pre-algebra — Equations & inequalities introduction — One-step multiplication and division equations
+
+The solution of x/5 = 3 is x = 15.
+
+Computation: 3 * 5 = 15 (unit computation record, 1.1.1/1.1.4/8.1.2).
+# Pre-algebra — Equations & inequalities introduction — One-step multiplication and division equations
+
+The solution of (2/3)x = 8 is x = 12.
+
+Computation: 8 / (2/3) = 12 (unit computation record, 1.1.1/1.1.4/8.1.2).
+# Pre-algebra — Equations & inequalities introduction — Finding mistakes in one-step equations
+
+A worked solution is wrong when a step does different things to the two sides, or applies an operation that is not the inverse of the one shown.
+# Pre-algebra — Equations & inequalities introduction — Finding mistakes in one-step equations
+
+Solving x + 5 = 12 by adding 5 to both sides would give x = 17, which fails the check: 17 + 5 = 22, not 12.
+
+Computation: 17 + 5 = 22 (unit computation record, 1.1.1/1.1.4/8.1.2).
+# Pre-algebra — Unit 8: Percent & rational number word problems
+
+Percent in the world — tax, tip, discount, markup, commission — and rational-number word problems from accounts, temperature, and prices.
+
+Topics:
+- Percent word problems
+- Rational number word problems
+# Computation record — Pre-algebra, Unit 8: Percent & rational number word problems
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 45 less 20% = 36
+- 8% of 50 = 4
+- -12 + 30 = 18
+# Pre-algebra — Percent & rational number word problems — Percent word problems
+
+Tax and tip add a percent of the price to the price; a discount subtracts a percent of the price; markup and commission are percents of cost or of sales.
+# Pre-algebra — Percent & rational number word problems — Percent word problems
+
+A 20% discount on a price of 45 leaves 36 to pay.
+
+Computation: 45 less 20% = 36 (unit computation record, 1.1.1/1.1.4/9.1.2).
+# Pre-algebra — Percent & rational number word problems — Percent word problems
+
+An 8% tax on a bill of 50 adds 4.
+
+Computation: 8% of 50 = 4 (unit computation record, 1.1.1/1.1.4/9.1.2).
+# Pre-algebra — Percent & rational number word problems — Rational number word problems
+
+Rational-number word problems track signed quantities — balances, temperatures, elevations — by adding and subtracting signed numbers in the story's order.
+# Pre-algebra — Percent & rational number word problems — Rational number word problems
+
+An account at -12 that receives a deposit of 30 stands at 18.
+
+Computation: -12 + 30 = 18 (unit computation record, 1.1.1/1.1.4/9.1.2).
+# Pre-algebra — Unit 9: Proportional relationships
+
+Proportional relationships and their constant of proportionality, from graphs, equations, and tables; rates with fractions.
+
+Topics:
+- Rate problems with fractions
+- Constant of proportionality
+# Computation record — Pre-algebra, Unit 9: Proportional relationships
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- (3/4) / (1/2) = 3/2
+- 15 / 5 = 3
+- 4 = 4
+# Pre-algebra — Proportional relationships — Rate problems with fractions
+
+A rate with fractional quantities still divides to a unit rate: the unit rate is the quotient of the two quantities.
+# Pre-algebra — Proportional relationships — Rate problems with fractions
+
+Walking 3/4 of a mile in 1/2 hour is a unit rate of 3/2 miles per hour.
+
+Computation: (3/4) / (1/2) = 3/2 (unit computation record, 1.1.1/1.1.4/10.1.2).
+# Pre-algebra — Proportional relationships — Constant of proportionality
+
+In a proportional relationship y = kx, the constant of proportionality k is the unit rate y/x, the same for every pair in the relationship.
+# Pre-algebra — Proportional relationships — Constant of proportionality
+
+A table with pairs (2, 6), (3, 9), (5, 15) has constant of proportionality 3.
+
+Computation: 15 / 5 = 3 (unit computation record, 1.1.1/1.1.4/10.1.2).
+# Pre-algebra — Proportional relationships — Constant of proportionality
+
+In the equation y = 4x, the constant of proportionality is 4.
+
+Computation: 4 = 4 (unit computation record, 1.1.1/1.1.4/10.1.2).
+# Pre-algebra — Unit 10: One-step and two-step equations & inequalities
+
+One-step inequalities, then two-step equations: undoing operations in reverse order. The census render did not show this unit's header or topics; the topics below are the distillation's organization of the unit's span.
+
+Topics:
+- One-step inequalities
+- Two-step equations
+- Two-step equation word problems
+# Computation record — Pre-algebra, Unit 10: One-step and two-step equations & inequalities
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 10 - 3 = 7
+- 8 / -2 = -4
+- (20 - 5) / 3 = 5
+- (3 + 2) * 4 = 20
+- (35 - 5) / 2 = 15
+# Pre-algebra — One-step and two-step equations & inequalities — One-step inequalities
+
+An inequality states an order relation (<, >, <=, >=); adding or subtracting the same number on both sides preserves it, while multiplying or dividing by a negative number reverses it.
+# Pre-algebra — One-step and two-step equations & inequalities — One-step inequalities
+
+The solution of x + 3 < 10 is x < 7.
+
+Computation: 10 - 3 = 7 (unit computation record, 1.1.1/1.1.4/11.1.2).
+# Pre-algebra — One-step and two-step equations & inequalities — One-step inequalities
+
+The solution of -2x > 8 is x < -4, the sign reversed by dividing by a negative.
+
+Computation: 8 / -2 = -4 (unit computation record, 1.1.1/1.1.4/11.1.2).
+# Pre-algebra — One-step and two-step equations & inequalities — Two-step equations
+
+A two-step equation undoes operations in reverse order: first the addition or subtraction, then the multiplication or division.
+# Pre-algebra — One-step and two-step equations & inequalities — Two-step equations
+
+The solution of 3x + 5 = 20 is x = 5.
+
+Computation: (20 - 5) / 3 = 5 (unit computation record, 1.1.1/1.1.4/11.1.2).
+# Pre-algebra — One-step and two-step equations & inequalities — Two-step equations
+
+The solution of x/4 - 2 = 3 is x = 20.
+
+Computation: (3 + 2) * 4 = 20 (unit computation record, 1.1.1/1.1.4/11.1.2).
+# Pre-algebra — One-step and two-step equations & inequalities — Two-step equation word problems
+
+A two-step word problem builds its equation from a starting value plus a rate times an unknown, or a total split after a fixed part.
+# Pre-algebra — One-step and two-step equations & inequalities — Two-step equation word problems
+
+A 35 total made of a 5 fee plus rides at 2 each pays for 15 rides.
+
+Computation: (35 - 5) / 2 = 15 (unit computation record, 1.1.1/1.1.4/11.1.2).
+# Pre-algebra — Unit 11: Roots, exponents, & scientific notation
+
+Square roots and cube roots, equations with roots, and arithmetic in scientific notation.
+
+Topics:
+- Square roots & cube roots
+- Scientific notation
+- Arithmetic with numbers in scientific notation
+# Computation record — Pre-algebra, Unit 11: Roots, exponents, & scientific notation
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 12 = 12
+- 3 = 3
+- -2 = -2
+- sqrt(0.25) = 0.5
+- 4.5 x 10^3 = 4500
+- 3 + 4 = 7
+- 5 - 2 = 3
+- 8^2 = 64
+# Pre-algebra — Roots, exponents, & scientific notation — Square roots & cube roots
+
+The square root of a is the nonnegative number whose square is a; the cube root of a is the number whose cube is a, and cube roots of negatives are negative.
+# Pre-algebra — Roots, exponents, & scientific notation — Square roots & cube roots
+
+The square root of 144 is 12.
+
+Computation: 12 = 12 (unit computation record, 1.1.1/1.1.4/12.1.2).
+# Pre-algebra — Roots, exponents, & scientific notation — Square roots & cube roots
+
+The cube root of 27 is 3.
+
+Computation: 3 = 3 (unit computation record, 1.1.1/1.1.4/12.1.2).
+# Pre-algebra — Roots, exponents, & scientific notation — Square roots & cube roots
+
+The cube root of -8 is -2.
+
+Computation: -2 = -2 (unit computation record, 1.1.1/1.1.4/12.1.2).
+# Pre-algebra — Roots, exponents, & scientific notation — Square roots & cube roots
+
+The square root of 0.25 is 0.5.
+
+Computation: sqrt(0.25) = 0.5 (unit computation record, 1.1.1/1.1.4/12.1.2).
+# Pre-algebra — Roots, exponents, & scientific notation — Scientific notation
+
+Scientific notation writes a number as a decimal between 1 and 10 times a power of ten; the exponent counts the places the point moves.
+# Pre-algebra — Roots, exponents, & scientific notation — Scientific notation
+
+4.5 x 10^3 is the number 4500.
+
+Computation: 4.5 x 10^3 = 4500 (unit computation record, 1.1.1/1.1.4/12.1.2).
+# Pre-algebra — Roots, exponents, & scientific notation — Arithmetic with numbers in scientific notation
+
+Numbers in scientific notation multiply by multiplying the decimals and adding the exponents; addition and subtraction first align the powers of ten.
+# Pre-algebra — Roots, exponents, & scientific notation — Arithmetic with numbers in scientific notation
+
+(2 x 10^3) x (3 x 10^4) = 6 x 10^7.
+
+Computation: 3 + 4 = 7 (unit computation record, 1.1.1/1.1.4/12.1.2).
+# Pre-algebra — Roots, exponents, & scientific notation — Arithmetic with numbers in scientific notation
+
+(9 x 10^5) / (3 x 10^2) = 3 x 10^3.
+
+Computation: 5 - 2 = 3 (unit computation record, 1.1.1/1.1.4/12.1.2).
+# Refuted claim — Pre-algebra — Roots, exponents, & scientific notation — Arithmetic with numbers in scientific notation
+
+Claim: The square root of 16 is 8.
+
+Refuted: 8 squared is 64, not 16; the number whose square is 16 is 4.
+# Pre-algebra — Unit 12: Multi-step equations
+
+Equations with variables on both sides, the three cases for the number of solutions, and equation word problems.
+
+Topics:
+- Equations with variables on both sides
+- Number of solutions to equations
+- Equations word problems
+# Computation record — Pre-algebra, Unit 12: Multi-step equations
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- (20 + 6) / (6 + 7) = 2
+- 10 - 4 = 6
+- 0 = 0
+- (48 - 3) / 3 = 15
+# Pre-algebra — Multi-step equations — Equations with variables on both sides
+
+Variables on both sides are gathered to one side by adding or subtracting the variable term, then the equation solves as a two-step equation.
+# Pre-algebra — Multi-step equations — Equations with variables on both sides
+
+The solution of 20 - 7x = 6x - 6 is x = 2.
+
+Computation: (20 + 6) / (6 + 7) = 2 (unit computation record, 1.1.1/1.1.4/13.1.2).
+# Pre-algebra — Multi-step equations — Equations with variables on both sides
+
+The solution of 3x + 4 = 2x + 10 is x = 6.
+
+Computation: 10 - 4 = 6 (unit computation record, 1.1.1/1.1.4/13.1.2).
+# Pre-algebra — Multi-step equations — Number of solutions to equations
+
+A linear equation in one variable has exactly one solution, no solution (when it reduces to a false statement), or infinitely many solutions (when it reduces to an identity).
+# Pre-algebra — Multi-step equations — Number of solutions to equations
+
+The equation x + 1 = x + 2 reduces to 1 = 2, so it has 0 solutions.
+
+Computation: 0 = 0 (unit computation record, 1.1.1/1.1.4/13.1.2).
+# Pre-algebra — Multi-step equations — Equations word problems
+
+Consecutive integers differ by 1 (odd and even consecutive integers by 2); their sums set up equations in the first integer.
+# Pre-algebra — Multi-step equations — Equations word problems
+
+Three consecutive integers summing to 48 start at 15.
+
+Computation: (48 - 3) / 3 = 15 (unit computation record, 1.1.1/1.1.4/13.1.2).
+# Pre-algebra — Unit 13: Two-variable equations
+
+Graphing proportional relationships, slope in its forms, and writing slope-intercept equations.
+
+Topics:
+- Graphing proportional relationships
+- Slope
+- Writing slope-intercept equations
+# Computation record — Pre-algebra, Unit 13: Two-variable equations
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 10 / 4 = 5/2
+- (8 - 2) / (4 - 1) = 2
+- (5 - 5) / (3 - 0) = 0
+- 3 * 4 - 2 = 10
+- (7 - 1) / (2 - 0) = 3
+# Pre-algebra — Two-variable equations — Graphing proportional relationships
+
+A proportional relationship graphs as a straight line through the origin; its steepness is the unit rate.
+# Pre-algebra — Two-variable equations — Graphing proportional relationships
+
+The proportional graph through (0, 0) and (4, 10) has unit rate 5/2.
+
+Computation: 10 / 4 = 5/2 (unit computation record, 1.1.1/1.1.4/14.1.2).
+# Pre-algebra — Two-variable equations — Slope
+
+The slope of a line is rise over run: the change in y divided by the change in x between two of its points; horizontal lines have slope 0.
+# Pre-algebra — Two-variable equations — Slope
+
+The slope of the line through (1, 2) and (4, 8) is 2.
+
+Computation: (8 - 2) / (4 - 1) = 2 (unit computation record, 1.1.1/1.1.4/14.1.2).
+# Pre-algebra — Two-variable equations — Slope
+
+The slope of the line through (0, 5) and (3, 5) is 0.
+
+Computation: (5 - 5) / (3 - 0) = 0 (unit computation record, 1.1.1/1.1.4/14.1.2).
+# Pre-algebra — Two-variable equations — Writing slope-intercept equations
+
+Slope-intercept form is y = mx + b, with m the slope and b the y-intercept; a line is fixed by its slope and one point, or by two points.
+# Pre-algebra — Two-variable equations — Writing slope-intercept equations
+
+The line with slope 3 through (0, -2) is y = 3x - 2; at x = 4 it reaches y = 10.
+
+Computation: 3 * 4 - 2 = 10 (unit computation record, 1.1.1/1.1.4/14.1.2).
+# Pre-algebra — Two-variable equations — Writing slope-intercept equations
+
+The line through (0, 1) and (2, 7) has slope 3 and equation y = 3x + 1.
+
+Computation: (7 - 1) / (2 - 0) = 3 (unit computation record, 1.1.1/1.1.4/14.1.2).
+# Pre-algebra — Unit 14: Functions and linear models
+
+Functions and function notation, linear models in tables, equations, and graphs, comparing linear functions, and recognizing functions.
+
+Topics:
+- Functions
+- Linear models
+- Comparing linear functions
+- Recognizing functions
+# Computation record — Pre-algebra, Unit 14: Functions and linear models
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- 2 * 3 + 1 = 7
+- 2 = 2
+- 4 + 2 * 6 = 16
+- 3 = 3
+- 1 = 1
+# Pre-algebra — Functions and linear models — Functions
+
+A function assigns to each input exactly one output; f(x) names the output of the function f at the input x.
+# Pre-algebra — Functions and linear models — Functions
+
+For f(x) = 2x + 1, the value f(3) is 7.
+
+Computation: 2 * 3 + 1 = 7 (unit computation record, 1.1.1/1.1.4/15.1.2).
+# Pre-algebra — Functions and linear models — Functions
+
+A relation with the input 2 assigned to both 5 and 9 is not a function, because one input has 2 outputs.
+
+Computation: 2 = 2 (unit computation record, 1.1.1/1.1.4/15.1.2).
+# Pre-algebra — Functions and linear models — Linear models
+
+A linear model y = mx + b describes a quantity starting at b and changing at the constant rate m per unit of x.
+# Pre-algebra — Functions and linear models — Linear models
+
+A plant 4 cm tall growing 2 cm per week stands at 16 cm after 6 weeks.
+
+Computation: 4 + 2 * 6 = 16 (unit computation record, 1.1.1/1.1.4/15.1.2).
+# Pre-algebra — Functions and linear models — Comparing linear functions
+
+Two linear functions compare by their rates of change and their starting values; the greater slope grows faster wherever both are increasing.
+# Pre-algebra — Functions and linear models — Comparing linear functions
+
+Between f(x) = 3x + 1 and g(x) = 2x + 5, the faster-growing function has slope 3.
+
+Computation: 3 = 3 (unit computation record, 1.1.1/1.1.4/15.1.2).
+# Pre-algebra — Functions and linear models — Recognizing functions
+
+A graph represents a function exactly when every vertical line meets it at most once (the vertical line test); a table represents one when no input repeats with a different output.
+# Pre-algebra — Functions and linear models — Recognizing functions
+
+The vertical line x = 2 meets the graph of y = x^2 at exactly 1 point, as a function requires.
+
+Computation: 1 = 1 (unit computation record, 1.1.1/1.1.4/15.1.2).
+# Pre-algebra — Unit 15: Systems of equations
+
+Systems of two linear equations: solving by graphing and by substitution; a solution is a point lying on both lines.
+
+Topics:
+- Systems of equations with graphing
+- Solving systems with substitution
+# Computation record — Pre-algebra, Unit 15: Systems of equations
+
+Computation record
+Instrument: Python 3.12.3 exact arithmetic (fractions.Fraction / decimal.Decimal), run 2026-12-09 on aletheia-core
+Precision: exact — arbitrary-precision integers and rationals; no rounding
+
+- (5 - 1) / 2 = 2
+- 3 = 3
+- (6.5 + 17.5) / 6 = 4
+# Pre-algebra — Systems of equations — Systems of equations with graphing
+
+A system of two linear equations is solved by the point where their graphs cross — the one pair (x, y) satisfying both equations at once.
+# Pre-algebra — Systems of equations — Systems of equations with graphing
+
+The system y = x + 1 and y = -x + 5 crosses where x + 1 = -x + 5, at x = 2.
+
+Computation: (5 - 1) / 2 = 2 (unit computation record, 1.1.1/1.1.4/16.1.2).
+# Pre-algebra — Systems of equations — Solving systems with substitution
+
+Substitution solves one equation for a variable and substitutes into the other, reducing the system to one equation in one variable.
+# Pre-algebra — Systems of equations — Solving systems with substitution
+
+In the system x = y - 4 and 2y = x + 7, substituting gives 2y = y + 3, so y = 3.
+
+Computation: 3 = 3 (unit computation record, 1.1.1/1.1.4/16.1.2).
+# Pre-algebra — Systems of equations — Solving systems with substitution
+
+The system y = 4x - 17.5 and y + 2x = 6.5 meets at x = 4.
+
+Computation: (6.5 + 17.5) / 6 = 4 (unit computation record, 1.1.1/1.1.4/16.1.2).
