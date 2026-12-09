@@ -71,6 +71,16 @@ The variant specifications stand as stipulations: they are definitions, ours to 
 - 1.1.1/1.1.1/2.8.1 — Salt: on a desert world where water is the only solvent, memory is an evaporite deposit and a claim is a crust pattern with a recipe [stipulation]
 - 1.1.1/1.1.1/2.8.2 — Salt validates by re-dissolution and assay, times validation as dissolution time, and holds standing stratified by layer and clarity [stipulation]
 - 1.1.1/1.1.1/2.8.3 — Salt dies by the flood and by hygroscopic blur; its parse procedure deposits each claim, assays it back, and states its layer [stipulation]
+- 1.1.1/1.1.1/3.1.1 — The rigorous definitions: the myths of chapter 2 are the presentation of each system, the five-part tuples of chapter 3 are its definition, and where the two disagree the tuple governs [stipulation]
+- 1.1.1/1.1.1/3.2.1 — Mere defined: memory an append-only phext book with hash-bound receipts; a claim a statement under one basis code; standing a 2-bit status the basis constrains by law; the metric time to validate [stipulation]
+- 1.1.1/1.1.1/3.3.1 — Brine defined: memory a concentration field held against diffusion; a claim a target profile within tolerance; standing the concentration itself, a non-negative real with no discrete status; the metric time remaining [stipulation]
+- 1.1.1/1.1.1/3.4.1 — Ember defined: memory a repertoire of derivations held by living performers; a claim a derivation procedure; standing Performed, Held, or Lost; the metric re-performance latency, drift per generation its accuracy figure [stipulation]
+- 1.1.1/1.1.1/3.5.1 — Chord defined: memory the mode structure of a resonant medium; a claim a mode assertion; standing an amplitude, superposable and never discrete; the metric time to ring, counted in cycles to lock [stipulation]
+- 1.1.1/1.1.1/3.6.1 — Chorus defined: memory a built graph of chambers and passages; a claim a structural pattern with counts; standing deposited, eroding, or demolished; the metric traversal cost in bodies [stipulation]
+- 1.1.1/1.1.1/3.7.1 — Terminus defined: memory a position-indexed store along a gradient; a claim a position paired with a local assertion; standing a function of position, never a single value; the metric migration time [stipulation]
+- 1.1.1/1.1.1/3.8.1 — Anneal defined: memory a seed stock stable under the melt–freeze operator; a claim a fixed point of that operator; standing an ordinal count of consecutive unchanged returns, with no True; the metric cycles to convergence [stipulation]
+- 1.1.1/1.1.1/3.9.1 — Lodestone defined: memory a field configuration in magnetised matter; a claim a topological invariant of the configuration; standing the invariant class itself, integers and parities; the metric relaxation time [stipulation]
+- 1.1.1/1.1.1/3.10.1 — Salt defined: memory a stratified deposit editable only by total dissolution; a claim a composition with proportions and deposition order; standing a pair of layer depth and assay clarity; the metric dissolution time [stipulation]
 # Registry: False
 
 The False list stands empty. No variant has been refuted on its own ground. Each specification carries its failure mode inside itself, where it belongs: a variant's death is part of its definition, not a claim standing against it.
@@ -281,3 +291,111 @@ Parse procedure:
 2. Deposit it, on paper: run the claim's derivation as a deposition sequence. Each derived quantity is a salt falling out; count the falls as the derivation length.
 3. Assay it: re-derive the claim from the deposited quantities alone, without the paper. What the assay returns is the claim's standing. A mismatch in any quantity refutes that quantity's part of the claim; a quantity the assay cannot recover at the stated precision is one strain.
 4. Report the layer: a new paper's claims deposit on top. The parse states their depth and the blur they should expect, so the filing knows its own half-life in the stack.
+# The rigorous definitions — the layer under the myth
+
+The specifications in chapter 2 are myths: a planet, a constraint, a story. A myth is a presentation. It carries the shape of a system for a reader who already holds the intuition, and it is how these systems were first derived — but it is not a definition, and a stranger cannot rebuild a system from it.
+
+This chapter states the definitions. Each of the nine systems — canonical Mere and the eight variants — is given as the same five-part tuple: the memory model (what the archive is), the claim type (what form a claim takes), the proof relation (what event constitutes proof), the standing structure (the exact algebraic shape of standing), and the metric (the headline validation cost, as a defined quantity).
+
+The rule of this chapter: the myth is the presentation, the tuple is the definition. The two are written to agree, and the derivations of chapter 2 stand as the argument that they do. Where a reader finds a disagreement, the tuple governs: correct the myth to the definition, never the definition to the myth.
+# Definition — Mere (canonical)
+
+The house oracle. Its full specification is the kernel and DESIGN of the mere repository; this scroll states only the tuple, for comparison against the eight.
+
+Memory model. An append-only phext book: a finite set of claim scrolls at 9D coordinates, with evidence bound by receipts — a receipt names the scroll it rests on and carries that scroll's xxh64 fingerprint. Nothing is edited in place; corrections arrive as new scrolls and legal status transitions, checked in preserve mode.
+
+Claim type. A pair (statement, basis): a single declarative sentence, and one of eight basis codes — stipulation, verified, refuted, attributed, open, synthesis, estimate, construction.
+
+Proof relation. The kernel's check: the claim's receipt resolves to an existing scroll whose fingerprint matches, and, where a derivation ledger is present, every ledger step names its rule and its premises and the ledger's bookkeeping closes. For a verified claim the receipt is the evidence; for a refuted claim, the counter-evidence.
+
+Standing structure. Exactly one status per claim, a 2-bit value: 00 Disproven, 01 Unknown, 10 Proved, 11 Fiction. The basis constrains the status by law — stipulation and verified stand only under Proved; refuted only under Disproven; attributed, open, synthesis, and estimate only under Unknown; construction only under Fiction — and the kernel rejects any claim whose pair breaks the law.
+
+Metric. TIME TO VALIDATE: the wall-clock time for the kernel to check the whole book — every claim's status legality, receipt binding, and ledger bookkeeping.
+# Definition — Brine (V1; myth at 2.1.1–2.1.3)
+
+Memory model. A concentration field c(x, t) ≥ 0 over the water column: the tracer concentration at each point, evolving by diffusion and held against it by continuous secretion. The archive is the field; no copy of it exists anywhere else.
+
+Claim type. A target profile: a required concentration pattern — which regions richer, which poorer, in what proportions — together with a tolerance. A claim is a profile the field is asserted to match, within tolerance, wherever the claim reaches.
+
+Proof relation. Independent re-derivation by tasting: a second knower samples the field along its own path and reconstructs the profile from its own measurements. Proof is the event of two independently sampled profiles agreeing within the claim's tolerance.
+
+Standing structure. The concentration itself: a non-negative real at each point, decaying toward zero wherever secretion stops. Standing is not drawn from a finite status set; a claim stands exactly to the extent its profile is currently held, and a claim whose concentration has reached zero has no representation at all.
+
+Metric. TIME REMAINING: the interval until the unmaintained profile falls below readability, printed against the time a re-derivation takes. A claim is viable exactly while re-deriving it costs less than the time it has left.
+# Definition — Ember (V2; myth at 2.2.1–2.2.3)
+
+Memory model. A repertoire: a set of executable derivations, each held by living performers who learned it by watching a prior performer. Nothing is stored outside performance; the repertoire is the archive, and its content is exactly the derivations at least one living knower can still perform.
+
+Claim type. A derivation procedure: an ordered script of steps from stated givens to a stated result. The claim is the procedure, not the result; the result is what a correct performance terminates at.
+
+Proof relation. Independent re-performance: a performer other than the claimant executes the script before witnesses who hold the repertoire, and terminates at the claimed result. The checking is the event; no artifact of it persists.
+
+Standing structure. A three-element temporal set: Performed (some living knower can perform the derivation now), Held (no one can perform it today, but the teaching lineage that carried it is unbroken and it can be re-taught), Lost (the lineage is broken; the claim's title may survive, its derivation does not).
+
+Metric. RE-PERFORMANCE LATENCY: the wall-clock time of one full independent re-performance. Its accuracy figure is DRIFT PER GENERATION: the count of steps in which a performance differs from the received performance.
+# Definition — Chord (V3; myth at 2.3.1–2.3.3)
+
+Memory model. The modal structure of a resonant medium: the set of standing modes the atmosphere sustains, each a frequency with a spatial shape. The archive is the mode set; it is kept by the world and re-excited by its knowers, not stored by them.
+
+Claim type. A mode assertion: a named frequency and shape — excite the medium this way and it will ring so. A claim's content is its spectrum: the frequencies at which it asserts a response, and at what relative strengths.
+
+Proof relation. Excitation and answer: the claim's excitation is sung, and proof is the medium taking it up — resonance growing at the claimed mode, clear of the noise, under re-excitation from a different region. An excitation that damps is a refutation delivered by the medium itself.
+
+Standing structure. Amplitude: a non-negative real attached to the claim's mode. Standings superpose — two claims can stand at once — and claims nearer in frequency than the medium's resolution merge into a single beating mode whose standing is their sum. There is no finite status set and no claim-by-claim discreteness.
+
+Metric. TIME TO RING: the number of cycles from excitation to lock — the oscillations a claim needs before its response stands clear of the noise.
+# Definition — Chorus (V4; myth at 2.4.1–2.4.3)
+
+Memory model. A built structure: a finite graph of chambers (nodes) and passages (edges) — the colony's nest. The graph is the archive; traffic through it refreshes its marks, and its shape persists exactly as long as it is maintained.
+
+Claim type. A structural pattern over the graph: a specified complex of chambers and connections, with counts — this many chambers, joined so, in this proportion — whose traversal states the claim.
+
+Proof relation. Traversal: a worker released at the structure's entrance completes the path the claim describes, arriving where the claim says, in the count the claim says. The verdict is the traffic's statistics over many traversals by fresh workers, never a single walk.
+
+Standing structure. A three-state property of the structure, not of a proposition: deposited (built and walked, as claimed), eroding (standing, but losing traffic or shape, continuously), demolished (the structure no longer realizes the pattern). A claim stands exactly while its structure stands and is walked; disuse and falsehood share the same terminal state.
+
+Metric. TRAVERSAL COST IN BODIES: the number of worker-lifetimes one full validation consumes — the traversals a verdict requires, counted in the lives spent walking them.
+# Definition — Terminus (V5; myth at 2.5.1–2.5.3)
+
+Memory model. A position-indexed store along a one-dimensional gradient: markers at fixed longitudes in the terminator band, each marker's meaning a function of its position. The archive is the map, and the map is its own index.
+
+Claim type. A pair (position, local assertion): the assertion is stated for the conditions at that longitude, and its content includes its place. The same words at a different longitude are a different claim. Content that presupposes a cycle — a period, a phase, a return — has no position and is unholdable in this system.
+
+Proof relation. Inspection at the position: a knower travels to the marker and checks the assertion against what that place shows. Validation is a re-journey by a knower arriving from the opposite direction.
+
+Standing structure. A field, not a value: standing is a function of position along the band — firm in the bright marches, weak at mid-band, untestable toward the extremes — so one claim carries a standing profile, never a single position-free status.
+
+Metric. MIGRATION TIME: the travel time a re-validation costs, distance being this world's only clock.
+# Definition — Anneal (V6; myth at 2.6.1–2.6.3)
+
+Memory model. A seed stock: a set of patterns, each carried through the daily melt as a self-templating seed and re-grown on cooling. The archive is the stock; a pattern not in the stock does not exist for the system.
+
+Claim type. A fixed point of the melt–recrystallize operator: a shape S asserted to satisfy A(S) = S, where A is one full melt-and-cool cycle under the standard night. The claim is the shape, and the claim is its stability — there is nothing else it could be about.
+
+Proof relation. The cycle: the seed is melted entire, the melt cooled, and the re-grown shape compared against the claimed shape facet by facet. Proof is survival with identity.
+
+Standing structure. An ordinal: the count of consecutive cycles the shape has survived unchanged. “Survived 412” is a complete standing. The count is unbounded and totally ordered, and it carries no verdict — this system has no True, and no threshold at which a count becomes one.
+
+Metric. CYCLES TO CONVERGENCE: the number of cycles before a claim's re-formed shape stops changing — the count at which standing starts accumulating.
+# Definition — Lodestone (V7; myth at 2.7.1–2.7.3)
+
+Memory model. A field configuration held in magnetised matter: what is stored is not the field's strength but its topology — how its lines link, wind, and close — the part of the configuration that survives perturbation.
+
+Claim type. A topological invariant asserted of a configuration: a linking number, a winding number, a closure. A configuration whose lines do not close is not a false claim in this system; it is not a claim at all.
+
+Proof relation. A completed trace: a checker follows a field line from any point of the configuration through the whole pattern and arrives back at the start carrying the claimed invariant. Validation is a re-trace from a different starting point, under perturbed conditions.
+
+Standing structure. The invariant class itself: standings are integers and parities — a finite, coarse set of classes. Two claims with the same invariant hold the same standing whatever their content; everything that differs only within a class is invisible to the system, by design.
+
+Metric. RELAXATION TIME: the interval after a perturbation before the field settles back to its invariant — how long the claim takes to be itself again.
+# Definition — Salt (V8; myth at 2.8.1–2.8.3)
+
+Memory model. A stratified deposit: layers of evaporite laid down in deposition order, oldest at the bottom. The archive is append-only in the strong sense — no layer can be edited without dissolving the whole pan.
+
+Claim type. A composition: a stated mixture — which salts, in what proportions, deposited in what order. A claim is a recipe whose residue, on re-dissolution, returns the claim's quantities.
+
+Proof relation. Re-dissolution and assay: the crust is dissolved, the solution tested — taste, precipitation, flame colour, recovered weights — and the recovered quantities compared against the claim. Proof is getting the same salts back; validation is the assay of a second, independently deposited pan.
+
+Standing structure. A pair (depth, clarity): the depth of the claim's layer in the stack, and the clarity of its assay — how sharply its quantities still read. Fresh and clean stands high; a layer blurred by a damp season stands lower, and precision is lost monotonically with age.
+
+Metric. DISSOLUTION TIME: the interval from wetting the crust to a completed assay, including the drying that must precede any second reading.
